@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Orvi APK
+    name: Build Orvi Music APK
     runs-on: ubuntu-latest
 
     steps:
@@ -45,12 +45,25 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:assembleDebug :app:assembleRelease --no-daemon
 
+          mkdir -p dist-apks/debug dist-apks/release
+          for abi in universal arm64-v8a armeabi-v7a x86_64 x86; do
+            D_SRC=$(ls app/build/outputs/apk/debug/*-"${abi}"-debug*.apk 2>/dev/null | head -n 1 || true)
+            if [ -n "$D_SRC" ] && [ -f "$D_SRC" ]; then
+              cp "$D_SRC" "dist-apks/debug/Orvi-Music-v1.0.0-${abi}-debug.apk"
+            fi
+            R_SRC=$(ls app/build/outputs/apk/release/*-"${abi}"-release*.apk 2>/dev/null | head -n 1 || true)
+            if [ -n "$R_SRC" ] && [ -f "$R_SRC" ]; then
+              cp "$R_SRC" "dist-apks/release/Orvi-Music-v1.0.0-${abi}-release.apk"
+            fi
+          done
+          ls -lh dist-apks/debug/ dist-apks/release/
+
       - name: Upload Build APKs
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: Orvi-APK
+          name: Orvi-Music-APK
           retention-days: 1
           path: |
-            app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/release/*.apk
+            dist-apks/debug/*.apk
+            dist-apks/release/*.apk

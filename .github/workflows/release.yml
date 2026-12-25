@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   release:
-    name: Build & Release Orvi APKs
+    name: Build & Release Orvi Music APKs
     runs-on: ubuntu-latest
 
     steps:
@@ -64,17 +64,17 @@ jobs:
           for abi in universal arm64-v8a armeabi-v7a x86_64 x86; do
             SRC=$(ls app/build/outputs/apk/release/*-"${abi}"-release*.apk 2>/dev/null | head -n 1 || true)
             if [ -n "$SRC" ] && [ -f "$SRC" ]; then
-              cp "$SRC" "dist-apks/Orvi-${TAG}-${abi}.apk"
+              cp "$SRC" "dist-apks/Orvi-Music-${TAG}-${abi}.apk"
             fi
           done
-          (cd dist-apks && sha256sum *.apk > "Orvi-${TAG}-SHA256SUMS.txt")
+          (cd dist-apks && sha256sum *.apk > "Orvi-Music-${TAG}-SHA256SUMS.txt")
           ls -lh dist-apks/
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: "Orvi ${{ steps.meta.outputs.tag }}"
+          name: "Orvi Music ${{ steps.meta.outputs.tag }}"
           generate_release_notes: true
           files: |
             dist-apks/*.apk

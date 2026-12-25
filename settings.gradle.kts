@@ -23,5 +23,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Orvi"
+rootProject.name = "OrviMusic"
 include(":app")

@@ -4,17 +4,36 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Pure White Orvi Wave + Bright Gold Peak Dot -->
-    <path android:fillColor="#FFFFFF" android:pathData="M34,47m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M34,61m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M44,37m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M44,47m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M44,57m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M44,67m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M54,42m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M54,54m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M54,66m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M64,47m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M64,61m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0"/>
-    <path android:fillColor="#FDE047" android:pathData="M75,54m-4.2,0a4.2,4.2 0 1,1 8.4,0a4.2,4.2 0 1,1 -8.4,0"/>
+    <!-- Neo Orvi Music Emblem -->
+    <path android:fillColor="#26EC4899" android:pathData="M54,23A31,31 0 1,0 54,85A31,31 0 1,0 54,23Z"/>
+    <!-- Open resonance "O" ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.4"
+        android:strokeLineCap="round"
+        android:pathData="M67.5,33.8 A24,24 0 1,0 77.2,52.0" />
+    <!-- Neon signal peak dot -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M75.0,36.2m-4.2,0a4.2,4.2 0 1,1 8.4,0a4.2,4.2 0 1,1 -8.4,0" />
+    <!-- Triple Neo soundwave bars -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F472B6"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:pathData="M43,49 L43,60" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,40 L54,68" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FDE047"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:pathData="M65,47 L65,61" />
 </vector>

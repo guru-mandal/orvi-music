@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/icon.png" alt="Orvi App Icon" width="112" height="112" />
+<img src="assets/icon.png" alt="Orvi Music App Icon" width="112" height="112" />
 
-# Orvi
+# Orvi Music
 
 **Ad-Free Open-Source Music, HD Music Video Reels & Dot-Matrix Audio Studio for Android**
 
