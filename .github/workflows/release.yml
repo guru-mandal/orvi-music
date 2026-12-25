@@ -1,0 +1,81 @@
+name: Build & Publish Multi-ABI Release APKs
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Release Orvi APKs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Accept Android SDK Licenses
+        run: |
+          if [ -d "${ANDROID_HOME}/cmdline-tools/latest/bin" ]; then
+            yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          fi
+
+      - name: Resolve Version Tag
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="${{ github.ref_name }}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Build R8 Shrunk & Multi-ABI Release APKs
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "${{ github.workspace }}/release.jks"
+            export KEYSTORE_FILE="${{ github.workspace }}/release.jks"
+          fi
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon
+
+          TAG="${{ steps.meta.outputs.tag }}"
+          mkdir -p dist-apks
+          for abi in universal arm64-v8a armeabi-v7a x86_64 x86; do
+            SRC=$(ls app/build/outputs/apk/release/*-"${abi}"-release*.apk 2>/dev/null | head -n 1 || true)
+            if [ -n "$SRC" ] && [ -f "$SRC" ]; then
+              cp "$SRC" "dist-apks/Orvi-${TAG}-${abi}.apk"
+            fi
+          done
+          (cd dist-apks && sha256sum *.apk > "Orvi-${TAG}-SHA256SUMS.txt")
+          ls -lh dist-apks/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "Orvi ${{ steps.meta.outputs.tag }}"
+          generate_release_notes: true
+          files: |
+            dist-apks/*.apk
+            dist-apks/*-SHA256SUMS.txt

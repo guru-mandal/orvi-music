@@ -1,0 +1,26 @@
+[versions]
+agp = "9.3.3"
+ksp = "2.3.12"          # ⬅️ 2.3.6+ hona chahiye (yahan 2.3.12 hai)
+coreKtx = "1.19.1"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+appcompat = "1.8.0"
+material = "1.14.0"
+activityKtx = "1.13.0"
+constraintlayout = "2.2.2"
+appcompatVersion = "1.8.0"
+materialVersion = "1.14.0"
+activityKtxVersion = "1.13.0"
+constraintlayoutVersion = "2.2.2"
+
+[libraries]
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompatVersion" }
+material = { group = "com.google.android.material", name = "material", version.ref = "materialVersion" }
+androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtxVersion" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayoutVersion" }
+# ... (tumhari saari libraries waise hi rahengi)
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

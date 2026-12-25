@@ -1,0 +1,47 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Gradle & Build folders
+.gradle/
+build/
+*/build/
+!gradle/wrapper/
+
+# Local configuration & SDK paths (NEVER commit)
+local.properties
+*.local.properties
+
+# Keystores, signing configs & Firebase secrets (NEVER commit)
+*.jks
+*.keystore
+*.p12
+*.pepk
+keystore.properties
+signing.properties
+google-services.json
+secrets.properties
+*.b64.txt
+release-apks/
+.env
+.env.*
+
+# IDE / IntelliJ / Android Studio
+.idea/
+*.iml
+.kotlin/
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+output.json
+
+# OS & Temp files
+.DS_Store
+Thumbs.db
+*.log
+*.hprof
+ui_dump.xml

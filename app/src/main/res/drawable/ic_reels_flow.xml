@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Vertical 9:16 Reels Frame + Film Sprockets -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.9"
+        android:strokeLineJoin="round"
+        android:pathData="M7,3 L17,3 A2,2 0 0,1 19,5 L19,19 A2,2 0 0,1 17,21 L7,21 A2,2 0 0,1 5,19 L5,5 A2,2 0 0,1 7,3 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.2,9.2 L15.4,12 L10.2,14.8 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M7.5,6.2a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16.5,6.2a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M7.5,16.0a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16.5,16.0a0.9,0.9 0 1,0 0,1.8a0.9,0.9 0 1,0 0,-1.8z" />
+</vector>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orvi — Open-Source Dot-Matrix Music &amp; HD Video Player for Android</title>
+  <meta name="description" content="Orvi is a free, ad-free, open-source Android music player featuring Nothing OS dot-matrix UI, Full HD Video Reels, 8D Spatial Audio Lab, Song DNA, and 5-source synced lyrics." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="icon.png" alt="Orvi App Icon" />
+        <span class="mono">ORVI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="#icons">Themes &amp; Icons</a>
+        <a href="#download">Download APK</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="pill-btn mono" type="button">○ LIGHT</button>
+        <a class="pill-btn primary" data-gh-download-primary href="https://github.com/guru-mandal/orvi/releases/latest">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-brand-lockup">
+            <img class="hero-app-icon" src="icon.png" alt="Orvi Official Icon" />
+            <div class="status-badge mono" style="margin-bottom:0;">
+              <span class="status-dot"></span>
+              OPEN SOURCE • GPL-3.0 • ANDROID 6.0+
+            </div>
+          </div>
+          <h1>Pure <span>Dot-Matrix</span> Music &amp; HD Reels. Zero Ads.</h1>
+          <p class="hero-sub">
+            Orvi unifies YouTube Music, JioSaavn 320 kbps, Spotify Playlists, Apple Charts, and Local FLAC/MP3 files inside a fast Nothing OS &amp; Material Expressive player — complete with crisp 1080p HD Video Reels, 8D Audio Lab, Artist Profiles, and Song DNA.
+          </p>
+          <div class="cta-row">
+            <a class="cta-main" data-gh-download-primary href="https://github.com/guru-mandal/orvi/releases/latest">
+              <span>⬇ Download Latest APK</span>
+              <span id="heroVersionTag" class="mono" style="font-size:0.78rem;opacity:0.9;">v1.0.0</span>
+            </a>
+            <a class="cta-sec" data-gh-repo href="https://github.com/guru-mandal/orvi" target="_blank" rel="noopener">
+              <span>★ Star on GitHub</span>
+            </a>
+          </div>
+          <div class="hero-meta mono">
+            <span>● R8 Shrunk &amp; ABI-Split APKs</span>
+            <span>● Zero Trackers / No Ads</span>
+            <span>● Android 6.0 – 16+ Ready</span>
+          </div>
+        </div>
+
+        <div class="phone-stage">
+          <div class="phone-shot-frame">
+            <img id="heroPhoneShot" src="screenshots/home.jpg" alt="Orvi Android Screenshot" />
+          </div>
+
+          <div class="phone-tabs">
+            <button class="phone-tab-btn active" data-shot="screenshots/home.jpg" data-label="Home Console" type="button">Home</button>
+            <button class="phone-tab-btn" data-shot="screenshots/player.jpg" data-label="Dot-Matrix Player" type="button">Player</button>
+            <button class="phone-tab-btn" data-shot="screenshots/reels.jpg" data-label="1080p HD Video Reel" type="button">HD Reels</button>
+            <button class="phone-tab-btn" data-shot="screenshots/lyrics.jpg" data-label="Fullscreen Lyrics" type="button">Lyrics</button>
+            <button class="phone-tab-btn" data-shot="screenshots/artist.jpg" data-label="Artist Profile" type="button">Artist Page</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker mono">REAL APP CAPTURE • v1.0.0</div>
+          <h2>Every Screen Crafted to Perfection</h2>
+          <p>Click any screenshot to inspect full-size — from Nothing OS dot visualizers and 1080p cropped reels to multi-script synced lyrics and custom themes.</p>
+        </div>
+
+        <div class="shots-gallery">
+          <figure class="shot-card" data-full-shot="screenshots/home.jpg" data-caption="Home Console &amp; Quick Dial">
+            <img src="screenshots/home.jpg" loading="lazy" alt="Orvi Home Console" />
+            <figcaption><strong>Home Console</strong><span>Quick Dial + Spotify Carousel</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/player.jpg" data-caption="Dot-Matrix Artwork Player">
+            <img src="screenshots/player.jpg" loading="lazy" alt="Orvi Music Player" />
+            <figcaption><strong>Dot-Matrix Player</strong><span>Live Visualizer &amp; 320kbps DSP</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/reels.jpg" data-caption="✦ Flow 1080p HD Video Reels">
+            <img src="screenshots/reels.jpg" loading="lazy" alt="Orvi 1080p Video Reels" />
+            <figcaption><strong>1080p HD Video Reels</strong><span>Full / Crop Mode &amp; Synced Lyrics</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/lyrics.jpg" data-caption="Distraction-Free Synced Lyrics">
+            <img src="screenshots/lyrics.jpg" loading="lazy" alt="Orvi Fullscreen Lyrics" />
+            <figcaption><strong>Multi-Source Lyrics</strong><span>Devanagari &amp; Romanized Sync</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/artist.jpg" data-caption="Verified Artist Profile Page">
+            <img src="screenshots/artist.jpg" loading="lazy" alt="Orvi Artist Page" />
+            <figcaption><strong>Artist Profiles</strong><span>Wiki Bio, Popular Tracks &amp; Mix</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/player-backdrop.jpg" data-caption="Full-Bleed Artwork Backdrop">
+            <img src="screenshots/player-backdrop.jpg" loading="lazy" alt="Orvi Full-Bleed Backdrop" />
+            <figcaption><strong>Backdrop Mode</strong><span>Dynamic Blur &amp; Sleep Timer</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/library.jpg" data-caption="Your Library &amp; Stats Recap">
+            <img src="screenshots/library.jpg" loading="lazy" alt="Orvi Library &amp; Stats" />
+            <figcaption><strong>Library &amp; Stats</strong><span>Private Recap &amp; Local MP3</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/downloads.jpg" data-caption="Offline Audio Vault &amp; Device MP3">
+            <img src="screenshots/downloads.jpg" loading="lazy" alt="Orvi Downloads Vault" />
+            <figcaption><strong>Offline Vault</strong><span>Offline Audio + Device Scanner</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/app-icons.jpg" data-caption="6 Vivid Color App Launcher Icons">
+            <img src="screenshots/app-icons.jpg" loading="lazy" alt="Orvi Launcher Icons" />
+            <figcaption><strong>6 App Icons</strong><span>Nothing Dark, Crimson, Sapphire…</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/custom-theme.jpg" data-caption="Custom Theme Studio">
+            <img src="screenshots/custom-theme.jpg" loading="lazy" alt="Orvi Custom Theme Studio" />
+            <figcaption><strong>Custom Theme Studio</strong><span>OLED Surfaces &amp; Accent Picker</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full-shot="screenshots/settings.jpg" data-caption="Nothing OS Music Settings">
+            <img src="screenshots/settings.jpg" loading="lazy" alt="Orvi Settings" />
+            <figcaption><strong>Music Settings</strong><span>Layouts, Seekbars &amp; Languages</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker mono">ENGINEERED FOR AUDIOPHILES</div>
+          <h2>Everything Modern Music Streaming Needs</h2>
+          <p>Inspired by Nothing OS precision and leading open-source audio engines like Echo Music, NewPipeExtractor, and Media3.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <span class="bento-tag mono">01 // VIDEO ENGINE</span>
+            <h3>Crisp Full HD Reels &amp; Cinema Video</h3>
+            <p>Watch Full Frame uncropped music videos synced to audio timestamps, switch to landscape Cinema Video with PiP, backed by on-device WebView BotGuard &amp; HLS extraction.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag mono">02 // AUDIO LAB 2.0</span>
+            <h3>8D Spatial DSP &amp; Vibe Presets</h3>
+            <p>Real-time Media3 PCM16 Stereo Stage Widener, 5-band Equalizer, Sub-Bass &amp; Loudness Boost, plus 1-tap Slowed + Chill and Nightcore pitch/tempo controls.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag mono">03 // DISCOVERY</span>
+            <h3>Language-Strict Search &amp; Auto-Radio</h3>
+            <p>Tapping any song in Search plays that track and builds a clean similar-song queue matching the artist and your chosen languages instead of mixing unrelated results.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag mono">04 // PROFILES</span>
+            <h3>Dedicated Artist Pages &amp; Song DNA</h3>
+            <p>Open rich Artist Profiles with hero banners, Wikipedia &amp; catalog bios, Popular Tracks, Albums &amp; Singles, Similar Artists, plus behind-the-song stories via Song DNA.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag mono">05 // LYRICS</span>
+            <h3>5-Source Synchronized Lyrics</h3>
+            <p>Accurate line-by-line &amp; TTML synced lyrics pulled from LRCLIB, SimpMusic, BetterLyrics, YouLyPlus, and JioSaavn with distraction-free fullscreen mode.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag mono">06 // SMART TOOLS</span>
+            <h3>SponsorBlock, Stats &amp; Offline Vault</h3>
+            <p>Auto-skip non-music intros/outros with SponsorBlock, view private Listening Stats &amp; Top Artists, save any Queue as a Playlist, and import local MP3/FLAC files.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="icons" class="section">
+      <div class="container">
+        <div class="icons-showcase">
+          <div>
+            <div class="section-kicker mono">CUSTOMIZATION STUDIO</div>
+            <h2 style="font-size:1.9rem;margin-bottom:10px;">6 App Icons. Live Accent Studio.</h2>
+            <p style="color:var(--muted);margin-bottom:16px;">
+              Switch between Nothing Dark, Paper Light, Material You, Apple Music, Spotify, and JioSaavn layouts — or design your own custom theme colors and switch launcher icons directly inside Orvi.
+            </p>
+            <p class="mono" style="font-size:0.8rem;color:var(--accent);">Click any icon on the right to preview its live accent palette across this site →</p>
+          </div>
+
+          <div class="icon-grid">
+            <button class="app-icon-tile active" data-accent="#D71921" type="button">
+              <div class="icon-swatch" style="background:#050507;">
+                <div class="icon-dots-mini">
+                  <span style="background:#fff;"></span><span style="background:#fff;"></span><span style="background:#D71921;"></span>
+                </div>
+              </div>
+              <small>Nothing Dark</small>
+            </button>
+
+            <button class="app-icon-tile" data-accent="#E11D48" type="button">
+              <div class="icon-swatch" style="background:linear-gradient(135deg,#E11D48,#991B1B);">
+                <div class="icon-dots-mini">
+                  <span style="background:#fff;"></span><span style="background:#fff;"></span><span style="background:#0A0A0C;"></span>
+                </div>
+              </div>
+              <small>Crimson Red</small>
+            </button>
+
+            <button class="app-icon-tile" data-accent="#D71921" type="button">
+              <div class="icon-swatch" style="background:#F5F5F7;border-color:rgba(0,0,0,0.16);">
+                <div class="icon-dots-mini">
+                  <span style="background:#0A0A0C;"></span><span style="background:#0A0A0C;"></span><span style="background:#D71921;"></span>
+                </div>
+              </div>
+              <small>Nothing Light</small>
+            </button>
+
+            <button class="app-icon-tile" data-accent="#0052FF" type="button">
+              <div class="icon-swatch" style="background:linear-gradient(135deg,#0052FF,#00C6FF);">
+                <div class="icon-dots-mini">
+                  <span style="background:#fff;"></span><span style="background:#fff;"></span><span style="background:#FFE600;"></span>
+                </div>
+              </div>
+              <small>Sapphire Blue</small>
+            </button>
+
+            <button class="app-icon-tile" data-accent="#10B981" type="button">
+              <div class="icon-swatch" style="background:linear-gradient(135deg,#047857,#10E88A);">
+                <div class="icon-dots-mini">
+                  <span style="background:#fff;"></span><span style="background:#fff;"></span><span style="background:#022C22;"></span>
+                </div>
+              </div>
+              <small>Neon Emerald</small>
+            </button>
+
+            <button class="app-icon-tile" data-accent="#8B5CF6" type="button">
+              <div class="icon-swatch" style="background:linear-gradient(135deg,#6D28D9,#EC4899);">
+                <div class="icon-dots-mini">
+                  <span style="background:#fff;"></span><span style="background:#fff;"></span><span style="background:#FDE047;"></span>
+                </div>
+              </div>
+              <small>Royal Violet</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="download-box">
+          <div>
+            <div class="section-kicker mono">DIRECT FROM GITHUB RELEASES</div>
+            <h2 style="font-size:2rem;">Download Orvi APKs</h2>
+            <div class="release-pills mono">
+              <span id="releaseVersionPill" class="release-pill">Release: v1.0.0</span>
+              <span id="releaseSizePill" class="release-pill">R8 Optimized • Multi-ABI Splits</span>
+              <span class="release-pill">Min SDK 23 (Android 6.0+)</span>
+            </div>
+
+            <div id="abiDownloadGrid" class="abi-grid">
+              <a class="abi-card recommended" data-abi="arm64-v8a" href="https://github.com/guru-mandal/orvi/releases/download/v1.0.0/Orvi-v1.0.0-arm64-v8a.apk">
+                <div class="abi-top">
+                  <strong class="mono">arm64-v8a</strong>
+                  <span class="abi-badge mono">RECOMMENDED</span>
+                </div>
+                <small>Modern 64-bit phones (2018+) — Smallest APK</small>
+                <span class="abi-size mono" data-abi-size>Direct APK ⬇</span>
+              </a>
+
+              <a class="abi-card" data-abi="universal" href="https://github.com/guru-mandal/orvi/releases/download/v1.0.0/Orvi-v1.0.0-universal.apk">
+                <div class="abi-top">
+                  <strong class="mono">universal</strong>
+                  <span class="abi-badge subtle mono">ALL DEVICES</span>
+                </div>
+                <small>Works on every Android phone &amp; tablet</small>
+                <span class="abi-size mono" data-abi-size>Direct APK ⬇</span>
+              </a>
+
+              <a class="abi-card" data-abi="armeabi-v7a" href="https://github.com/guru-mandal/orvi/releases/download/v1.0.0/Orvi-v1.0.0-armeabi-v7a.apk">
+                <div class="abi-top">
+                  <strong class="mono">armeabi-v7a</strong>
+                </div>
+                <small>Older 32-bit Android phones</small>
+                <span class="abi-size mono" data-abi-size>Direct APK ⬇</span>
+              </a>
+
+              <a class="abi-card" data-abi="x86_64" href="https://github.com/guru-mandal/orvi/releases/download/v1.0.0/Orvi-v1.0.0-x86_64.apk">
+                <div class="abi-top">
+                  <strong class="mono">x86_64</strong>
+                </div>
+                <small>ChromeOS, WSA &amp; 64-bit emulators</small>
+                <span class="abi-size mono" data-abi-size>Direct APK ⬇</span>
+              </a>
+            </div>
+
+            <div class="cta-row" style="margin-top:16px;margin-bottom:10px;">
+              <a class="cta-sec" data-gh-release href="https://github.com/guru-mandal/orvi/releases/latest" target="_blank" rel="noopener">
+                <span>View All Releases &amp; SHA-256 Checksums ↗</span>
+              </a>
+            </div>
+            <p style="color:var(--muted);font-size:0.84rem;">
+              Note: Verified open-source builds are compiled directly via GitHub Actions with R8 code/resource shrinking and published with SHA-256 checksums.
+            </p>
+          </div>
+
+          <div id="build" class="code-card">
+            <div class="code-header mono">
+              <span>BUILD MULTI-ABI APKS FROM SOURCE</span>
+              <button id="copyBuildBtn" class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre class="mono"><code id="cloneCommand">git clone https://github.com/guru-mandal/orvi.git
+cd Orvi
+cp local.properties.template local.properties
+./gradlew :app:assembleRelease</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="shotLightbox" class="lightbox" aria-hidden="true">
+    <button id="lightboxClose" class="lightbox-close mono" type="button">✕ Close</button>
+    <img id="lightboxImg" src="" alt="Screenshot Preview" />
+    <p id="lightboxCaption" class="mono"></p>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="mono">● ORVI</strong> — Free, Ad-Free &amp; Open-Source under GPL-3.0.
+      </div>
+      <div class="footer-links mono">
+        <a data-gh-repo href="#" target="_blank" rel="noopener">GitHub Repo</a>
+        <a data-gh-release href="#" target="_blank" rel="noopener">Releases</a>
+        <a data-gh-issues href="#" target="_blank" rel="noopener">Report Issue</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

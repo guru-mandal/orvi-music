@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+    <!-- DotWave Brand Badge (Black, White, Nothing Red) -->
+    <path android:fillColor="#0D0D10" android:pathData="M18,1A17,17 0 1,0 18,35A17,17 0 1,0 18,1Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#2A2A32" android:strokeWidth="1.2" android:pathData="M18,1.5A16.5,16.5 0 1,0 18,34.5A16.5,16.5 0 1,0 18,1.5Z" />
+    <!-- White dot-matrix equalizer + play triangle -->
+    <path android:fillColor="#FFFFFF" android:pathData="M10.5,12.5a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M10.5,20.3a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M15.2,9.5a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M15.2,14.4a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M15.2,18.4a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M15.2,23.3a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M19.9,12.5a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M19.9,16.4a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M19.9,20.3a1.6,1.6 0 1,0 0,3.2a1.6,1.6 0 1,0 0,-3.2z"/>
+    <!-- Signature Nothing Red Peak Dot -->
+    <path android:fillColor="#D71921" android:pathData="M24.8,16.4a2.1,2.1 0 1,0 0,4.2a2.1,2.1 0 1,0 0,-4.2z"/>
+</vector>

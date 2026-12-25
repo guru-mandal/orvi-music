@@ -1,0 +1,16 @@
+<resources>
+    <style name="Base.Theme.OttPap"
+        parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#D71921</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#FFFFFF</item>
+        <item name="android:colorAccent">#D71921</item>
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.OttPap"
+        parent="Base.Theme.OttPap" />
+</resources>

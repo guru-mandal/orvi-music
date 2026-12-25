@@ -1,0 +1,1030 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mpOuterRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Apple Music / Echo Full-Bleed Edge-to-Edge Artwork Backdrop -->
+    <FrameLayout
+        android:id="@+id/mpFullBleedWrap"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/mpFullBleedArt"
+            android:layout_width="match_parent"
+            android:layout_height="490dp"
+            android:layout_gravity="top"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_music" />
+
+        <View
+            android:id="@+id/mpFullBleedScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!-- Full-Screen Cropped HD Video Layer Behind ALL Player Controls & Lyrics -->
+    <FrameLayout
+        android:id="@+id/mpBgVideoWrap"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/mpBgVideoView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:resize_mode="zoom"
+            app:shutter_background_color="#00000000"
+            app:surface_type="texture_view"
+            app:use_controller="false" />
+
+        <View
+            android:id="@+id/mpBgVideoScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+<LinearLayout
+    android:id="@+id/mpRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp">
+
+    <!-- Drag Pill -->
+    <View
+        android:id="@+id/mpTopHandle"
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp" />
+
+    <!-- Top Segmented Bar: Minimize | [Artwork · Lyrics] | Speed -->
+    <LinearLayout
+        android:id="@+id/mpTopHeaderRow"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/mpBackBtn"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Minimize"
+            android:padding="7dp"
+            android:rotation="-90"
+            android:src="@drawable/ic_p_back" />
+
+        <LinearLayout
+            android:id="@+id/mpTopSegment"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <TextView
+                android:id="@+id/mpTabSong"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Artwork"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/mpTabLyrics"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Lyrics"
+                android:textColor="#CBD5E1"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/mpTabQueue"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Queue"
+                android:textColor="#CBD5E1"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/mpSpeedChip"
+            android:layout_width="wrap_content"
+            android:layout_height="26dp"
+            android:gravity="center"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="1.0x"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/mpPlayingFrom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:letterSpacing="0.06"
+        android:maxLines="1"
+        android:text="PLAYING FROM ORVI"
+        android:textColor="#94A3B8"
+        android:textSize="10.5sp"
+        android:textStyle="bold" />
+
+    <!-- Main Visual Stage: Artwork (+ Double-Tap Seek HUD) / Synced Lyrics / Interactive Queue -->
+    <FrameLayout
+        android:id="@+id/mpStageFrame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:id="@+id/mpArtStage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <View
+                android:id="@+id/mpArtGlow"
+                android:layout_width="324dp"
+                android:layout_height="324dp"
+                android:layout_gravity="center" />
+
+            <!-- Vinyl Pop Peeking Spinning Record Disc (Concept 4) -->
+            <FrameLayout
+                android:id="@+id/mpVinylDiscWrap"
+                android:layout_width="238dp"
+                android:layout_height="238dp"
+                android:layout_gravity="center"
+                android:translationX="54dp"
+                android:visibility="gone">
+
+                <View
+                    android:id="@+id/mpVinylOuterDisc"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <View
+                    android:id="@+id/mpVinylGrooveRing"
+                    android:layout_width="172dp"
+                    android:layout_height="172dp"
+                    android:layout_gravity="center" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/mpVinylCenterLabel"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_gravity="center"
+                    app:cardCornerRadius="38dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="2dp">
+
+                    <ImageView
+                        android:id="@+id/mpVinylCenterArt"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_music" />
+                </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mpArtCard"
+                android:layout_width="298dp"
+                android:layout_height="298dp"
+                android:layout_gravity="center"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="24dp"
+                app:strokeWidth="1.4dp">
+
+                <ImageView
+                    android:id="@+id/mpArtwork"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_music" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/mpSeekBadgeLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|start"
+                android:layout_marginStart="16dp"
+                android:elevation="12dp"
+                android:paddingStart="16dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="10dp"
+                android:text="↺ -10s"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/mpSeekBadgeRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|end"
+                android:layout_marginEnd="16dp"
+                android:elevation="12dp"
+                android:paddingStart="16dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="10dp"
+                android:text="+10s ↻"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Center Fade-In / Fade-Out Play-Pause Overlay -->
+            <FrameLayout
+                android:id="@+id/mpCenterPlayPauseOverlay"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_gravity="center"
+                android:alpha="0"
+                android:elevation="16dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/mpCenterPlayPauseIcon"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_pause"
+                    app:tint="#FFFFFF" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/mpLyricsFrame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <ScrollView
+                android:id="@+id/mpLyricsScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fadingEdgeLength="44dp"
+                android:paddingTop="42dp"
+                android:paddingBottom="72dp"
+                android:requiresFadingEdge="vertical"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/mpLyricsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <TextView
+                android:id="@+id/mpLyricsStylePill"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="4dp"
+                android:elevation="10dp"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="Apple Float ▾"
+                android:textColor="#FFFFFF"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/mpLyricsJumpBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="10dp"
+                android:elevation="10dp"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="Sync to Current Line"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/mpQueueContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Echo-Style 3-Pill Queue Controls: Shuffle | Repeat | Radio -->
+            <LinearLayout
+                android:id="@+id/mpQueueTopPills"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/mpQueueShufflePill"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Shuffle"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/mpQueueRepeatPill"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Repeat"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/mpQueueRadioPill"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Radio Mix"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/mpQueueHeader"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Continue Playing"
+                    android:textSize="15.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/mpQueueClearBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="Clear Next"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/mpQueueRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Compact Video Icon + Portrait BG Video/Artwork Toggle + Vertical Reel Icon -->
+    <LinearLayout
+        android:id="@+id/mpModeStripRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:gravity="start|center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/mpVideoSwitchBtn"
+            android:layout_width="30dp"
+            android:layout_height="26dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/mpVideoSwitchIcon"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:contentDescription="Fullscreen Video"
+                android:src="@drawable/ic_video_cam" />
+
+            <TextView
+                android:id="@+id/mpVideoSwitchText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/mpVideoBgToggleBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="26dp"
+            android:layout_marginStart="4dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="62dp"
+            android:paddingStart="11dp"
+            android:paddingEnd="11dp"
+            android:text="Artwork"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/mpReelFlowBtn"
+            android:layout_width="32dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="6dp"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:contentDescription="Music Flow Reels"
+            android:focusable="true"
+            android:padding="5dp"
+            android:src="@drawable/ic_reels_flow"
+            android:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Song Meta + Action Pills -->
+    <LinearLayout
+        android:id="@+id/mpMetaRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/mpTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="marquee"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textSize="21.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/mpArtist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#CBD5E1"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/mpDownloadBtn"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Download Song"
+            android:padding="8dp"
+            android:src="@drawable/ic_dl_arrow" />
+
+        <ImageButton
+            android:id="@+id/mpLikeBtn"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Favorite"
+            android:padding="8dp"
+            android:src="@drawable/ic_heart_outline" />
+
+        <ImageButton
+            android:id="@+id/mpMoreBtn"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="More Options"
+            android:padding="8dp"
+            android:src="@drawable/ic_p_tune" />
+    </LinearLayout>
+
+    <!-- Live Multi-Bar Audio Spectrum Waveform -->
+    <com.dotwave.music.music.SpectrumWaveformView
+        android:id="@+id/mpSpectrumWaveform"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:visibility="gone" />
+
+    <!-- Custom Nothing-OS Dot-Matrix LED Widget (Active in Nothing Dot Widget Theme) -->
+    <com.dotwave.music.music.NothingDotMatrixView
+        android:id="@+id/mpNothingDotMatrix"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_marginTop="10dp"
+        android:visibility="gone" />
+
+    <!-- Custom Material 3 Expressive Wavy / Pill / Apple / Nothing SeekBar -->
+    <com.dotwave.music.music.MusicWaveSeekBar
+        android:id="@+id/mpSeekBar"
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:layout_marginTop="10dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/mpElapsed"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFeatureSettings="tnum"
+            android:text="0:00"
+            android:textSize="11.5sp" />
+
+        <TextView
+            android:id="@+id/mpSourcePill"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:letterSpacing="0.05"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="320 KBPS ▾"
+            android:textSize="9.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/mpRemaining"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFeatureSettings="tnum"
+            android:gravity="end"
+            android:text="-0:00"
+            android:textSize="11.5sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/mpStatusMid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
+        android:text=""
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+    <!-- Transport Controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/mpShuffleBtn"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Shuffle"
+            android:padding="8dp"
+            android:src="@drawable/ic_shuffle" />
+
+        <ImageButton
+            android:id="@+id/mpPrevBtn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Previous"
+            android:padding="10dp"
+            android:src="@drawable/ic_p_prev" />
+
+        <FrameLayout
+            android:id="@+id/mpPlayPauseBtn"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:elevation="10dp">
+
+            <View
+                android:id="@+id/mpPlayPauseBg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/mpPlayPauseIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_play_arrow_solid" />
+        </FrameLayout>
+
+        <ImageButton
+            android:id="@+id/mpNextBtn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Next"
+            android:padding="10dp"
+            android:src="@drawable/ic_p_next" />
+
+        <FrameLayout
+            android:layout_width="36dp"
+            android:layout_height="36dp">
+
+            <ImageButton
+                android:id="@+id/mpRepeatBtn"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:contentDescription="Repeat"
+                android:padding="9dp"
+                android:src="@drawable/ic_repeat" />
+
+            <TextView
+                android:id="@+id/mpRepeatOneDot"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="4dp"
+                android:gravity="center"
+                android:text="1"
+                android:textColor="#FFFFFF"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Clean Bottom Bar: Queue (Left) · [Audio Lab | Sleep Timer] (Center) · Lyrics (Right) -->
+    <LinearLayout
+        android:id="@+id/mpBottomActionsBar"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="18dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+        <ImageButton
+            android:id="@+id/mpBottomQueueBtn"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Queue"
+            android:padding="9dp"
+            android:src="@drawable/ic_queue_music" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/mpCenterToolPill"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp">
+
+            <ImageButton
+                android:id="@+id/mpBottomEqBtn"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Equalizer and Audio FX"
+                android:padding="8dp"
+                android:src="@drawable/ic_p_tune" />
+
+            <View
+                android:id="@+id/mpCenterToolDivider"
+                android:layout_width="1dp"
+                android:layout_height="16dp"
+                android:background="#44FFFFFF" />
+
+            <ImageButton
+                android:id="@+id/mpBottomTimerBtn"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Sleep Timer"
+                android:padding="8dp"
+                android:src="@drawable/ic_timer" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/mpBottomLyricsBtn"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="Lyrics"
+            android:padding="10dp"
+            android:src="@drawable/ic_lyrics" />
+    </LinearLayout>
+
+    <!-- Volt Neon Compact Live Lyrics Insight Bar (only in volt_neon UI) -->
+    <LinearLayout
+        android:id="@+id/mpVoltInsightCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/mpVoltInsightIcon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_lyrics" />
+
+        <TextView
+            android:id="@+id/mpVoltInsightText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Tap for Live Synced Lyrics &amp; Audio Info"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/mpVoltInsightTag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OPEN ↗"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>
+
+<!-- Spotify-Style Full-Screen In-App Music Video Player Overlay -->
+<FrameLayout
+    android:id="@+id/mpVideoOverlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/mpVideoPlayerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:resize_mode="fit"
+        app:use_controller="false" />
+
+    <ProgressBar
+        android:id="@+id/mpVideoSpinner"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/mpVideoHud"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:padding="16dp">
+
+        <!-- Video Top HUD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/mpVidToAudioBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_glass_pill"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="Switch to Audio"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/mpVidTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/mpVidQualityBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_glass_pill"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="720p"
+                android:textColor="#FFFFFF"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/mpVidPipBtn"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="4dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Picture in Picture"
+                android:padding="6dp"
+                android:src="@drawable/ic_p_pip"
+                app:tint="#FFFFFF" />
+
+            <ImageButton
+                android:id="@+id/mpVidFullscreenBtn"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Toggle Fullscreen Rotation"
+                android:padding="6dp"
+                android:src="@drawable/ic_p_rotate"
+                app:tint="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Video Center Transport -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/mpVidPrevBtn"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Previous"
+                android:padding="12dp"
+                android:src="@drawable/ic_p_prev"
+                app:tint="#FFFFFF" />
+
+            <FrameLayout
+                android:id="@+id/mpVidPlayPauseBtn"
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/bg_player_circle_red">
+
+                <ImageView
+                    android:id="@+id/mpVidPlayPauseIcon"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_pause"
+                    app:tint="#FFFFFF" />
+            </FrameLayout>
+
+            <ImageButton
+                android:id="@+id/mpVidNextBtn"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Next"
+                android:padding="12dp"
+                android:src="@drawable/ic_p_next"
+                app:tint="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Video Bottom Seekbar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="14dp"
+            android:orientation="vertical">
+
+            <com.dotwave.music.music.MusicWaveSeekBar
+                android:id="@+id/mpVidSeekBar"
+                android:layout_width="match_parent"
+                android:layout_height="28dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/mpVidElapsed"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="0:00"
+                    android:textColor="#E2E8F0"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/mpVidRemaining"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0:00"
+                    android:textColor="#E2E8F0"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>
+</FrameLayout>

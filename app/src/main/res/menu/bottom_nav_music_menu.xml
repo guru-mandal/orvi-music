@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_music_discover"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/nav_music_search"
+        android:icon="@drawable/ic_search_magnifier"
+        android:title="Search" />
+
+    <item
+        android:id="@+id/nav_music_library"
+        android:icon="@drawable/ic_queue_music"
+        android:title="Library" />
+
+    <item
+        android:id="@+id/nav_music_downloads"
+        android:icon="@drawable/ic_dl_arrow"
+        android:title="Downloads" />
+
+    <item
+        android:id="@+id/nav_music_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="Settings" />
+
+</menu>
