@@ -246,7 +246,7 @@
             android:paddingEnd="18dp"
             android:paddingBottom="18dp">
 
-            <com.dotwave.music.music.MusicWaveSeekBar
+            <com.orvi.music.music.MusicWaveSeekBar
                 android:id="@+id/mvSeekBar"
                 android:layout_width="match_parent"
                 android:layout_height="28dp" />

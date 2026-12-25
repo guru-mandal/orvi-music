@@ -35,7 +35,7 @@
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:layout_gravity="center"
-                    android:contentDescription="DotWave"
+                    android:contentDescription="Orvi"
                     android:src="@drawable/ic_dotwave_badge" />
             </FrameLayout>
 
@@ -51,7 +51,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="monospace"
                     android:letterSpacing="0.08"
-                    android:text="DOTWAVE"
+                    android:text="ORVI"
                     android:textColor="#FFFFFF"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -376,7 +376,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="monospace"
                         android:letterSpacing="0.08"
-                        android:text="DOTWAVE // CONSOLE"
+                        android:text="ORVI // CONSOLE"
                         android:textColor="#D71921"
                         android:textSize="9.5sp"
                         android:textStyle="bold" />
@@ -423,7 +423,7 @@
                     android:src="@drawable/ic_p_next" />
             </LinearLayout>
 
-            <com.dotwave.music.music.NothingDotMatrixView
+            <com.orvi.music.music.NothingDotMatrixView
                 android:id="@+id/musicHomeDotWidget"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"

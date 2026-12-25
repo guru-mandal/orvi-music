@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.dotwave.music"
+    namespace = "com.orvi.music"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.dotwave.music"
+        applicationId = "com.orvi.music"
         minSdk = 23
         targetSdk = 37
         versionCode = 1

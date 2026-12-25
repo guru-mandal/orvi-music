@@ -11,25 +11,25 @@
 }
 
 # Manifest components & launcher aliases
--keep class com.dotwave.music.OttApp {
+-keep class com.orvi.music.OttApp {
     public <init>();
 }
--keep class com.dotwave.music.ui.MainActivity {
+-keep class com.orvi.music.ui.MainActivity {
     public <init>();
 }
--keep class com.dotwave.music.music.MusicPlayerActivity {
+-keep class com.orvi.music.music.MusicPlayerActivity {
     public <init>();
 }
--keep class com.dotwave.music.music.MusicVideoActivity {
+-keep class com.orvi.music.music.MusicVideoActivity {
     public <init>();
 }
--keep class com.dotwave.music.music.MusicFlowActivity {
+-keep class com.orvi.music.music.MusicFlowActivity {
     public <init>();
 }
--keep class com.dotwave.music.music.ArtistProfileActivity {
+-keep class com.orvi.music.music.ArtistProfileActivity {
     public <init>();
 }
--keep class com.dotwave.music.music.MusicPlaybackService {
+-keep class com.orvi.music.music.MusicPlaybackService {
     public <init>();
 }
 
@@ -55,16 +55,16 @@
     java.lang.Object writeReplace();
     java.lang.Object readResolve();
 }
--keep class com.dotwave.music.music.MusicTrack { *; }
--keep class com.dotwave.music.music.MusicAlbum { *; }
--keep class com.dotwave.music.music.MusicArtist { *; }
--keep class com.dotwave.music.music.MusicCollection { *; }
--keep class com.dotwave.music.music.LyricLine { *; }
--keep class com.dotwave.music.music.LyricsData { *; }
--keep class com.dotwave.music.music.MusicVideoActivity$VideoOptionPayload { *; }
--keep class com.dotwave.music.music.YouTubeNewPipeSource$VideoQualityOption { *; }
--keep class com.dotwave.music.download.DownloadQualityOption { *; }
--keep class com.dotwave.music.data.** { *; }
+-keep class com.orvi.music.music.MusicTrack { *; }
+-keep class com.orvi.music.music.MusicAlbum { *; }
+-keep class com.orvi.music.music.MusicArtist { *; }
+-keep class com.orvi.music.music.MusicCollection { *; }
+-keep class com.orvi.music.music.LyricLine { *; }
+-keep class com.orvi.music.music.LyricsData { *; }
+-keep class com.orvi.music.music.MusicVideoActivity$VideoOptionPayload { *; }
+-keep class com.orvi.music.music.YouTubeNewPipeSource$VideoQualityOption { *; }
+-keep class com.orvi.music.download.DownloadQualityOption { *; }
+-keep class com.orvi.music.data.** { *; }
 
 # NewPipeExtractor, NanoJSON & Mozilla Rhino JS engine rules
 -keep class org.schabi.newpipe.** { *; }

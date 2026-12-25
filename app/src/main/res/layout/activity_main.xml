@@ -85,7 +85,7 @@
                 android:layout_width="46dp"
                 android:layout_height="46dp">
 
-                <com.dotwave.music.music.CircularRingProgressView
+                <com.orvi.music.music.CircularRingProgressView
                     android:id="@+id/miniArtRing"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />

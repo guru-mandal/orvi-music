@@ -20,7 +20,7 @@
 
 ## Overview
 
-**Orvi** (`com.dotwave.music`) is a free, open-source, zero-tracker Android music & music-video player fusing **Nothing OS dot-matrix minimalism** with **Material 3 Expressive** dynamics and multi-platform catalog discovery.
+**Orvi** (`com.orvi.music`) is a free, open-source, zero-tracker Android music & music-video player fusing **Nothing OS dot-matrix minimalism** with **Material 3 Expressive** dynamics and multi-platform catalog discovery.
 
 Stream 320 kbps audio, switch seamlessly into **Full HD Music Video Reels** or **Fullscreen Landscape HD Video**, customize your entire studio theme & launcher icon, explore **Song DNA** backstories, and tune your sound in **Audio Lab 2.0** — completely ad-free.
 
