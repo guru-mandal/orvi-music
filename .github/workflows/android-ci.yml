@@ -46,9 +46,11 @@ jobs:
           ./gradlew :app:assembleDebug :app:assembleRelease --no-daemon
 
       - name: Upload Build APKs
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: Orvi-APK
+          retention-days: 3
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
