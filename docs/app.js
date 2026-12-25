@@ -1,6 +1,6 @@
 const REPO_CONFIG = {
   defaultOwner: "guru-mandal",
-  defaultRepo: "Orvi"
+  defaultRepo: "orvi-music"
 };
 
 function resolveRepoCoords() {

@@ -6,13 +6,13 @@
 
 **Ad-Free Open-Source Music, HD Music Video Reels & Dot-Matrix Audio Studio for Android**
 
-[![Version](https://img.shields.io/badge/Version-v1.0.0-D71921?style=for-the-badge)](https://github.com/guru-mandal/orvi/releases/latest)
-[![Android](https://img.shields.io/badge/Android-6.0%2B_(SDK_23--37)-0A0A0C?style=for-the-badge&logo=android&logoColor=white)](https://github.com/guru-mandal/orvi/releases/latest)
-[![R8 Shrunk](https://img.shields.io/badge/APK-R8_%2B_ABI_Split-1F2937?style=for-the-badge)](https://github.com/guru-mandal/orvi/releases/latest)
+[![Version](https://img.shields.io/badge/Version-v1.0.0-D71921?style=for-the-badge)](https://github.com/guru-mandal/orvi-music/releases/latest)
+[![Android](https://img.shields.io/badge/Android-6.0%2B_(SDK_23--37)-0A0A0C?style=for-the-badge&logo=android&logoColor=white)](https://github.com/guru-mandal/orvi-music/releases/latest)
+[![R8 Shrunk](https://img.shields.io/badge/APK-R8_%2B_ABI_Split-1F2937?style=for-the-badge)](https://github.com/guru-mandal/orvi-music/releases/latest)
 [![License](https://img.shields.io/badge/License-GPL--3.0-111827?style=for-the-badge)](LICENSE)
 [![Open Source](https://img.shields.io/badge/100%25-FOSS%20%26%20Ad--Free-10B981?style=for-the-badge)](README.md)
 
-**[Official Website](https://guru-mandal.github.io/orvi/) · [Download APK (v1.0.0)](https://github.com/guru-mandal/orvi/releases/latest) · [Report a Bug](https://github.com/guru-mandal/orvi/issues) · [Request Feature](https://github.com/guru-mandal/orvi/issues)**
+**[Official Website](https://guru-mandal.github.io/orvi-music/) · [Download APK (v1.0.0)](https://github.com/guru-mandal/orvi-music/releases/latest) · [Report a Bug](https://github.com/guru-mandal/orvi-music/issues) · [Request Feature](https://github.com/guru-mandal/orvi-music/issues)**
 
 </div>
 
@@ -84,12 +84,12 @@ Release APKs are compiled with **R8 full-mode shrinking + resource shrinking + A
 
 | APK Variant | Best For | Architecture | Download |
 | :--- | :--- | :--- | :--- |
-| **`arm64-v8a`** *(Recommended)* | Modern Android phones (2018+) — **Smallest size** | 64-bit ARM | [Download from Releases](https://github.com/guru-mandal/orvi/releases/latest) |
-| **`universal`** | Works on every Android phone & tablet | All ABIs | [Download from Releases](https://github.com/guru-mandal/orvi/releases/latest) |
-| **`armeabi-v7a`** | Older 32-bit Android devices | 32-bit ARM | [Download from Releases](https://github.com/guru-mandal/orvi/releases/latest) |
-| **`x86_64`** / **`x86`** | Android Emulators, ChromeOS & x86 tablets | x86 / 64-bit | [Download from Releases](https://github.com/guru-mandal/orvi/releases/latest) |
+| **`arm64-v8a`** *(Recommended)* | Modern Android phones (2018+) — **Smallest size** | 64-bit ARM | [Download from Releases](https://github.com/guru-mandal/orvi-music/releases/latest) |
+| **`universal`** | Works on every Android phone & tablet | All ABIs | [Download from Releases](https://github.com/guru-mandal/orvi-music/releases/latest) |
+| **`armeabi-v7a`** | Older 32-bit Android devices | 32-bit ARM | [Download from Releases](https://github.com/guru-mandal/orvi-music/releases/latest) |
+| **`x86_64`** / **`x86`** | Android Emulators, ChromeOS & x86 tablets | x86 / 64-bit | [Download from Releases](https://github.com/guru-mandal/orvi-music/releases/latest) |
 
-Or grab the one-click download from the **[Official Website](https://guru-mandal.github.io/orvi/#download)**.
+Or grab the one-click download from the **[Official Website](https://guru-mandal.github.io/orvi-music/#download)**.
 
 ---
 
@@ -97,8 +97,8 @@ Or grab the one-click download from the **[Official Website](https://guru-mandal
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/guru-mandal/orvi.git
-   cd Orvi
+   git clone https://github.com/guru-mandal/orvi-music.git
+   cd orvi-music
    ```
 2. **Configure Android SDK**
    ```bash

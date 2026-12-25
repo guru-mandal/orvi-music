@@ -6,8 +6,8 @@ Thank you for helping improve **Orvi**! Open-source contributions of bug fixes, 
 
 1. Fork & clone the repository:
    ```bash
-   git clone https://github.com/guru-mandal/orvi.git
-   cd Orvi
+   git clone https://github.com/guru-mandal/orvi-music.git
+   cd orvi-music
    ```
 2. Copy `local.properties.template` to `local.properties` and set your `sdk.dir` path.
 3. Open in **Android Studio** (or build via Gradle):
