@@ -316,10 +316,10 @@ class AddonClient(
             send(url) {
                 if (useStreamIntent) {
                     header("X-LW-Intent", "stream")
-                    header("User-Agent", "LastWave-Player/1.0")
+                    header("User-Agent", "OrviMusic-Player/1.0")
                 } else {
                     header("X-LW-Intent", "download")
-                    header("User-Agent", "LastWave-Downloader/1.0")
+                    header("User-Agent", "OrviMusic-Downloader/1.0")
                 }
             }.let { res ->
                 Log.i("LastWaveAddonHttp", "operation=stream elapsedMs=${res.elapsedMs} cache=${res.cacheState ?: "UNKNOWN"} timings=${res.timingMs}")
