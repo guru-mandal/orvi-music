@@ -276,6 +276,18 @@ data class MiscSettings(
     val trebleBoostEnabled: Boolean = false,
     /** Automatically pause playback when media volume hits zero (RiMusic / Poweramp). */
     val pauseOnMuteEnabled: Boolean = false,
+    /** Shake phone to skip to next track (RetroMusic / Namida / Poweramp). */
+    val shakeToSkipEnabled: Boolean = false,
+    /** Center vocal presence lift for lyrics & podcasts (Namida / VLC). */
+    val vocalBoostEnabled: Boolean = false,
+    /** Extra-wide Mid/Side stereo soundstage (Poweramp / Foobar2000). */
+    val stereoWidenerEnabled: Boolean = false,
+    /** High-pass rumble filter cutting muddy sub-55 Hz (Foobar2000 / Studio). */
+    val rumbleFilterEnabled: Boolean = false,
+    /** Night Mode gentle peak limiter for quiet listening (VLC / Poweramp). */
+    val nightModeEnabled: Boolean = false,
+    /** Clean +3 dB soft-limited preamp boost for quiet tracks (Auxio / Foobar2000). */
+    val preAmpBoostEnabled: Boolean = false,
     /** Clarity output preset index (0 Reference, 1 Speaker, 2 Headphone, 3 DAC). */
     val clarityPreset: Int = 0,
     /** When true, the clarity chain bypasses on multichannel/spatial sources. */
@@ -635,6 +647,12 @@ class SettingsPreferences @Inject constructor(
         val SWAP_CHANNELS = booleanPreferencesKey("orvi_swap_channels")
         val TREBLE_BOOST = booleanPreferencesKey("orvi_treble_boost")
         val PAUSE_ON_MUTE = booleanPreferencesKey("orvi_pause_on_mute")
+        val SHAKE_TO_SKIP = booleanPreferencesKey("orvi_shake_to_skip")
+        val VOCAL_BOOST = booleanPreferencesKey("orvi_vocal_boost")
+        val STEREO_WIDENER = booleanPreferencesKey("orvi_stereo_widener")
+        val RUMBLE_FILTER = booleanPreferencesKey("orvi_rumble_filter")
+        val NIGHT_MODE = booleanPreferencesKey("orvi_night_mode")
+        val PRE_AMP_BOOST = booleanPreferencesKey("orvi_pre_amp_boost")
         val CLARITY_PRESET = intPreferencesKey("lw_clarity_preset")
         val CLARITY_ATMOS_BYPASS = booleanPreferencesKey("lw_clarity_atmos_bypass")
         val BIT_PERFECT_ENABLED = booleanPreferencesKey("lw_bit_perfect_enabled")
@@ -804,6 +822,12 @@ class SettingsPreferences @Inject constructor(
                 swapChannelsEnabled = p.readSafely(Keys.SWAP_CHANNELS) ?: false,
                 trebleBoostEnabled = p.readSafely(Keys.TREBLE_BOOST) ?: false,
                 pauseOnMuteEnabled = p.readSafely(Keys.PAUSE_ON_MUTE) ?: false,
+                shakeToSkipEnabled = p.readSafely(Keys.SHAKE_TO_SKIP) ?: false,
+                vocalBoostEnabled = p.readSafely(Keys.VOCAL_BOOST) ?: false,
+                stereoWidenerEnabled = p.readSafely(Keys.STEREO_WIDENER) ?: false,
+                rumbleFilterEnabled = p.readSafely(Keys.RUMBLE_FILTER) ?: false,
+                nightModeEnabled = p.readSafely(Keys.NIGHT_MODE) ?: false,
+                preAmpBoostEnabled = p.readSafely(Keys.PRE_AMP_BOOST) ?: false,
                 // Clarity is a single on/off again: always the Reference curve, never bypassed on spatial.
                 clarityPreset = 0,
                 clarityAtmosBypass = false,
@@ -1337,6 +1361,45 @@ class SettingsPreferences @Inject constructor(
         dataStore.edit { it[Keys.PAUSE_ON_MUTE] = enabled }
     }
 
+    suspend fun setShakeToSkipEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.SHAKE_TO_SKIP] = enabled }
+    }
+
+    suspend fun setVocalBoostEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.VOCAL_BOOST] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setStereoWidenerEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.STEREO_WIDENER] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setRumbleFilterEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.RUMBLE_FILTER] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setNightModeEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.NIGHT_MODE] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setPreAmpBoostEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.PRE_AMP_BOOST] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
     suspend fun setSystemEffectsMode(enabled: Boolean) {
         dataStore.edit { it[Keys.SYSTEM_EFFECTS_MODE] = enabled }
     }
@@ -1400,6 +1463,11 @@ class SettingsPreferences @Inject constructor(
                 it[Keys.CROSSFEED] = false
                 it[Keys.SWAP_CHANNELS] = false
                 it[Keys.TREBLE_BOOST] = false
+                it[Keys.VOCAL_BOOST] = false
+                it[Keys.STEREO_WIDENER] = false
+                it[Keys.RUMBLE_FILTER] = false
+                it[Keys.NIGHT_MODE] = false
+                it[Keys.PRE_AMP_BOOST] = false
             }
         }
     }

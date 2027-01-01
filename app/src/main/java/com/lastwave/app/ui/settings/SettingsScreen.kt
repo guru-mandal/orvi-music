@@ -1778,7 +1778,7 @@ fun SettingsScreen(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel("Pro Audio & Playback")
-                    SettingsGroup(rowCount = 6) { index, position ->
+                    SettingsGroup(rowCount = 12) { index, position ->
                         when (index) {
                             0 -> SettingsToggleCard(
                                 icon = Icons.Rounded.Bolt,
@@ -1855,7 +1855,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.treble_boost"),
                             )
-                            else -> SettingsToggleCard(
+                            5 -> SettingsToggleCard(
                                 icon = Icons.Rounded.GraphicEq,
                                 iconContainer = MaterialTheme.colorScheme.errorContainer,
                                 iconTint = MaterialTheme.colorScheme.onErrorContainer,
@@ -1869,6 +1869,96 @@ fun SettingsScreen(
                                 onCheckedChange = viewModel::setPauseOnMuteEnabled,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "playback.pause_on_mute"),
+                            )
+                            6 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Vibration,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = "Shake to Skip Track",
+                                subtitle = if (misc.shakeToSkipEnabled) {
+                                    "On • shake phone firmly to skip to next song"
+                                } else {
+                                    "Off • skip tracks hands-free by shaking device"
+                                },
+                                checked = misc.shakeToSkipEnabled,
+                                onCheckedChange = viewModel::setShakeToSkipEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "playback.shake_skip"),
+                            )
+                            7 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Mic,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = "Vocal Presence Lift",
+                                subtitle = if (misc.vocalBoostEnabled) {
+                                    "On • boosts center vocals & speech (1–4 kHz)"
+                                } else {
+                                    "Off • bring lyrics & voices forward over heavy bass"
+                                },
+                                checked = misc.vocalBoostEnabled,
+                                onCheckedChange = viewModel::setVocalBoostEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.vocal_boost"),
+                            )
+                            8 -> SettingsToggleCard(
+                                icon = Icons.Rounded.SpatialAudio,
+                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                title = "Stereo Widener",
+                                subtitle = if (misc.stereoWidenerEnabled) {
+                                    "On • expanded Mid/Side stereo soundstage"
+                                } else {
+                                    "Off • widen narrow stereo mixes for headphones"
+                                },
+                                checked = misc.stereoWidenerEnabled,
+                                onCheckedChange = viewModel::setStereoWidenerEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.stereo_widener"),
+                            )
+                            9 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Tune,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = "Rumble Filter (< 55 Hz)",
+                                subtitle = if (misc.rumbleFilterEnabled) {
+                                    "On • removes muddy sub-bass rumble"
+                                } else {
+                                    "Off • keep small speakers & earbuds distortion-free"
+                                },
+                                checked = misc.rumbleFilterEnabled,
+                                onCheckedChange = viewModel::setRumbleFilterEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.rumble_filter"),
+                            )
+                            10 -> SettingsToggleCard(
+                                icon = Icons.Rounded.DarkMode,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = "Night Mode (Loudness Limiter)",
+                                subtitle = if (misc.nightModeEnabled) {
+                                    "On • balances loud peaks for quiet night listening"
+                                } else {
+                                    "Off • gentle dynamic limiter for late-night volume"
+                                },
+                                checked = misc.nightModeEnabled,
+                                onCheckedChange = viewModel::setNightModeEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.night_mode"),
+                            )
+                            else -> SettingsToggleCard(
+                                icon = Icons.Rounded.VolumeUp,
+                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                title = "Pre-Amp Boost (+3 dB)",
+                                subtitle = if (misc.preAmpBoostEnabled) {
+                                    "On • soft-limited +3 dB loudness lift"
+                                } else {
+                                    "Off • boost quiet recordings without clipping"
+                                },
+                                checked = misc.preAmpBoostEnabled,
+                                onCheckedChange = viewModel::setPreAmpBoostEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.preamp_boost"),
                             )
                         }
                     }

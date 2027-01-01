@@ -95,8 +95,13 @@ class NativeProcessingAudioSink(
     crossfeed: () -> Boolean = { false },
     swapChannels: () -> Boolean = { false },
     trebleBoost: () -> Boolean = { false },
+    vocalBoost: () -> Boolean = { false },
+    stereoWidener: () -> Boolean = { false },
+    rumbleFilter: () -> Boolean = { false },
+    nightMode: () -> Boolean = { false },
+    preAmpBoost: () -> Boolean = { false },
 ) : AudioSink {
-    private val spatial = SpatialStage(spatialisation, eightDAudio, bassBoost, karaokeMode, monoAudio, crossfeed, swapChannels, trebleBoost)
+    private val spatial = SpatialStage(spatialisation, eightDAudio, bassBoost, karaokeMode, monoAudio, crossfeed, swapChannels, trebleBoost, vocalBoost, stereoWidener, rumbleFilter, nightMode, preAmpBoost)
     private var activeDelegate: DefaultAudioSink = fallbackDelegate
     // Read on the main thread for the signal-path verdict, written on the
     // renderer thread — volatile so bypass/stale reads never go stale.

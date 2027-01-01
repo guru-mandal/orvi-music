@@ -824,7 +824,13 @@ class MusicPlayer @Inject constructor(
     @Volatile private var crossfeedPref = false
     @Volatile private var swapChannelsPref = false
     @Volatile private var trebleBoostPref = false
+    @Volatile private var vocalBoostPref = false
+    @Volatile private var stereoWidenerPref = false
+    @Volatile private var rumbleFilterPref = false
+    @Volatile private var nightModePref = false
+    @Volatile private var preAmpBoostPref = false
     @Volatile private var pauseOnMutePref = false
+    private val shakeDetector by lazy { ShakeDetector(appContext) { onMain { if (_state.value.isPlaying) next() } } }
     @Volatile private var sponsorBlockPref = false
     /** Effective mode: pref ON and on a mixer route (bypass routes suspend). */
     @Volatile internal var systemEffectsEffective = false
@@ -2052,7 +2058,7 @@ class MusicPlayer @Inject constructor(
                     val sink = DefaultAudioSink.Builder(context)
                         .setEnableFloatOutput(enableFloatOutput)
                         .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                        .setAudioProcessors(arrayOf(SpatialisationProcessor({ spatialisationPref }, { eightDAudioPref }, { bassBoostPref }, { karaokeModePref }, { monoAudioPref }, { crossfeedPref }, { swapChannelsPref }, { trebleBoostPref })))
+                        .setAudioProcessors(arrayOf(SpatialisationProcessor({ spatialisationPref }, { eightDAudioPref }, { bassBoostPref }, { karaokeModePref }, { monoAudioPref }, { crossfeedPref }, { swapChannelsPref }, { trebleBoostPref }, { vocalBoostPref }, { stereoWidenerPref }, { rumbleFilterPref }, { nightModePref }, { preAmpBoostPref })))
                         .build()
                     return FocusAudioSink(sink) { focusGain }
                 }
@@ -2104,6 +2110,11 @@ class MusicPlayer @Inject constructor(
                     crossfeed = { crossfeedPref },
                     swapChannels = { swapChannelsPref },
                     trebleBoost = { trebleBoostPref },
+                    vocalBoost = { vocalBoostPref },
+                    stereoWidener = { stereoWidenerPref },
+                    rumbleFilter = { rumbleFilterPref },
+                    nightMode = { nightModePref },
+                    preAmpBoost = { preAmpBoostPref },
                 ).also { createdSink ->
                     createdSink.setUsbVolumeMode(
                         forceSoftware = exclusiveUsbOutput.isForceSoftwareVolume(),
@@ -2994,7 +3005,13 @@ class MusicPlayer @Inject constructor(
                 crossfeedPref = settings.crossfeedEnabled
                 swapChannelsPref = settings.swapChannelsEnabled
                 trebleBoostPref = settings.trebleBoostEnabled
+                vocalBoostPref = settings.vocalBoostEnabled
+                stereoWidenerPref = settings.stereoWidenerEnabled
+                rumbleFilterPref = settings.rumbleFilterEnabled
+                nightModePref = settings.nightModeEnabled
+                preAmpBoostPref = settings.preAmpBoostEnabled
                 pauseOnMutePref = settings.pauseOnMuteEnabled
+                onMain { runCatching { shakeDetector.setEnabled(settings.shakeToSkipEnabled) } }
                 sponsorBlockPref = settings.sponsorBlockEnabled
                 if (playerDelegate.isInitialized()) {
                     onMain {

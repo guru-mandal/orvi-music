@@ -55,6 +55,11 @@ internal class SpatialField {
     private var monoAmount = 0f
     private var crossfeedAmount = 0f
     private var trebleAmount = 0f
+    private var vocalBoostAmount = 0f
+    private var widenerAmount = 0f
+    private var rumbleAmount = 0f
+    private var nightAmount = 0f
+    private var preAmpAmount = 0f
     private var fade = 0f
     private var eightDFade = 0f
     private var bassBoostFade = 0f
@@ -62,6 +67,21 @@ internal class SpatialField {
     private var monoFade = 0f
     private var crossfeedFade = 0f
     private var trebleFade = 0f
+    private var vocalBoostFade = 0f
+    private var widenerFade = 0f
+    private var rumbleFade = 0f
+    private var nightFade = 0f
+    private var preAmpFade = 0f
+    private var rumbleLeft = 0f
+    private var rumbleRight = 0f
+    private var rumblePole = 0f
+    private var vocalLowLeft = 0f
+    private var vocalLowRight = 0f
+    private var vocalLowPole = 0f
+    private var vocalHighLeft = 0f
+    private var vocalHighRight = 0f
+    private var vocalHighPole = 0f
+    private var nightEnv = 0f
     private var swapChannels = false
     private var cfLeft = 0f
     private var cfRight = 0f
@@ -102,12 +122,20 @@ internal class SpatialField {
         crossfeed: Boolean = false,
         swapLR: Boolean = false,
         trebleBoost: Boolean = false,
+        vocalBoost: Boolean = false,
+        stereoWidener: Boolean = false,
+        rumbleFilter: Boolean = false,
+        nightMode: Boolean = false,
+        preAmpBoost: Boolean = false,
     ): Boolean {
         if (sampleRate !in 1..MAX_RATE ||
             (!on && amount == 0f && !eightD && eightDAmount == 0f &&
                 !bassBoost && bassBoostAmount == 0f && !karaoke && karaokeAmount == 0f &&
                 !mono && monoAmount == 0f && !crossfeed && crossfeedAmount == 0f &&
-                !swapLR && !trebleBoost && trebleAmount == 0f)
+                !swapLR && !trebleBoost && trebleAmount == 0f &&
+                !vocalBoost && vocalBoostAmount == 0f && !stereoWidener && widenerAmount == 0f &&
+                !rumbleFilter && rumbleAmount == 0f && !nightMode && nightAmount == 0f &&
+                !preAmpBoost && preAmpAmount == 0f)
         ) return false
         swapChannels = swapLR
         if (sampleRate != rate) {
@@ -120,6 +148,9 @@ internal class SpatialField {
             boostPole = pole(BASS_BOOST_HZ)
             cfPole = pole(CROSSFEED_HZ)
             treblePole = pole(TREBLE_HZ)
+            rumblePole = pole(RUMBLE_HZ)
+            vocalLowPole = pole(VOCAL_LOW_HZ)
+            vocalHighPole = pole(VOCAL_HIGH_HZ)
             airPole = pole(AIR_HZ)
             clear()
             // Different times on each side, so the two never add up to one audible echo.
@@ -133,6 +164,11 @@ internal class SpatialField {
         monoFade = (if (mono) 1f else -1f) / (rate * FADE_SECONDS)
         crossfeedFade = (if (crossfeed) 1f else -1f) / (rate * FADE_SECONDS)
         trebleFade = (if (trebleBoost) 1f else -1f) / (rate * FADE_SECONDS)
+        vocalBoostFade = (if (vocalBoost) 1f else -1f) / (rate * FADE_SECONDS)
+        widenerFade = (if (stereoWidener) 1f else -1f) / (rate * FADE_SECONDS)
+        rumbleFade = (if (rumbleFilter) 1f else -1f) / (rate * FADE_SECONDS)
+        nightFade = (if (nightMode) 1f else -1f) / (rate * FADE_SECONDS)
+        preAmpFade = (if (preAmpBoost) 1f else -1f) / (rate * FADE_SECONDS)
         // Rounding would slowly change the size of the circle.
         val radius = hypot(turnSin, turnCos)
         turnSin /= radius
@@ -152,9 +188,63 @@ internal class SpatialField {
         monoAmount = (monoAmount + monoFade).coerceIn(0f, 1f)
         crossfeedAmount = (crossfeedAmount + crossfeedFade).coerceIn(0f, 1f)
         trebleAmount = (trebleAmount + trebleFade).coerceIn(0f, 1f)
+        vocalBoostAmount = (vocalBoostAmount + vocalBoostFade).coerceIn(0f, 1f)
+        widenerAmount = (widenerAmount + widenerFade).coerceIn(0f, 1f)
+        rumbleAmount = (rumbleAmount + rumbleFade).coerceIn(0f, 1f)
+        nightAmount = (nightAmount + nightFade).coerceIn(0f, 1f)
+        preAmpAmount = (preAmpAmount + preAmpFade).coerceIn(0f, 1f)
 
         var workLeft = if (swapChannels) inRight else inLeft
         var workRight = if (swapChannels) inLeft else inRight
+
+        // High-pass rumble filter cutting muddy sub-55 Hz on small speakers/earbuds.
+        if (rumbleAmount > 0f) {
+            rumbleLeft += rumblePole * (workLeft - rumbleLeft)
+            rumbleRight += rumblePole * (workRight - rumbleRight)
+            workLeft -= rumbleLeft * rumbleAmount
+            workRight -= rumbleRight * rumbleAmount
+        }
+
+        // Extra-wide Mid/Side stereo soundstage expansion.
+        if (widenerAmount > 0f) {
+            val mid = (workLeft + workRight) * 0.5f
+            val side = (workLeft - workRight) * 0.5f
+            val wideL = soften(mid + side * STEREO_WIDTH)
+            val wideR = soften(mid - side * STEREO_WIDTH)
+            workLeft += (wideL - workLeft) * widenerAmount
+            workRight += (wideR - workRight) * widenerAmount
+        }
+
+        // Center vocal presence lift (1.0–4.0 kHz band-pass lift on mid channel).
+        if (vocalBoostAmount > 0f) {
+            vocalLowLeft += vocalLowPole * (workLeft - vocalLowLeft)
+            vocalLowRight += vocalLowPole * (workRight - vocalLowRight)
+            vocalHighLeft += vocalHighPole * (workLeft - vocalHighLeft)
+            vocalHighRight += vocalHighPole * (workRight - vocalHighRight)
+            val bandMid = ((vocalHighLeft - vocalLowLeft) + (vocalHighRight - vocalLowRight)) * 0.5f
+            val liftedL = soften(workLeft + bandMid * VOCAL_BOOST_GAIN)
+            val liftedR = soften(workRight + bandMid * VOCAL_BOOST_GAIN)
+            workLeft += (liftedL - workLeft) * vocalBoostAmount
+            workRight += (liftedR - workRight) * vocalBoostAmount
+        }
+
+        // Clean +3 dB soft-limited preamp gain boost for quiet tracks.
+        if (preAmpAmount > 0f) {
+            val g = 1f + (PRE_AMP_GAIN - 1f) * preAmpAmount
+            workLeft = soften(workLeft * g)
+            workRight = soften(workRight * g)
+        }
+
+        // Night Mode: gentle peak soft-compressor so quiet listening stays balanced.
+        if (nightAmount > 0f) {
+            val peak = maxOf(abs(workLeft), abs(workRight))
+            nightEnv = if (peak > nightEnv) nightEnv + 0.02f * (peak - nightEnv) else nightEnv + 0.0005f * (peak - nightEnv)
+            val targetGain = if (nightEnv > NIGHT_THRESHOLD) (NIGHT_THRESHOLD / nightEnv).coerceIn(0.45f, 1f) else 1f
+            val nightL = soften(workLeft * targetGain * 1.18f)
+            val nightR = soften(workRight * targetGain * 1.18f)
+            workLeft += (nightL - workLeft) * nightAmount
+            workRight += (nightR - workRight) * nightAmount
+        }
 
         // Gentle acoustic headphone crossfeed (~25% low-passed bleed between L and R).
         if (crossfeedAmount > 0f) {
@@ -263,6 +353,13 @@ internal class SpatialField {
         cfRight = 0f
         trebleLeft = 0f
         trebleRight = 0f
+        rumbleLeft = 0f
+        rumbleRight = 0f
+        vocalLowLeft = 0f
+        vocalLowRight = 0f
+        vocalHighLeft = 0f
+        vocalHighRight = 0f
+        nightEnv = 0f
         airMiddle = 0f
         airSide = 0f
         spaceLeft?.clear()
@@ -314,6 +411,13 @@ internal class SpatialField {
         const val CROSSFEED_MIX = 0.25f
         const val TREBLE_HZ = 4_000f
         const val TREBLE_GAIN = 0.45f
+        const val RUMBLE_HZ = 55f
+        const val VOCAL_LOW_HZ = 1_000f
+        const val VOCAL_HIGH_HZ = 4_000f
+        const val VOCAL_BOOST_GAIN = 0.55f
+        const val STEREO_WIDTH = 1.48f
+        const val PRE_AMP_GAIN = 1.41f
+        const val NIGHT_THRESHOLD = 0.35f
         const val AIR_HZ = 6_500f
         const val MIDDLE_TO_SPACE = 0.15f
         const val SIDE_TO_SPACE = 0.9f
@@ -336,6 +440,11 @@ internal class SpatialisationProcessor(
     private val crossfeedEnabled: () -> Boolean = { false },
     private val swapChannelsEnabled: () -> Boolean = { false },
     private val trebleBoostEnabled: () -> Boolean = { false },
+    private val vocalBoostEnabled: () -> Boolean = { false },
+    private val stereoWidenerEnabled: () -> Boolean = { false },
+    private val rumbleFilterEnabled: () -> Boolean = { false },
+    private val nightModeEnabled: () -> Boolean = { false },
+    private val preAmpBoostEnabled: () -> Boolean = { false },
 ) : BaseAudioProcessor() {
     private val field = SpatialField()
 
@@ -350,7 +459,7 @@ internal class SpatialisationProcessor(
         val frames = inputBuffer.remaining() / 4
         if (frames == 0) return
         val output = replaceOutputBuffer(frames * 4)
-        if (field.begin(enabled(), inputAudioFormat.sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled(), monoEnabled(), crossfeedEnabled(), swapChannelsEnabled(), trebleBoostEnabled())) {
+        if (field.begin(enabled(), inputAudioFormat.sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled(), monoEnabled(), crossfeedEnabled(), swapChannelsEnabled(), trebleBoostEnabled(), vocalBoostEnabled(), stereoWidenerEnabled(), rumbleFilterEnabled(), nightModeEnabled(), preAmpBoostEnabled())) {
             repeat(frames) {
                 field.next(inputBuffer.getShort() / 32768f, inputBuffer.getShort() / 32768f)
                 output.putShort(pcm(field.left)).putShort(pcm(field.right))
@@ -378,11 +487,16 @@ internal class SpatialStage(
     private val crossfeedEnabled: () -> Boolean = { false },
     private val swapChannelsEnabled: () -> Boolean = { false },
     private val trebleBoostEnabled: () -> Boolean = { false },
+    private val vocalBoostEnabled: () -> Boolean = { false },
+    private val stereoWidenerEnabled: () -> Boolean = { false },
+    private val rumbleFilterEnabled: () -> Boolean = { false },
+    private val nightModeEnabled: () -> Boolean = { false },
+    private val preAmpBoostEnabled: () -> Boolean = { false },
 ) {
     private val field = SpatialField()
 
     fun process(output: ByteBuffer, channelCount: Int, sampleRate: Int) {
-        if (channelCount != 2 || !field.begin(enabled(), sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled(), monoEnabled(), crossfeedEnabled(), swapChannelsEnabled(), trebleBoostEnabled())) return
+        if (channelCount != 2 || !field.begin(enabled(), sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled(), monoEnabled(), crossfeedEnabled(), swapChannelsEnabled(), trebleBoostEnabled(), vocalBoostEnabled(), stereoWidenerEnabled(), rumbleFilterEnabled(), nightModeEnabled(), preAmpBoostEnabled())) return
         val samples = output.duplicate().order(ByteOrder.nativeOrder()).asFloatBuffer()
         for (i in 0 until samples.remaining() - 1 step 2) {
             field.next(samples.get(i), samples.get(i + 1))

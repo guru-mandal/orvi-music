@@ -856,6 +856,30 @@ class SettingsViewModel @Inject constructor(
         settingsPreferences.setPauseOnMuteEnabled(enabled)
     }
 
+    fun setShakeToSkipEnabled(enabled: Boolean) = launchSettingsAction("update Shake to Skip") {
+        settingsPreferences.setShakeToSkipEnabled(enabled)
+    }
+
+    fun setVocalBoostEnabled(enabled: Boolean) = launchSettingsAction("update Vocal Boost") {
+        settingsPreferences.setVocalBoostEnabled(enabled)
+    }
+
+    fun setStereoWidenerEnabled(enabled: Boolean) = launchSettingsAction("update Stereo Widener") {
+        settingsPreferences.setStereoWidenerEnabled(enabled)
+    }
+
+    fun setRumbleFilterEnabled(enabled: Boolean) = launchSettingsAction("update Rumble Filter") {
+        settingsPreferences.setRumbleFilterEnabled(enabled)
+    }
+
+    fun setNightModeEnabled(enabled: Boolean) = launchSettingsAction("update Night Mode") {
+        settingsPreferences.setNightModeEnabled(enabled)
+    }
+
+    fun setPreAmpBoostEnabled(enabled: Boolean) = launchSettingsAction("update Pre-Amp Boost") {
+        settingsPreferences.setPreAmpBoostEnabled(enabled)
+    }
+
     fun setSystemEffectsMode(enabled: Boolean) = launchSettingsAction("update system effects mode") {
         settingsPreferences.setSystemEffectsMode(enabled)
     }
