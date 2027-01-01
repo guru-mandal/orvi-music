@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orvi Music</string>
+    <string name="tile_now_playing">Orvi Music Now Playing</string>
+    <string name="tile_now_playing_desc">View and control currently playing track on Orvi Music</string>
+    <string name="complication_now_playing">Orvi Music</string>
+    <string name="watch_only">This is the Orvi Music app for watches. Install the phone version of Orvi Music on this device.</string>
+</resources>
