@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Nic není sdíleno</string>
     <string name="jiosaavn_enabled_sub">Povoleno • nativní JioSaavn</string>
     <string name="jiosaavn_disabled_sub">Zakázáno • JioSaavn nebude použito</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Aktualizovat statistiky</string>
     <string name="stats_loading">Čtení historie naslouchání</string>
     <string name="stats_retry">Zkuste to znovu</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Pro tento rozsah nejsou k dispozici žádná hodnocení umělců.</string>
     <string name="stats_no_albums">Pro tento rozsah nejsou k dispozici žádné hodnocení alba.</string>
     <string name="stats_no_genres">Pro tento rozsah nejsou k dispozici žádná žánry.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Nálady &amp; žánry</string>
+        <string name="moods_title">Nálady &amp; žánry</string>
     <string name="moods_open_all">Procházet všechny nálady a žánry</string>
     <string name="moods_load_failed">Nelze načíst tuto stránku. Zkuste to znovu.</string>
     <string name="moods_empty">Nic zde momentálně není. Zkuste to znovu později.</string>

@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Hiçbir şey paylaşılmıyor</string>
     <string name="jiosaavn_enabled_sub">Etkinleştirildi • yerel JioSaavn yedeği</string>
     <string name="jiosaavn_disabled_sub">Devre Dışı • JioSaavn kullanılmayacak</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">İstatistikleri yenile</string>
     <string name="stats_loading">Dinleme geçmişinizi okuma</string>
     <string name="stats_retry">Tekrar dene</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Bu aralık için sanatçı sıralaması mevcut değil.</string>
     <string name="stats_no_albums">Bu aralık için albüm sıralaması yok.</string>
     <string name="stats_no_genres">Bu aralık için tür sıralaması mevcut değil.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Ruh halleri &amp; türleri</string>
+        <string name="moods_title">Ruh halleri &amp; türleri</string>
     <string name="moods_open_all">Tüm ruh hallerine ve türlere göz atın</string>
     <string name="moods_load_failed">Bu sayfa yüklenemedi. Tekrar deneyin.</string>
     <string name="moods_empty">Şu anda burada hiçbir şey yok. Daha sonra tekrar deneyin.</string>

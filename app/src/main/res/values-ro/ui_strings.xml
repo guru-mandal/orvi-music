@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Nimic nu este partajat</string>
     <string name="jiosaavn_enabled_sub">Activat • cădere autohtonă JioSaavn</string>
     <string name="jiosaavn_disabled_sub">Dezactivat • JioSaavn nu va fi utilizat</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Reîmprospătare statistici</string>
     <string name="stats_loading">Citește istoricul de ascultare</string>
     <string name="stats_retry">Încercați din nou</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Nu sunt disponibile clasamente ale artistului pentru acest interval.</string>
     <string name="stats_no_albums">Nu sunt disponibile clasamente de album pentru acest interval.</string>
     <string name="stats_no_genres">Nu sunt disponibile clasamente de gen pentru acest interval.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Dispoziții &amp; genuri</string>
+        <string name="moods_title">Dispoziții &amp; genuri</string>
     <string name="moods_open_all">Navighează toate modurile și genurile</string>
     <string name="moods_load_failed">Nu s-a putut încărca această pagină. Încercați din nou.</string>
     <string name="moods_empty">Nimic aici chiar acum. Încearcă din nou mai târziu.</string>

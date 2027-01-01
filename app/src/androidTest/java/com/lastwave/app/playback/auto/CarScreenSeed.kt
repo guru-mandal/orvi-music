@@ -134,7 +134,7 @@ class CarScreenSeed {
     /** The same file the phone's Home leaves behind (FeedRepository.home_feed.json). */
     private fun seedHome() {
         fun Song.item() = HomeShelfItem.Track(YouTubeMusicTrack(videoId, title, artist, album, cover(album), 180))
-        fun mix(name: String, id: String) = HomeShelfItem.Playlist(YouTubePlaylistSummary(id, name, "LastWave", "50 songs", cover(name)))
+        fun mix(name: String, id: String) = HomeShelfItem.Playlist(YouTubePlaylistSummary(id, name, "Orvi Music", "50 songs", cover(name)))
         val feed = FeedData(
             nativeShelves = listOf(
                 HomeShelf("Quick picks", items = songs.take(8).map { it.item() }),

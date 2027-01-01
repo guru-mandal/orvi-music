@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">No es comparteix res</string>
     <string name="jiosaavn_enabled_sub">Activat • alternativa nativa de JioSaavn</string>
     <string name="jiosaavn_disabled_sub">Desactivat • No s\'utilitzarà JioSaavn</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Actualitzar les estadístiques</string>
     <string name="stats_loading">Llegint la teva història d\'escolta</string>
     <string name="stats_retry">Torna-ho a provar</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">No hi ha cap classificació d\'artistes disponible per a aquest rang.</string>
     <string name="stats_no_albums">No hi ha cap classificació d\'àlbums disponible per a aquesta gamma.</string>
     <string name="stats_no_genres">No hi ha cap classificació de gènere disponible per a aquest rang.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Gèneres d\'humor &amp;</string>
+        <string name="moods_title">Gèneres d\'humor &amp;</string>
     <string name="moods_open_all">Navega per tots els estats d\'ànim i gèneres</string>
     <string name="moods_load_failed">No s\'ha pogut carregar aquesta pàgina. Torna-ho a provar.</string>
     <string name="moods_empty">No hi ha res aquí ara mateix. Torna-ho a provar més tard.</string>

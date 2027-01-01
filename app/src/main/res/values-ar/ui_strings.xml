@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">لا تتم مشاركة أي شيء</string>
     <string name="jiosaavn_enabled_sub">مفعّل • استخدام JioSaavn كبديل أصلي</string>
     <string name="jiosaavn_disabled_sub">معطّل • لن يتم استخدام JioSaavn</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">تحديث الإحصائيات</string>
     <string name="stats_loading">جارٍ قراءة سجل الاستماع الخاص بك</string>
     <string name="stats_retry">حاول مرة أخرى</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">لا تتوفر تصنيفات للفنانين في هذا النطاق.</string>
     <string name="stats_no_albums">لا تتوفر تصنيفات للألبومات في هذا النطاق.</string>
     <string name="stats_no_genres">لا تتوفر تصنيفات للأنواع في هذا النطاق.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">الحالات المزاجية &amp; الأنواع</string>
+        <string name="moods_title">الحالات المزاجية &amp; الأنواع</string>
     <string name="moods_open_all">تصفح كل الحالات المزاجية والأنواع</string>
     <string name="moods_load_failed">تعذر تحميل هذه الصفحة. حاول مرة أخرى.</string>
     <string name="moods_empty">لا يوجد شيء هنا الآن. حاول مرة أخرى لاحقًا.</string>

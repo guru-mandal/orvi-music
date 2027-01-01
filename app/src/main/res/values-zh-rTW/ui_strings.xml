@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">沒有什麼是共享的</string>
     <string name="jiosaavn_enabled_sub">已啟用 • 本機 JioSaavn 後備</string>
     <string name="jiosaavn_disabled_sub">已停用 • JioSaavn 將不被使用</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">重新整理統計數據</string>
     <string name="stats_loading">讀取您的收聽歷史記錄</string>
     <string name="stats_retry">再試一次</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">此範圍沒有可用的藝術家排名。</string>
     <string name="stats_no_albums">此範圍沒有可用的專輯排名。</string>
     <string name="stats_no_genres">此範圍沒有可用的流派排名。</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">心情 &amp; 類型</string>
+        <string name="moods_title">心情 &amp; 類型</string>
     <string name="moods_open_all">瀏覽所有情緒和流派</string>
     <string name="moods_load_failed">無法載入此頁面。再試一次。</string>
     <string name="moods_empty">這裡現在什麼都沒有。稍後再試。</string>

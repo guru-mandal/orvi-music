@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Semmi sincs megosztva</string>
     <string name="jiosaavn_enabled_sub">Engedélyezve • natív JioSaavn tartalék</string>
     <string name="jiosaavn_disabled_sub">Letiltva • A JioSaavn nem használható</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Statisztikák frissítése</string>
     <string name="stats_loading">A hallgatási előzmények olvasása</string>
     <string name="stats_retry">Próbáld újra</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Ebben a tartományban nem áll rendelkezésre előadói rangsor.</string>
     <string name="stats_no_albums">Ebben a tartományban nem áll rendelkezésre albumrangsor.</string>
     <string name="stats_no_genres">Ehhez a tartományhoz nem áll rendelkezésre műfaji rangsor.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Hangulatok &amp; műfajok</string>
+        <string name="moods_title">Hangulatok &amp; műfajok</string>
     <string name="moods_open_all">Böngésszen az összes hangulatban és műfajban</string>
     <string name="moods_load_failed">Nem sikerült betölteni ezt az oldalt. Próbáld újra.</string>
     <string name="moods_empty">Itt most semmi. Próbálja újra később.</string>

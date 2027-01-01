@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">कुछ भी साझा नहीं किया गया है</string>
     <string name="jiosaavn_enabled_sub">सक्षम • देशी JioSaavn फ़ॉलबैक</string>
     <string name="jiosaavn_disabled_sub">अक्षम • JioSaavn का उपयोग नहीं किया जाएगा</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">आँकड़े ताज़ा करें</string>
     <string name="stats_loading">आपके सुनने का इतिहास पढ़ना</string>
     <string name="stats_retry">पुनः प्रयास करें</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">इस श्रेणी के लिए कोई कलाकार रैंकिंग उपलब्ध नहीं है।</string>
     <string name="stats_no_albums">इस श्रेणी के लिए कोई एल्बम रैंकिंग उपलब्ध नहीं है।</string>
     <string name="stats_no_genres">इस श्रेणी के लिए कोई शैली रैंकिंग उपलब्ध नहीं है।</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">मूड्स &amp; शैलियाँ</string>
+        <string name="moods_title">मूड्स &amp; शैलियाँ</string>
     <string name="moods_open_all">सभी मनोदशाओं और शैलियों को ब्राउज़ करें</string>
     <string name="moods_load_failed">यह पेज लोड नहीं हो सका. पुनः प्रयास करें।</string>
     <string name="moods_empty">अभी यहां कुछ भी नहीं है. बाद में पुन: प्रयास।</string>

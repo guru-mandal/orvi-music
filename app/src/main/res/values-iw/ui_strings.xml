@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">שום דבר לא משותף</string>
     <string name="jiosaavn_enabled_sub">מופעל • Native JioSaavn fallback</string>
     <string name="jiosaavn_disabled_sub">מושבת • JioSaavn לא יהיה בשימוש</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">רענן סטטיסטיקה</string>
     <string name="stats_loading">קורא את היסטוריית ההאזנה שלך</string>
     <string name="stats_retry">נסה שוב</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">אין דירוגי אמנים זמינים עבור טווח זה.</string>
     <string name="stats_no_albums">אין דירוגי אלבומים זמינים עבור טווח זה.</string>
     <string name="stats_no_genres">אין דירוג ז\'אנר זמין עבור טווח זה.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">מצבי רוח &amp; ז\'אנרים</string>
+        <string name="moods_title">מצבי רוח &amp; ז\'אנרים</string>
     <string name="moods_open_all">עיין בכל מצבי הרוח והז\'אנרים</string>
     <string name="moods_load_failed">לא ניתן היה לטעון את הדף הזה. נסה שוב.</string>
     <string name="moods_empty">שום דבר כאן כרגע. נסה שוב מאוחר יותר.</string>

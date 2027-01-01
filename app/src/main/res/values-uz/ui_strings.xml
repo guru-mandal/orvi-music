@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Hech narsa ulashilmaydi</string>
     <string name="jiosaavn_enabled_sub">Yoqilgan • mahalliy JioSaavn zaxirasi</string>
     <string name="jiosaavn_disabled_sub">Oʻchirilgan • JioSaavn ishlatilmaydi</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Statistikani yangilash</string>
     <string name="stats_loading">Tinglash tarixini o\'qish</string>
     <string name="stats_retry">Qayta urinib koʻring</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Bu diapazon uchun rassomlar reytingi mavjud emas.</string>
     <string name="stats_no_albums">Bu diapazon uchun albom reytinglari mavjud emas.</string>
     <string name="stats_no_genres">Bu diapazon uchun janrlar reytingi mavjud emas.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Moods &amp; janrlari</string>
+        <string name="moods_title">Moods &amp; janrlari</string>
     <string name="moods_open_all">Barcha kayfiyat va janrlarni ko\'rib chiqing</string>
     <string name="moods_load_failed">Bu sahifani yuklab bo‘lmadi. Qayta urinib ko\'ring.</string>
     <string name="moods_empty">Bu yerda hozir hech narsa yo‘q. Keyinroq qayta urining.</string>

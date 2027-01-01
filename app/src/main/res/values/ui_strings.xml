@@ -349,7 +349,7 @@
     <string name="jiosaavn_enabled_sub">Enabled • native JioSaavn fallback</string>
     <string name="jiosaavn_disabled_sub">Disabled • JioSaavn will not be used</string>
 
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Refresh statistics</string>
     <string name="stats_loading">Reading your listening history</string>
     <string name="stats_retry">Try again</string>
@@ -405,8 +405,7 @@
     <string name="stats_no_albums">No album rankings available for this range.</string>
     <string name="stats_no_genres">No genre rankings available for this range.</string>
 
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Moods &amp; genres</string>
+        <string name="moods_title">Moods &amp; genres</string>
     <string name="moods_open_all">Browse all moods and genres</string>
     <string name="moods_load_failed">Couldn’t load this page. Try again.</string>
     <string name="moods_empty">Nothing here right now. Try again later.</string>

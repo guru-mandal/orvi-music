@@ -20,7 +20,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Shares what other providers found with the LastWave lyrics catalogue (clashgram.org): the
+ * Optional lyrics contribution stub (disabled by default in Orvi Music): the
  * recording's ISRC, and the synced lyrics. The server only fills gaps (an ISRC where a track has
  * none, lyrics where a song is missing) and counts this against the same per-IP limit as lookups,
  * so the app sends at most one push per song per session and never retries.

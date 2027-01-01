@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Nada é compartilhado</string>
     <string name="jiosaavn_enabled_sub">Habilitado • fallback nativo de JioSaavn</string>
     <string name="jiosaavn_disabled_sub">Desativado • JioSaavn não será usado</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Atualizar estatísticas</string>
     <string name="stats_loading">Lendo seu histórico de escutas</string>
     <string name="stats_retry">Tente novamente</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Nenhuma classificação de artista disponível para esse intervalo.</string>
     <string name="stats_no_albums">Não há classificações de álbum disponíveis para este intervalo.</string>
     <string name="stats_no_genres">Não há classificações de gênero disponíveis para esta faixa.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Moods &amp; genres</string>
+        <string name="moods_title">Moods &amp; genres</string>
     <string name="moods_open_all">Procure todos os humores e gêneros</string>
     <string name="moods_load_failed">Não foi possível carregar esta página. Tente novamente.</string>
     <string name="moods_empty">Nada aqui agora. Tente novamente mais tarde.</string>

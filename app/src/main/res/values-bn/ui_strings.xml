@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">কিছুই শেয়ার করা হয় না</string>
     <string name="jiosaavn_enabled_sub">সক্রিয় • নেটিভ JioSaavn ফলব্যাক</string>
     <string name="jiosaavn_disabled_sub">নিষ্ক্রিয় • JioSaavn ব্যবহার করা হবে না</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">পরিসংখ্যান রিফ্রেশ করুন</string>
     <string name="stats_loading">আপনার গান শোনার ইতিহাস পড়া হচ্ছে</string>
     <string name="stats_retry">আবার চেষ্টা করুন</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">এই সময়সীমার জন্য কোনো শিল্পীর র‍্যাঙ্কিং পাওয়া যায়নি।</string>
     <string name="stats_no_albums">এই সময়সীমার জন্য কোনো অ্যালবামের র‍্যাঙ্কিং পাওয়া যায়নি।</string>
     <string name="stats_no_genres">এই সময়সীমার জন্য কোনো ঘরানার র‍্যাঙ্কিং পাওয়া যায়নি।</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">মুড ও ঘরানা</string>
+        <string name="moods_title">মুড ও ঘরানা</string>
     <string name="moods_open_all">সব মুড এবং ঘরানা দেখুন</string>
     <string name="moods_load_failed">এই পেজটি লোড করা যায়নি। আবার চেষ্টা করুন।</string>
     <string name="moods_empty">এই মুহূর্তে এখানে কিছু নেই। পরে আবার চেষ্টা করুন।</string>

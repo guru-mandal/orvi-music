@@ -23,7 +23,7 @@ class TvPhoneAddonsTest {
 
     @Test fun `every code is new and has the form the page reads`() {
         val address = TvPhoneLink().address
-        assertThat(address).matches("https://tvaddons\\.clashgram\\.org/#[A-Za-z0-9_-]{22}\\.[A-Za-z0-9_-]{43}")
+        assertThat(address).matches("#[A-Za-z0-9_-]{22}\\.[A-Za-z0-9_-]{43}")
         assertThat(TvPhoneLink().address).isNotEqualTo(address)
     }
 }

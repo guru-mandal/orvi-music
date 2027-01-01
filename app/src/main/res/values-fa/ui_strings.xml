@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">هیچ چیز مشترک نیست</string>
     <string name="jiosaavn_enabled_sub">فعال • بازگشتی اصلی JioSaavn</string>
     <string name="jiosaavn_disabled_sub">غیر فعال • JioSaavn استفاده نخواهد شد</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">تازه کردن آمار</string>
     <string name="stats_loading">خواندن تاریخچه شنیداری شما</string>
     <string name="stats_retry">دوباره امتحان کنید</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">هیچ رتبه‌بندی هنرمندی برای این محدوده موجود نیست.</string>
     <string name="stats_no_albums">هیچ رتبه بندی آلبومی برای این محدوده موجود نیست.</string>
     <string name="stats_no_genres">هیچ رتبه بندی ژانری برای این محدوده موجود نیست.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Moods ژانرهای &amp;</string>
+        <string name="moods_title">Moods ژانرهای &amp;</string>
     <string name="moods_open_all">همه حالات و ژانرها را مرور کنید</string>
     <string name="moods_load_failed">این صفحه بارگیری نشد. دوباره امتحان کنید.</string>
     <string name="moods_empty">فعلا اینجا چیزی نیست بعداً دوباره امتحان کنید.</string>

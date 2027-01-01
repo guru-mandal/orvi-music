@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Ingenting delas</string>
     <string name="jiosaavn_enabled_sub">Aktiverad • infödda JioSaavn reserv</string>
     <string name="jiosaavn_disabled_sub">• JioSaavn kommer inte att användas</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Uppdatera statistik</string>
     <string name="stats_loading">Läsa din lyssningshistorik</string>
     <string name="stats_retry">Försök igen</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Inga artister ranking tillgängliga för detta sortiment.</string>
     <string name="stats_no_albums">Inga album ranking tillgängliga för detta sortiment.</string>
     <string name="stats_no_genres">Inga genrerankingar tillgängliga för detta sortiment.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Humör &amp; genrer</string>
+        <string name="moods_title">Humör &amp; genrer</string>
     <string name="moods_open_all">Bläddra bland alla stämningar och genrer</string>
     <string name="moods_load_failed">Det gick inte att läsa in sidan. Försök igen.</string>
     <string name="moods_empty">Inget här just nu. Försök igen senare.</string>

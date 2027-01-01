@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Không có gì được chia sẻ</string>
     <string name="jiosaavn_enabled_sub">Đã bật • dự phòng JioSaavn gốc</string>
     <string name="jiosaavn_disabled_sub">Đã tắt • JioSaavn sẽ không được sử dụng</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Làm mới số liệu thống kê</string>
     <string name="stats_loading">Đọc lịch sử nghe của bạn</string>
     <string name="stats_retry">Thử lại</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Không có bảng xếp hạng nghệ sĩ có sẵn cho phạm vi này.</string>
     <string name="stats_no_albums">Không có bảng xếp hạng album nào cho phạm vi này.</string>
     <string name="stats_no_genres">Không có bảng xếp hạng thể loại có sẵn cho phạm vi này.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Tâm trạng thể loại &amp;</string>
+        <string name="moods_title">Tâm trạng thể loại &amp;</string>
     <string name="moods_open_all">Duyệt tất cả tâm trạng và thể loại</string>
     <string name="moods_load_failed">Không thể tải trang này. Hãy thử lại.</string>
     <string name="moods_empty">Hiện tại không có gì ở đây. Hãy thử lại sau.</string>

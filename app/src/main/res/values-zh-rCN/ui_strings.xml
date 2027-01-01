@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">不分享任何内容</string>
     <string name="jiosaavn_enabled_sub">已启用 · 使用内置 JioSaavn 备用音源</string>
     <string name="jiosaavn_disabled_sub">已关闭 · 不使用 JioSaavn</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">刷新统计</string>
     <string name="stats_loading">正在读取播放记录</string>
     <string name="stats_retry">重试</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">这段时间内暂无艺人排行。</string>
     <string name="stats_no_albums">这段时间内暂无专辑排行。</string>
     <string name="stats_no_genres">这段时间内暂无曲风排行。</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">心情与流派</string>
+        <string name="moods_title">心情与流派</string>
     <string name="moods_open_all">浏览全部心情和曲风</string>
     <string name="moods_load_failed">无法加载此页面，请重试。</string>
     <string name="moods_empty">暂无内容，请稍后再试。</string>

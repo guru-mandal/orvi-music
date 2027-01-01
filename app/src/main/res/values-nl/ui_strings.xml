@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Er wordt niets gedeeld</string>
     <string name="jiosaavn_enabled_sub">Ingeschakeld • native JioSaavn fallback</string>
     <string name="jiosaavn_disabled_sub">Uitgeschakeld • JioSaavn zal niet worden gebruikt</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Statistieken vernieuwen</string>
     <string name="stats_loading">Lees je luistergeschiedenis</string>
     <string name="stats_retry">Opnieuw proberen</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Geen artiest ranglijsten beschikbaar voor dit bereik.</string>
     <string name="stats_no_albums">Geen albumklassen beschikbaar voor dit bereik.</string>
     <string name="stats_no_genres">Geen genre ranglijsten beschikbaar voor dit bereik.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Moods &amp; genres</string>
+        <string name="moods_title">Moods &amp; genres</string>
     <string name="moods_open_all">Blader door alle stemmingen en genres</string>
     <string name="moods_load_failed">Kon deze pagina niet laden. Probeer het opnieuw.</string>
     <string name="moods_empty">Niets hier op dit moment. Probeer het later opnieuw.</string>

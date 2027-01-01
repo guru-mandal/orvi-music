@@ -8,19 +8,19 @@ class AppUpdateManagerTest {
     private val sampleAssets = listOf(
         ReleaseAsset(
             name = "LastWave-v4.2.4-android7.apk",
-            downloadUrl = "https://github.com/Clash-Projects/LastWave-Native/releases/download/4.2.4/LastWave-v4.2.4-android7.apk",
+            downloadUrl = "https://github.com/guru-mandal/orvi-music/releases/download/1.0.0/OrviMusic-v1.0.0-android7.apk",
         ),
         ReleaseAsset(
             name = "LastWave-v4.2.4-universal-uncompressed.apk",
-            downloadUrl = "https://github.com/Clash-Projects/LastWave-Native/releases/download/4.2.4/LastWave-v4.2.4-universal-uncompressed.apk",
+            downloadUrl = "https://github.com/guru-mandal/orvi-music/releases/download/1.0.0/OrviMusic-v1.0.0-universal-uncompressed.apk",
         ),
         ReleaseAsset(
             name = "LastWave-v4.2.4-universal.apk",
-            downloadUrl = "https://github.com/Clash-Projects/LastWave-Native/releases/download/4.2.4/LastWave-v4.2.4-universal.apk",
+            downloadUrl = "https://github.com/guru-mandal/orvi-music/releases/download/1.0.0/OrviMusic-v1.0.0-universal.apk",
         ),
         ReleaseAsset(
             name = "SHA256SUMS.txt",
-            downloadUrl = "https://github.com/Clash-Projects/LastWave-Native/releases/download/4.2.4/SHA256SUMS.txt",
+            downloadUrl = "https://github.com/guru-mandal/orvi-music/releases/download/1.0.0/SHA256SUMS.txt",
         ),
     )
 

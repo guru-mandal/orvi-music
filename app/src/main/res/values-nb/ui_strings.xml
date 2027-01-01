@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Ingenting deles</string>
     <string name="jiosaavn_enabled_sub">Aktivert • nativ JioSaavn fallback</string>
     <string name="jiosaavn_disabled_sub">Deaktivert • JioSaavn vil ikke bli brukt</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Oppdatere statistikk</string>
     <string name="stats_loading">Leser din lyttehistorie</string>
     <string name="stats_retry">Prøv igjen</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Ingen artistrangering tilgjengelig for dette området.</string>
     <string name="stats_no_albums">Ingen albumrangering tilgjengelig for dette området.</string>
     <string name="stats_no_genres">Ingen sjanger-rangering tilgjengelig for denne rekkevidden.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Mønster &amp; sjangre</string>
+        <string name="moods_title">Mønster &amp; sjangre</string>
     <string name="moods_open_all">Bla gjennom alle varer og sjangere</string>
     <string name="moods_load_failed">Kunne ikke laste denne siden. Prøv igjen.</string>
     <string name="moods_empty">Ingenting her akkurat nå. Prøv igjen senere.</string>

@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Нет ничего общего</string>
     <string name="jiosaavn_enabled_sub">Включено • родной резерв JioSaavn</string>
     <string name="jiosaavn_disabled_sub">Отключено • JioSaavn не будет использоваться</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Обновить статистику</string>
     <string name="stats_loading">Чтение истории прослушивания</string>
     <string name="stats_retry">Попробовать еще раз</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Нет рейтинга исполнителей для этого диапазона.</string>
     <string name="stats_no_albums">Нет рейтинга альбомов для этого диапазона.</string>
     <string name="stats_no_genres">Нет рейтинга жанров для этого диапазона.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Настроения &amp; жанров</string>
+        <string name="moods_title">Настроения &amp; жанров</string>
     <string name="moods_open_all">Просмотреть все настроения и жанры</string>
     <string name="moods_load_failed">Не удалось загрузить эту страницу. Повторите попытку.</string>
     <string name="moods_empty">Здесь ничего нет. Попробуйте позже.</string>

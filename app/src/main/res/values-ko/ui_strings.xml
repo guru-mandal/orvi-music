@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">공유된 내용이 없습니다.</string>
     <string name="jiosaavn_enabled_sub">사용 설정됨 • 기본 JioSaavn 대체</string>
     <string name="jiosaavn_disabled_sub">비활성화됨 • JioSaavn이 사용되지 않습니다.</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">통계 새로 고침</string>
     <string name="stats_loading">청취 기록 읽기</string>
     <string name="stats_retry">다시 시도하세요</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">이 범위에는 아티스트 순위가 없습니다.</string>
     <string name="stats_no_albums">이 범위에는 앨범 순위가 없습니다.</string>
     <string name="stats_no_genres">이 범위에는 장르 순위가 없습니다.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">기분 &amp; 장르</string>
+        <string name="moods_title">기분 &amp; 장르</string>
     <string name="moods_open_all">모든 분위기와 장르를 찾아보세요</string>
     <string name="moods_load_failed">이 페이지를 로드할 수 없습니다. 다시 시도해 보세요.</string>
     <string name="moods_empty">지금은 아무것도 없습니다. 나중에 다시 시도하세요.</string>

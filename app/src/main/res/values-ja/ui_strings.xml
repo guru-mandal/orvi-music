@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">何も共有されていません</string>
     <string name="jiosaavn_enabled_sub">有効化された • ネイティブの JioSaavn フォールバック</string>
     <string name="jiosaavn_disabled_sub">無効 • JioSaavn は使用されません</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">統計情報を更新</string>
     <string name="stats_loading">リスニング履歴を読んでいます</string>
     <string name="stats_retry">もう一度やり直してください</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">この範囲で利用可能なアーティストランキングはありません。</string>
     <string name="stats_no_albums">この範囲で利用可能なアルバムランキングはありません。</string>
     <string name="stats_no_genres">この範囲で利用可能なジャンルランキングはありません。</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">ムード &amp; ジャンル</string>
+        <string name="moods_title">ムード &amp; ジャンル</string>
     <string name="moods_open_all">すべての気分とジャンルを閲覧する</string>
     <string name="moods_load_failed">このページを読み込めませんでした。もう一度やり直してください。</string>
     <string name="moods_empty">現在ここには何もありません。後でもう一度お試しください。</string>

@@ -175,14 +175,14 @@ class OnlineSkinsTest {
 
     // An entry exactly as the plugins repository's CI writes it, extra keys included.
     @Test fun readsThePluginRepositorysEntries() {
-        val text = """[{"id": "sample-lissajous", "name": "Lissajous", "author": "LastWave", "version": "1.0", "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code", "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-lissajous-1.0-d66529c4142e.lwp", "sha256": "d66529c4142ee4c9c3e4516be7ed20bd9988b417599c58765d2a574a37a56c6f", "size": 2422, "format": 1, "code": true}]"""
+        val text = """[{"id": "sample-lissajous", "name": "Lissajous", "author": "Orvi Music", "version": "1.0", "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code", "download": "https://github.com/guru-mandal/orvi-music-plugins/releases/download/lwp/sample-lissajous-1.0-d66529c4142e.lwp", "sha256": "d66529c4142ee4c9c3e4516be7ed20bd9988b417599c58765d2a574a37a56c6f", "size": 2422, "format": 1, "code": true}]"""
         val skin = OnlineSkins.parse(text).single()
         assertThat(skin.id).isEqualTo("sample-lissajous")
         assertThat(skin.download.encodedPath).endsWith(".lwp")
     }
 
     @Test fun sumsAndRanksSkinsByReleaseDownloadsAndSplitsNewSection() {
-        val base = "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp"
+        val base = "https://github.com/guru-mandal/orvi-music-plugins/releases/download/lwp"
         val skins = OnlineSkins.parse(
             """[${entry(id = "dusk", download = "$base/dusk-1.0-aaaa.lwp")},
                 ${entry(id = "pixel", download = "$base/pixel-1.0-bbbb.lwp")},

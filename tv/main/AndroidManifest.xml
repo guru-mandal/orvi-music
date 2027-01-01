@@ -35,7 +35,7 @@
             android:launchMode="singleTask"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|fontScale|colorMode"
             android:screenOrientation="landscape"
-            android:theme="@style/Theme.LastWave.Tv"
+            android:theme="@style/Theme.OrviMusic.Tv"
             android:banner="@drawable/tv_banner"
             android:icon="@drawable/tv_launcher_icon"
             android:windowSoftInputMode="adjustResize">

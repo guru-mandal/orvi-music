@@ -827,7 +827,7 @@ class SettingsPreferences @Inject constructor(
                 jamDisplayName = p.readSafely(Keys.JAM_DISPLAY_NAME)?.trim().orEmpty(),
                 jamServerUrl = p.readSafely(Keys.JAM_SERVER_URL)?.trim().let { raw ->
                     when {
-                        raw.isNullOrBlank() || raw == "wss://jam.clashprojects.qd.je/ws" || raw == "wss://jam.clashgram.org/ws" -> ""
+                        raw.isNullOrBlank() -> ""
                         else -> raw
                     }
                 },

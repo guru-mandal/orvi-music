@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Mitään ei jaeta</string>
     <string name="jiosaavn_enabled_sub">Käytössä • natiivi JioSaavn fallback</string>
     <string name="jiosaavn_disabled_sub">Poistettu käytöstä • JioSaavn ei käytetä</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Päivitä tilastot</string>
     <string name="stats_loading">Luetaan kuunteluhistoriaasi</string>
     <string name="stats_retry">Yritä uudelleen</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Tälle alueelle ei ole tarjolla artistien sijoituksia.</string>
     <string name="stats_no_albums">Albumin sijoituksia ei ole saatavilla tälle alueelle.</string>
     <string name="stats_no_genres">Ei genren sijoituksia saatavilla tälle alueelle.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Moods &amp; tyylilajit</string>
+        <string name="moods_title">Moods &amp; tyylilajit</string>
     <string name="moods_open_all">Selaa kaikkia tunnelmia ja tyylilajeja</string>
     <string name="moods_load_failed">Sivua ei voitu ladata. Yritä uudelleen.</string>
     <string name="moods_empty">Ei mitään täällä juuri nyt. Yritä myöhemmin uudelleen.</string>

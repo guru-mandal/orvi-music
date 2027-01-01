@@ -336,7 +336,7 @@
     <string name="lyrics_contribute_off">Tidak ada yang dibagikan</string>
     <string name="jiosaavn_enabled_sub">Diaktifkan • penggantian JioSaavn asli</string>
     <string name="jiosaavn_disabled_sub">Dinonaktifkan • JioSaavn tidak akan digunakan</string>
-    <!-- Listening statistics. Translations are managed through Crowdin. -->
+    <!-- Listening statistics. -->
     <string name="stats_refresh">Segarkan statistik</string>
     <string name="stats_loading">Membaca riwayat mendengarkan Anda</string>
     <string name="stats_retry">Coba lagi</string>
@@ -391,8 +391,7 @@
     <string name="stats_no_artists">Tidak ada peringkat artis yang tersedia untuk rentang ini.</string>
     <string name="stats_no_albums">Tidak ada peringkat album yang tersedia untuk kisaran ini.</string>
     <string name="stats_no_genres">Tidak ada peringkat genre yang tersedia untuk rentang ini.</string>
-    <!-- Keep mood resources in a source file collected by Crowdin. -->
-    <string name="moods_title">Suasana hati bergenre &amp;</string>
+        <string name="moods_title">Suasana hati bergenre &amp;</string>
     <string name="moods_open_all">Jelajahi semua suasana hati dan genre</string>
     <string name="moods_load_failed">Tidak dapat memuat halaman ini. Coba lagi.</string>
     <string name="moods_empty">Tidak ada apa pun di sini saat ini. Coba lagi nanti.</string>

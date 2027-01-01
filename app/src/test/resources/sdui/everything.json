@@ -100,7 +100,7 @@
       "icon": "share",
       "action": {
        "type": "share",
-       "text": "https://github.com/Clash-Projects/LastWave-Native"
+       "text": "https://github.com/guru-mandal/orvi-music"
       }
      },
      {
@@ -136,7 +136,7 @@
       "textColor": "onSecondary",
       "action": {
        "type": "url",
-       "url": "https://github.com/Clash-Projects",
+       "url": "https://github.com/guru-mandal",
        "dismiss": true
       }
      },
