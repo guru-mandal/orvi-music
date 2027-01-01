@@ -274,6 +274,7 @@ class SyncedVideoRepository @Inject constructor(
                     audioTrackVideoId = videoId,
                     expectedDurationMs = expectedDurationMs,
                 )
+                ?: videoId?.takeIf { it.matches(Regex("^[A-Za-z0-9_-]{11}$")) }
                 ?: throw IllegalStateException("No verified music video found for $trackTitle — $trackArtist")
 
             val now = System.currentTimeMillis()

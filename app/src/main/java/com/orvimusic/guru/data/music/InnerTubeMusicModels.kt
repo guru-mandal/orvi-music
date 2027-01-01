@@ -448,9 +448,9 @@ internal val DIRECT_FAST_CLIENT_ORDER = listOf(
     "VISIONOS_1_02",
 )
 internal const val VIDEO_LOG_TAG = "InnerTubeVideo"
-internal val VIDEO_CLIENT_ORDER = listOf("VISIONOS", "ANDROID_VR", "IOS", "TVHTML5")
+internal val VIDEO_CLIENT_ORDER = listOf("VISIONOS", "ANDROID_VR", "IOS", "TVHTML5", "TVHTML5_SIMPLY", "ANDROID_MUSIC")
 internal val ALIGNMENT_AUDIO_CLIENT_ORDER = listOf("VISIONOS", "ANDROID_VR")
-internal const val VIDEO_CLIENT_TIMEOUT_MS = 6_000L
+internal const val VIDEO_CLIENT_TIMEOUT_MS = 10_000L
 internal const val VIDEO_CIPHER_CONTEXT_TTL_MS = 30 * 60 * 1000L
 internal const val MAX_VIDEO_PROBES_PER_CLIENT = 2
 internal const val MAX_FORMAT_PROBES_PER_CLIENT = 4

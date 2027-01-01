@@ -3492,9 +3492,9 @@ class InnerTubeMusicApi @Inject constructor(
         const val YOUTUBE_PROMOTE_BUDGET_MS = 12_000L
         const val VIDEO_LOG_TAG = "InnerTubeVideo"
         /** Clients that return video formats without a signed-in session. */
-        val VIDEO_CLIENT_ORDER = listOf("VISIONOS", "ANDROID_VR", "IOS", "TVHTML5")
+        val VIDEO_CLIENT_ORDER = listOf("VISIONOS", "ANDROID_VR", "IOS", "TVHTML5", "TVHTML5_SIMPLY", "ANDROID_MUSIC")
         val ALIGNMENT_AUDIO_CLIENT_ORDER = listOf("VISIONOS", "ANDROID_VR")
-        const val VIDEO_CLIENT_TIMEOUT_MS = 6_000L
+        const val VIDEO_CLIENT_TIMEOUT_MS = 10_000L
         const val VIDEO_CIPHER_CONTEXT_TTL_MS = 30 * 60 * 1000L
         const val MAX_VIDEO_PROBES_PER_CLIENT = 2
         const val MAX_FORMAT_PROBES_PER_CLIENT = 4

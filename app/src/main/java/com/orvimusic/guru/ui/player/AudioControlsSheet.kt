@@ -999,8 +999,107 @@ internal fun AudioControlsSheet(
                     }
                 }
             }
+
+            // OrviTune & Pro Audio quick toggles directly inside the Player sheet
+            val orviSettingsVm: com.orvimusic.guru.ui.settings.SettingsViewModel = hiltViewModel()
+            val orviMisc by orviSettingsVm.misc.collectAsStateWithLifecycle()
+            OrviPlayerFeaturesCard(
+                misc = orviMisc,
+                vm = orviSettingsVm,
+            )
         }
         }
+    }
+}
+
+@Composable
+private fun OrviPlayerFeaturesCard(
+    misc: com.orvimusic.guru.data.local.MiscSettings,
+    vm: com.orvimusic.guru.ui.settings.SettingsViewModel,
+) {
+    Surface(
+        shape = SkinCornerShape(22.dp),
+        color = if (LocalIsDarkTheme.current) Color(0xFF150F2B) else MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(
+                1.dp,
+                Color(0xFFA855F7).copy(alpha = 0.45f),
+                SkinCornerShape(22.dp),
+            ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(
+                text = "OrviTune & Pro Audio",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = if (LocalIsDarkTheme.current) Color(0xFFA855F7) else MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = "Live audio modes & playback controls right from the player",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+            OrviSheetToggleRow("8D Audio", "Circular rotating stereo orbit", misc.eightDAudio, vm::setEightDAudio)
+            OrviSheetToggleRow("Slowed + Reverb", "0.85x speed/pitch with hall reverb", misc.slowedReverbEnabled, vm::setSlowedReverbEnabled)
+            OrviSheetToggleRow("Nightcore / Sped-Up", "1.25x energetic tempo & pitch", misc.nightcoreEnabled, vm::setNightcoreEnabled)
+            OrviSheetToggleRow("Bass Boost", "Low-shelf punch under 120 Hz", misc.bassBoostEnabled, vm::setBassBoostEnabled)
+            OrviSheetToggleRow("Karaoke Vocal Remover", "Mid/Side center vocal reduction", misc.karaokeModeEnabled, vm::setKaraokeModeEnabled)
+            OrviSheetToggleRow("Treble Boost", "Crisp highs above 4 kHz", misc.trebleBoostEnabled, vm::setTrebleBoostEnabled)
+            OrviSheetToggleRow("Vocal Presence Lift", "Clearer vocals (1–4 kHz)", misc.vocalBoostEnabled, vm::setVocalBoostEnabled)
+            OrviSheetToggleRow("Stereo Widener", "Expanded soundstage width", misc.stereoWidenerEnabled, vm::setStereoWidenerEnabled)
+            OrviSheetToggleRow("Rumble Filter", "Cut sub-bass mud below 55 Hz", misc.rumbleFilterEnabled, vm::setRumbleFilterEnabled)
+            OrviSheetToggleRow("Headphone Crossfeed", "Natural speaker-like stereo blend", misc.crossfeedEnabled, vm::setCrossfeedEnabled)
+            OrviSheetToggleRow("Night Mode Limiter", "Softer peaks for late listening", misc.nightModeEnabled, vm::setNightModeEnabled)
+            OrviSheetToggleRow("Pre-Amp Boost (+3 dB)", "Extra headroom for quiet tracks", misc.preAmpBoostEnabled, vm::setPreAmpBoostEnabled)
+            OrviSheetToggleRow("Auto-Skip Silence", "Jump over quiet gaps automatically", misc.skipSilenceEnabled, vm::setSkipSilenceEnabled)
+            OrviSheetToggleRow("Mono Audio", "Combine left & right channels", misc.monoAudioEnabled, vm::setMonoAudioEnabled)
+            OrviSheetToggleRow("Swap L/R Channels", "Reverse stereo channels", misc.swapChannelsEnabled, vm::setSwapChannelsEnabled)
+            OrviSheetToggleRow("Pause on Mute", "Pause when media volume hits 0", misc.pauseOnMuteEnabled, vm::setPauseOnMuteEnabled)
+            OrviSheetToggleRow("SponsorBlock Skip", "Skip non-music YouTube segments", misc.sponsorBlockEnabled, vm::setSponsorBlockEnabled)
+            OrviSheetToggleRow("Shake to Skip", "Shake phone to skip to next song", misc.shakeToSkipEnabled, vm::setShakeToSkipEnabled)
+        }
+    }
+}
+
+@Composable
+private fun OrviSheetToggleRow(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onCheckedChange(!checked) }
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            modifier = Modifier.semantics { contentDescription = title },
+        )
     }
 }
 

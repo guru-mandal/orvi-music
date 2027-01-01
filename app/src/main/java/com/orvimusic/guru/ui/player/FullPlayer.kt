@@ -147,6 +147,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -2459,6 +2460,7 @@ internal fun FullPlayer(
                             CompositionLocalProvider(
                                 LocalLyricsAlignment provides if (tabletFullscreen) LyricsAlignment(centered = true) else LocalLyricsAlignment.current,
                             ) {
+                            Box(Modifier.fillMaxSize()) {
                             Row(Modifier.fillMaxSize()) {
                                 if (isTabletLandscape) {
                                     LandscapeArtworkPane(
@@ -2527,6 +2529,38 @@ internal fun FullPlayer(
                                     },
                                 )
                                 }
+                                if (!showHeader) {
+                                    LiquidGlassSurface(
+                                        onClick = hapticClick {
+                                            if (lyricsFullscreen) {
+                                                lyricsFullscreen = false
+                                            } else {
+                                                onTabChange(FullPlayerTab.NOW_PLAYING)
+                                            }
+                                        },
+                                        shape = CircleShape,
+                                        color = liquidGlassContainerColor(Color(0xFF0F0B1E).copy(alpha = 0.72f)),
+                                        contentColor = Color.White,
+                                        glassModifier = Modifier.liquidGlassChrome(
+                                            CircleShape,
+                                            LocalLiquidGlass.current,
+                                            LiquidGlassPreset.FloatingControls,
+                                        ),
+                                        modifier = Modifier
+                                            .align(Alignment.TopStart)
+                                            .statusBarsPadding()
+                                            .padding(start = 16.dp, top = 12.dp)
+                                            .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape)
+                                            .size(44.dp),
+                                    ) {
+                                        Icon(
+                                            Icons.Rounded.ArrowBack,
+                                            contentDescription = textContext.getString(R.string.player_back_to_player),
+                                            modifier = Modifier.size(24.dp),
+                                        )
+                                    }
+                                }
+                            }
                             }
             }
             @Composable
