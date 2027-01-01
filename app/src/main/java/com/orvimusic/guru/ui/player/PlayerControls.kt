@@ -429,14 +429,14 @@ internal fun TransportRow(
             },
             interactionSource = prevInteraction,
             shape = CircleShape,
-            color = sideContainer,
-            contentColor = sideContent,
+            color = if (ios) sideContainer else Color(0xFF0F0B1E).copy(alpha = 0.88f),
+            contentColor = if (ios) sideContent else Color(0xFFFF2E5B),
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
             modifier = Modifier
                 .size(sideSize)
                 .then(
-                    if (!ios) Modifier.border(1.dp, playerForeground.copy(alpha = 0.16f), CircleShape) else Modifier,
+                    if (!ios) Modifier.border(1.6.dp, Color(0xFFFF2E5B), CircleShape) else Modifier,
                 )
                 .playerLikeNextTarget()
                 .graphicsLayer {
@@ -449,6 +449,7 @@ internal fun TransportRow(
                     Icons.Rounded.SkipPrevious,
                     textContext.getString(R.string.desc_previous),
                     Modifier.size(if (ios) 44.dp else if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = prevNudge.value },
+                    tint = if (ios) sideContent else Color(0xFFFF2E5B),
                 )
             }
         }
@@ -473,9 +474,10 @@ internal fun TransportRow(
                 listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE)),
             )
         }
-        val useOrviCyberPlay = !ios && !isPillGlassActive
+        // Always show V3 Electric Cyber Rim even when Liquid Glass is active.
+        val useOrviCyberPlay = !ios
         LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(pillShape, LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls, interactionSource = playInteraction),
+            glassModifier = Modifier.liquidGlassChrome(pillShape, if (useOrviCyberPlay) false else LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls, interactionSource = playInteraction),
             onClick = hapticClick(if (state.isPlaying) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn) {
                 scope.launch {
                     playPulse.snapTo(1.07f)
@@ -485,18 +487,16 @@ internal fun TransportRow(
             },
             interactionSource = playInteraction,
             shape = pillShape,
-            // A3 Orvi Cyber Tactile: deep obsidian capsule wrapped in tri-color gradient ring.
-            color = if (ios) Color.Transparent else if (useOrviCyberPlay) Color(0xFF150F2B) else liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.primary),
-            contentColor = if (ios) playerForeground else if (useOrviCyberPlay) Color.White else if (isPillGlassActive) {
-                if (isTranslucent) playerForeground else MaterialTheme.colorScheme.primary
-            } else if (isTranslucent) playerForeground.copy(alpha = 0.94f) else MaterialTheme.colorScheme.onPrimary,
+            // V3 Electric Cyber Rim: deep obsidian capsule wrapped in tri-color neon gradient ring.
+            color = if (ios) Color.Transparent else Color(0xFF0B0816).copy(alpha = 0.92f),
+            contentColor = if (ios) playerForeground else Color(0xFFE9D5FF),
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
             modifier = Modifier
                 .width(pillWidth)
                 .height(if (isTranslucent) 56.dp else 60.dp)
                 .then(
-                    if (useOrviCyberPlay) Modifier.border(1.8.dp, orviCyberRing, pillShape) else Modifier,
+                    if (useOrviCyberPlay) Modifier.border(1.9.dp, orviCyberRing, pillShape) else Modifier,
                 )
                 .playerLikePauseTarget()
                 .graphicsLayer {
@@ -547,14 +547,14 @@ internal fun TransportRow(
             },
             interactionSource = nextInteraction,
             shape = CircleShape,
-            color = sideContainer,
-            contentColor = sideContent,
+            color = if (ios) sideContainer else Color(0xFF0F0B1E).copy(alpha = 0.88f),
+            contentColor = if (ios) sideContent else Color(0xFF22D3EE),
             tonalElevation = 0.dp,
             shadowElevation = 0.dp,
             modifier = Modifier
                 .size(sideSize)
                 .then(
-                    if (!ios) Modifier.border(1.dp, playerForeground.copy(alpha = 0.16f), CircleShape) else Modifier,
+                    if (!ios) Modifier.border(1.6.dp, Color(0xFF22D3EE), CircleShape) else Modifier,
                 )
                 .playerLikeNextTarget()
                 .graphicsLayer {
@@ -567,6 +567,7 @@ internal fun TransportRow(
                     Icons.Rounded.SkipNext,
                     textContext.getString(R.string.desc_next),
                     Modifier.size(if (ios) 44.dp else if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = nextNudge.value },
+                    tint = if (ios) sideContent else Color(0xFF22D3EE),
                 )
             }
         }
@@ -599,19 +600,19 @@ internal fun PlayerModeButton(
     val tonalSurface = LocalMonetUtilitySurface.current
     val selectedTone = if (active) LocalSelectedUtility.current else null
     val container by animateColorAsState(
-        selectedTone?.fill ?: if (active && translucent) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
+        selectedTone?.fill ?: if (active && !useGlass) foreground.copy(alpha = 0.20f)
+        else if (active && translucent) foreground.copy(alpha = 0.22f)
         else if (active && tonalSurface != null) androidx.compose.ui.graphics.lerp(
-            tonalSurface, MaterialTheme.colorScheme.primary, 0.28f,
+            tonalSurface, foreground, 0.28f,
         )
-        else if (active) MaterialTheme.colorScheme.primaryContainer
+        else if (active) foreground.copy(alpha = 0.22f)
         else if (useGlass) liquidGlassContainerColor(background)
         else background,
         label = "modeContainer",
     )
     val content by animateColorAsState(
-        selectedTone?.ink ?: if (active && translucent) MaterialTheme.colorScheme.primary
-        else if (active && tonalSurface != null) MaterialTheme.colorScheme.onSurface
-        else if (active) MaterialTheme.colorScheme.onPrimaryContainer else foreground, label = "modeContent",
+        selectedTone?.ink ?: foreground,
+        label = "modeContent",
     )
     val glassModifier = if (useGlass) {
         Modifier.liquidGlassChrome(shape, LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = interaction)
@@ -717,22 +718,22 @@ internal fun PlayerUtilityControls(
                 description = if (state.shuffleEnabled) textContext.getString(R.string.player_shuffle_on) else textContext.getString(R.string.player_shuffle_off),
                 icon = Icons.Rounded.Shuffle,
                 onClick = player::toggleShuffle,
-                background = segmentColor,
-                foreground = pillForeground,
+                background = if (ios) segmentColor else Color(0xFF0F0B1E).copy(alpha = 0.88f),
+                foreground = if (ios) pillForeground else Color(0xFF22D3EE),
                 shape = if (ios) SkinCornerShape(
                     topStart = CornerSize(50), bottomStart = CornerSize(50),
                     topEnd = CornerSize(8.dp), bottomEnd = CornerSize(8.dp),
                 ) else tileShape,
                 iconSize = iconSize,
-                useGlass = glass,
+                useGlass = if (ios) glass else false,
                 isTranslucent = translucent,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
                     .then(
                         if (!ios) Modifier.border(
-                            1.dp,
-                            if (state.shuffleEnabled) Color(0xFF22D3EE).copy(alpha = 0.55f) else pillForeground.copy(alpha = 0.12f),
+                            if (state.shuffleEnabled) 1.5.dp else 1.2.dp,
+                            Color(0xFF22D3EE).copy(alpha = if (state.shuffleEnabled) 1f else 0.62f),
                             tileShape,
                         ) else Modifier,
                     ),
@@ -755,19 +756,19 @@ internal fun PlayerUtilityControls(
                 description = audioDescription,
                 icon = if (isCustomAudio) Icons.Rounded.Tune else Icons.Rounded.VolumeUp,
                 onClick = onOpenAudioControls,
-                background = segmentColor,
-                foreground = pillForeground,
+                background = if (ios) segmentColor else Color(0xFF0F0B1E).copy(alpha = 0.88f),
+                foreground = if (ios) pillForeground else Color(0xFFC084FC),
                 shape = if (ios) SkinCornerShape(8.dp) else tileShape,
                 iconSize = iconSize,
-                useGlass = glass,
+                useGlass = if (ios) glass else false,
                 isTranslucent = translucent,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
                     .then(
                         if (!ios) Modifier.border(
-                            1.dp,
-                            if (isCustomAudio) Color(0xFFA855F7).copy(alpha = 0.55f) else pillForeground.copy(alpha = 0.12f),
+                            if (isCustomAudio) 1.5.dp else 1.2.dp,
+                            Color(0xFFA855F7).copy(alpha = if (isCustomAudio) 1f else 0.62f),
                             tileShape,
                         ) else Modifier,
                     ),
@@ -782,22 +783,22 @@ internal fun PlayerUtilityControls(
                 },
                 icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
                 onClick = player::cycleRepeatMode,
-                background = segmentColor,
-                foreground = pillForeground,
+                background = if (ios) segmentColor else Color(0xFF0F0B1E).copy(alpha = 0.88f),
+                foreground = if (ios) pillForeground else Color(0xFFFF2E5B),
                 shape = if (ios) SkinCornerShape(
                     topStart = CornerSize(8.dp), bottomStart = CornerSize(8.dp),
                     topEnd = CornerSize(50), bottomEnd = CornerSize(50),
                 ) else tileShape,
                 iconSize = iconSize,
-                useGlass = glass,
+                useGlass = if (ios) glass else false,
                 isTranslucent = translucent,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
                     .then(
                         if (!ios) Modifier.border(
-                            1.dp,
-                            if (state.repeatMode != Player.REPEAT_MODE_OFF) Color(0xFFFF2E5B).copy(alpha = 0.55f) else pillForeground.copy(alpha = 0.12f),
+                            if (state.repeatMode != Player.REPEAT_MODE_OFF) 1.5.dp else 1.2.dp,
+                            Color(0xFFFF2E5B).copy(alpha = if (state.repeatMode != Player.REPEAT_MODE_OFF) 1f else 0.62f),
                             tileShape,
                         ) else Modifier,
                     ),

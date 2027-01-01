@@ -6,7 +6,10 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
@@ -101,17 +104,21 @@ internal fun BestPartButton(
                 .clickable(role = Role.Button) { bestPart?.let(onSeek) }
                 .padding(vertical = if (compact) 4.dp else 6.dp)
                 .clip(CircleShape)
-                .liquidGlassChrome(CircleShape, LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls)
-                .background(liquidGlassContainerColor(foreground.copy(alpha = 0.14f)))
+                .background(Color(0xFF0F0B1E).copy(alpha = 0.88f))
+                .border(
+                    width = 1.2.dp,
+                    brush = Brush.horizontalGradient(listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE))),
+                    shape = CircleShape,
+                )
                 .padding(horizontal = 16.dp, vertical = if (compact) 4.dp else 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = foreground, modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Color(0xFFFF2E5B), modifier = Modifier.size(16.dp))
             Text(
                 stringResource(R.string.player_best_part),
                 style = MaterialTheme.typography.labelLarge,
-                color = foreground,
+                color = Color.White,
                 maxLines = 1,
             )
         }

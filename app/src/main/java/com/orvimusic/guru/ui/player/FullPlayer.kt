@@ -2361,16 +2361,17 @@ internal fun FullPlayer(
                                                 val lyricsContainer = LocalPlayerButtonContainer.current
                                                 val lyricsContent = LocalPlayerButtonContent.current
                                                 LiquidGlassSurface(
-                                                    glassModifier = Modifier.liquidGlassChrome(CircleShape, LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = lyricsInteraction),
+                                                    glassModifier = Modifier.liquidGlassChrome(CircleShape, false, LiquidGlassPreset.PlayerControls, interactionSource = lyricsInteraction),
                                                     onClick = hapticClick { onPlayerLyricsChange(true) },
                                                     interactionSource = lyricsInteraction,
                                                     shape = CircleShape,
-                                                    color = liquidGlassContainerColor(lyricsContainer ?: playerForeground.copy(alpha = 0.14f)),
-                                                    contentColor = (lyricsContent ?: playerForeground).copy(alpha = 0.90f),
+                                                    color = Color(0xFF0F0B1E).copy(alpha = 0.88f),
+                                                    contentColor = Color(0xFF22D3EE),
                                                     tonalElevation = 0.dp,
                                                     shadowElevation = 0.dp,
                                                     modifier = Modifier
                                                         .size(46.dp)
+                                                        .border(1.5.dp, Color(0xFF22D3EE), CircleShape)
                                                         .graphicsLayer {
                                                             scaleX = lyricsScale
                                                             scaleY = lyricsScale
@@ -2380,6 +2381,7 @@ internal fun FullPlayer(
                                                         Icon(
                                                             Icons.Rounded.FormatQuote,
                                                             contentDescription = stringResource(R.string.player_show_lyrics_cd),
+                                                            tint = Color(0xFF22D3EE),
                                                             modifier = Modifier.size(24.dp),
                                                         )
                                                     }

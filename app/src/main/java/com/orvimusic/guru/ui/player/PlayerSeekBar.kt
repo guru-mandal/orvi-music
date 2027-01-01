@@ -457,9 +457,7 @@ internal fun PlayerProgressSlider(
     val playerForeground = LocalPlayerForeground.current
     val effectiveStyle = if (seekbarStyle != SeekbarStyle.DEFAULT) seekbarStyle else if (wavy) SeekbarStyle.WAVY else SeekbarStyle.DEFAULT
     val dragged by interactionSource.collectIsDraggedAsState()
-    val primary = if (playerForeground.luminance() < 0.5f) MaterialTheme.colorScheme.primary else remember(primaryColor) {
-        primaryColor.ensureLuminousForDarkBackground(0.38f)
-    }
+    val primary = Color(0xFFA855F7)
     val tertiary = remember(tertiaryColor) {
         tertiaryColor.ensureLuminousForDarkBackground(0.28f)
     }
@@ -467,7 +465,7 @@ internal fun PlayerProgressSlider(
     val range = (valueRange.endInclusive - valueRange.start).coerceAtLeast(0.0001f)
     val current = value()
     val fraction = ((current - valueRange.start) / range).coerceIn(0f, 1f)
-    val thumbColor = if (enabled) primary else playerForeground.copy(alpha = 0.34f)
+    val thumbColor = if (enabled) Color(0xFF22D3EE) else playerForeground.copy(alpha = 0.34f)
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Box(
