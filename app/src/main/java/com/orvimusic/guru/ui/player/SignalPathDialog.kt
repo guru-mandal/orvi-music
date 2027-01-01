@@ -596,21 +596,12 @@ fun SignalPathDialog(
                         }
                     }
                 }
-                Row(
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
-                    Spacer(Modifier.width(8.dp))
-                    OutlinedButton(
-                        onClick = {
-                            if (onDowngrade?.invoke() == true) onDismiss()
-                        },
-                        enabled = onDowngrade != null,
-                    ) {
-                        Text("↓ Downgrade")
-                    }
+                    Text(stringResource(R.string.common_close), color = Color.White)
                 }
             }
         }
