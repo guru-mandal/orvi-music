@@ -312,7 +312,7 @@ private fun SharePainter.frontPage(): ShareLayout {
     val words = words(area, 78f, R.font.playfair_display_700_normal, weight = 700, gap = 0.34f)
     return ShareLayout { c, t ->
         fill(c, page, CREAM, 6f)
-        label(c, "The LastWave Times", page.centerX(), page.top + 26f, if (tall) 84f else 70f, DARK, right - x, font = R.font.playfair_display_700_normal, align = Paint.Align.CENTER)
+        label(c, "The Orvi Music Times", page.centerX(), page.top + 26f, if (tall) 84f else 70f, DARK, right - x, font = R.font.playfair_display_700_normal, align = Paint.Align.CENTER)
         fill(c, RectF(x, rule, right, rule + 5f), DARK)
         fill(c, RectF(x, rule + 10f, right, rule + 12f), DARK)
         if (size > 0f) cover(c, RectF(x, head, x + size, head + size), grey = true)

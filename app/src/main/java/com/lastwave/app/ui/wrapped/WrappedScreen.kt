@@ -421,7 +421,7 @@ private fun WrappedEmptyScreen(
                     textAlign = TextAlign.Center,
                 )
                 Text(
-                    text = "Play music in LastWave or connect Last.fm, ListenBrainz, or Libre.fm in Settings to build your $year archive.",
+                    text = "Play music in Orvi Music or connect Last.fm, ListenBrainz, or Libre.fm in Settings to build your $year archive.",
                     style = Xp.body,
                     color = palette.fgMuted,
                     textAlign = TextAlign.Center,

@@ -29,7 +29,7 @@ internal fun WearOsSettingsPanel(viewModel: SettingsViewModel) {
             style = MaterialTheme.typography.titleMedium,
         )
         Text(
-            "Install LastWave on your paired Wear OS watch. Use the watch to control the music on your phone, or play it on the watch itself.",
+            "Install Orvi Music on your paired Wear OS watch. Use the watch to control the music on your phone, or play it on the watch itself.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

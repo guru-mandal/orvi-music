@@ -44,6 +44,7 @@ class RecommendationRepositoryTest {
     ).also {
         every { settings.settings } returns flowOf(MiscSettings(recommendationSource = source))
         every { spotifyPreferences.isConnected } returns flowOf(connected)
+        coEvery { spotifyPreferences.isSpotifyEnabled() } returns true
         coEvery { relatedGraph.relatedFor(any(), any(), any(), any()) } returns listOf(youtubeTrackFallback)
     }
 
