@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.png" alt="Orvi Music App Icon" width="112" height="112" />
+
 # Orvi Music
 
 **Modern, Ad-Free Native Android Music Player with Material 3 Expressive, Liquid Glass UI, Bit-Perfect Audio & Synced Lyrics.**
