@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">白色標誌搭配黑色條紋線條</string>
     <string name="app_icon_black">黑曜黑</string>
     <string name="app_icon_black_sub">黑色標誌搭配白色條紋線條</string>
-    <string name="settings_lastwave_theme">Orvi Music 經典主題</string>
-    <string name="settings_lastwave_theme_sub">專屬標誌配色 • 電光萊姆 &amp; 黑曜青</string>
+    <string name="settings_orvimusic_theme">Orvi Music 經典主題</string>
+    <string name="settings_orvimusic_theme_sub">專屬標誌配色 • 電光萊姆 &amp; 黑曜青</string>
     <string name="settings_amoled">AMOLED 模式</string>
     <string name="settings_amoled_sub">純黑背景（僅限深色模式）</string>
     <string name="settings_legacy_colors">使用舊版配色</string>

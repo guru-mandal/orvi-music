@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">黒いストリップラインのある白いロゴ</string>
     <string name="app_icon_black">黒曜石</string>
     <string name="app_icon_black_sub">白いストリップラインの黒のロゴ</string>
-    <string name="settings_lastwave_theme">Orvi Music 署名のテーマ</string>
-    <string name="settings_lastwave_theme_sub">オーダーメイドのロゴパレット • エレクトリックライム &amp; 黒曜石</string>
+    <string name="settings_orvimusic_theme">Orvi Music 署名のテーマ</string>
+    <string name="settings_orvimusic_theme_sub">オーダーメイドのロゴパレット • エレクトリックライム &amp; 黒曜石</string>
     <string name="settings_amoled">AMOLED モード</string>
     <string name="settings_amoled_sub">純黒の背景</string>
     <string name="settings_legacy_colors">レガシーカラーを使用する</string>

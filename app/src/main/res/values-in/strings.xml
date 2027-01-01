@@ -7,9 +7,9 @@
     <string name="wave_widget_strip_description">Pemutar sampul penuh dengan tombol suka, sebelumnya, putar, berikutnya, dan acak; ubah ukuran antara 3×1 dan 4×1</string>
     <string name="wave_widget_glass_name">\"Orvi Music widget kaca · 2×2\"</string>
     <string name="wave_widget_glass_description">Pemutar kaca persegi tetap dengan warna sampul, progres, dan kontrol pemutaran</string>
-    <string name="wave_widget_circular_name">\"Lastwave berbentuk lingkaran · 2×2\"</string>
+    <string name="wave_widget_circular_name">\"OrviMusic berbentuk lingkaran · 2×2\"</string>
     <string name="wave_widget_circular_description">Sampul lingkaran tetap dengan cincin gelombang serta kontrol sebelumnya, putar, dan berikutnya</string>
-    <string name="wave_widget_library_name">\"Lastwave Daftar Pustaka\"</string>
+    <string name="wave_widget_library_name">\"OrviMusic Daftar Pustaka\"</string>
     <string name="wave_widget_library_description">Sedang diputar, empat lagu terbaru, dan akses cepat; ubah ukuran antara 3×2 dan 4×2</string>
     <string name="wave_widget_recently_played">\"Baru saja diputar\"</string>
     <string name="wave_widget_coming_next">\"Yang akan datang\"</string>
@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Logo putih dengan garis strip hitam</string>
     <string name="app_icon_black">\"hitam obsidia\"</string>
     <string name="app_icon_black_sub">Logo hitam dengan garis strip putih</string>
-    <string name="settings_lastwave_theme">Tema Khas Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Palet logo khusus • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Tema Khas Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Palet logo khusus • Electric Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">Mode AMOLED</string>
     <string name="settings_amoled_sub">Latar hitam pekat</string>
     <string name="settings_legacy_colors">Gunakan warna lama</string>

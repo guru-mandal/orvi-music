@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">검은색 스트립 라인이 있는 흰색 로고</string>
     <string name="app_icon_black">옵시디언 블랙</string>
     <string name="app_icon_black_sub">흰색 스트립 라인이 있는 검은색 로고</string>
-    <string name="settings_lastwave_theme">Orvi Music 시그니처 테마</string>
-    <string name="settings_lastwave_theme_sub">전용 로고 팔레트 • 일렉트릭 라임 &amp; 옵시디언 틸</string>
+    <string name="settings_orvimusic_theme">Orvi Music 시그니처 테마</string>
+    <string name="settings_orvimusic_theme_sub">전용 로고 팔레트 • 일렉트릭 라임 &amp; 옵시디언 틸</string>
     <string name="settings_amoled">AMOLED 모드</string>
     <string name="settings_amoled_sub">순수 검은 배경</string>
     <string name="settings_legacy_colors">기존 색상 사용</string>

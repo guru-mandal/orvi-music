@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">لوگوی سفید با خطوط نوار مشکی</string>
     <string name="app_icon_black">مشکی ابسیدین</string>
     <string name="app_icon_black_sub">لوگوی مشکی با خطوط نوار سفید</string>
-    <string name="settings_lastwave_theme">پوسته اختصاصی Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">پالت اختصاصی لوگو • لیمویی الکتریک &amp; سبزآبی ابسیدین</string>
+    <string name="settings_orvimusic_theme">پوسته اختصاصی Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">پالت اختصاصی لوگو • لیمویی الکتریک &amp; سبزآبی ابسیدین</string>
     <string name="settings_amoled">حالت AMOLED</string>
     <string name="settings_amoled_sub">پس‌زمینه مشکی خالص (فقط در حالت تیره)</string>
     <string name="settings_legacy_colors">استفاده از رنگ‌های قدیمی</string>

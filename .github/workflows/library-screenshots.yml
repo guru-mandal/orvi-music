@@ -4,8 +4,8 @@ on:
   pull_request:
     branches: [ main, master ]
     paths:
-      - 'app/src/main/java/com/lastwave/app/ui/playlist/**'
-      - 'app/src/androidTest/java/com/lastwave/app/ui/playlist/LibraryCardsScreenshotTest.kt'
+      - 'app/src/main/java/com/orvimusic/guru/ui/playlist/**'
+      - 'app/src/androidTest/java/com/orvimusic/guru/ui/playlist/LibraryCardsScreenshotTest.kt'
       - '.github/workflows/library-screenshots.yml'
   workflow_dispatch:
 
@@ -68,8 +68,8 @@ jobs:
             adb shell wm dismiss-keyguard
             adb install -r -g apks/debug/app-debug.apk
             adb install -r -g apks/androidTest/debug/app-debug-androidTest.apk
-            adb shell am instrument -w -r -e class com.lastwave.app.ui.playlist.LibraryCardsScreenshotTest com.lastwave.app.test/androidx.test.runner.AndroidJUnitRunner | tee instrumentation.txt
-            adb pull /sdcard/Android/data/com.lastwave.app/files/library-screenshots screenshots
+            adb shell am instrument -w -r -e class com.orvimusic.guru.ui.playlist.LibraryCardsScreenshotTest com.orvimusic.guru.test/androidx.test.runner.AndroidJUnitRunner | tee instrumentation.txt
+            adb pull /sdcard/Android/data/com.orvimusic.guru/files/library-screenshots screenshots
             grep -Eq '^OK \([1-9][0-9]* tests?\)' instrumentation.txt
       - name: Capture emulator logs
         if: always()

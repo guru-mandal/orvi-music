@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Vit logotyp med svarta strecklinjer</string>
     <string name="app_icon_black">Obsidian svart</string>
     <string name="app_icon_black_sub">Svart logotyp med vita remsrader</string>
-    <string name="settings_lastwave_theme">Tema Orvi Music Signatur</string>
-    <string name="settings_lastwave_theme_sub">Anpassad logotyppalett • Elektrisk Lime &amp; Obsidian Kricka</string>
+    <string name="settings_orvimusic_theme">Tema Orvi Music Signatur</string>
+    <string name="settings_orvimusic_theme_sub">Anpassad logotyppalett • Elektrisk Lime &amp; Obsidian Kricka</string>
     <string name="settings_amoled">AMOLED-läge</string>
     <string name="settings_amoled_sub">Ren svart bakgrund (endast mörkt läge)</string>
     <string name="settings_legacy_colors">Använd äldre färger</string>

@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">काली पट्टी रेखाओं के साथ सफ़ेद लोगो</string>
     <string name="app_icon_black">ऑब्सीडियन ब्लैक</string>
     <string name="app_icon_black_sub">सफ़ेद पट्टी रेखाओं के साथ काला लोगो</string>
-    <string name="settings_lastwave_theme">लास्टवेव सिग्नेचर थीम</string>
-    <string name="settings_lastwave_theme_sub">लोगो आइकन के रंगों पर आधारित स्पेशल थीम • इलेक्ट्रिक लाइम और टील</string>
+    <string name="settings_orvimusic_theme">लास्टवेव सिग्नेचर थीम</string>
+    <string name="settings_orvimusic_theme_sub">लोगो आइकन के रंगों पर आधारित स्पेशल थीम • इलेक्ट्रिक लाइम और टील</string>
     <string name="settings_amoled">AMOLED मोड</string>
     <string name="settings_amoled_sub">शुद्ध काली पृष्ठभूमि</string>
     <string name="settings_legacy_colors">पुराने रंगों का उपयोग करें</string>

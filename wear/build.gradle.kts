@@ -13,7 +13,7 @@ evaluationDependsOn(":app")
 val phoneAndroid = project(":app").extensions.getByType<AppExtension>()
 
 android {
-    namespace = "com.lastwave.wear"
+    namespace = "com.orvimusic.wear"
     compileSdk = 37
 
     defaultConfig {

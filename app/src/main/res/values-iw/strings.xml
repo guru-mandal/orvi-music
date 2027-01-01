@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">לוגו לבן עם פסים שחורים</string>
     <string name="app_icon_black">שחור אובסידיאן</string>
     <string name="app_icon_black_sub">לוגו שחור עם פסים לבנים</string>
-    <string name="settings_lastwave_theme">ערכת הנושא הייחודית של Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">פלטת לוגו מותאמת • ליים חשמלי וטורקיז אובסידיאן</string>
+    <string name="settings_orvimusic_theme">ערכת הנושא הייחודית של Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">פלטת לוגו מותאמת • ליים חשמלי וטורקיז אובסידיאן</string>
     <string name="settings_amoled">מצב AMOLED</string>
     <string name="settings_amoled_sub">רקע שחור טהור (במצב כהה בלבד)</string>
     <string name="settings_legacy_colors">שימוש בצבעים קודמים</string>

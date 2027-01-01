@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Logo bianco con linee nere</string>
     <string name="app_icon_black">Nero ossidiana</string>
     <string name="app_icon_black_sub">Logo nero con linee bianche</string>
-    <string name="settings_lastwave_theme">Tema signature Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Palette del logo • Electric Lime e Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Tema signature Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Palette del logo • Electric Lime e Obsidian Teal</string>
     <string name="settings_amoled">Modalità AMOLED</string>
     <string name="settings_amoled_sub">Sfondo nero puro (solo tema scuro)</string>
     <string name="settings_legacy_colors">Usa colori tradizionali</string>

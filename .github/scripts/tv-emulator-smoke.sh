@@ -4,10 +4,10 @@ set -euo pipefail
 trap 'adb logcat -d > tv-logcat.txt || true' EXIT
 
 adb install tv-apk/*.apk
-adb shell pm grant com.lastwave.app android.permission.READ_MEDIA_AUDIO
-adb shell pm grant com.lastwave.app android.permission.POST_NOTIFICATIONS || true
+adb shell pm grant com.orvimusic.guru android.permission.READ_MEDIA_AUDIO
+adb shell pm grant com.orvimusic.guru android.permission.POST_NOTIFICATIONS || true
 adb logcat -c
-adb shell am start -W -n com.lastwave.app/.tv.TvActivity
+adb shell am start -W -n com.orvimusic.guru/.tv.TvActivity
 sleep 5
 adb shell uiautomator dump /sdcard/tv-focus-initial.xml
 adb pull /sdcard/tv-focus-initial.xml tv-focus-initial.xml
@@ -27,15 +27,15 @@ adb shell uiautomator dump /sdcard/tv-home.xml
 adb pull /sdcard/tv-home.xml tv-home.xml
 grep -Fq 'content-desc="Home"' tv-home.xml
 adb shell mkdir -p /sdcard/Music
-adb push lastwave-tv-smoke.wav /sdcard/Music/lastwave-tv-smoke.wav
-adb shell am start -W -n com.lastwave.app/.tv.TvActivity -a android.intent.action.VIEW -d file:///sdcard/Music/lastwave-tv-smoke.wav -t audio/wav
+adb push orvimusic-tv-smoke.wav /sdcard/Music/orvimusic-tv-smoke.wav
+adb shell am start -W -n com.orvimusic.guru/.tv.TvActivity -a android.intent.action.VIEW -d file:///sdcard/Music/orvimusic-tv-smoke.wav -t audio/wav
 sleep 8
 adb shell dumpsys media_session > tv-session-playing.txt
 grep -Fq 'state=PlaybackState {state=PLAYING(3)' tv-session-playing.txt
-grep -Fq 'description=lastwave-tv-smoke' tv-session-playing.txt
+grep -Fq 'description=orvimusic-tv-smoke' tv-session-playing.txt
 adb shell uiautomator dump /sdcard/tv-player.xml
 adb pull /sdcard/tv-player.xml tv-player.xml
-grep -Fq 'lastwave-tv-smoke' tv-player.xml
+grep -Fq 'orvimusic-tv-smoke' tv-player.xml
 adb shell input keyevent KEYCODE_MEDIA_PAUSE
 sleep 1
 adb shell dumpsys media_session > tv-session-paused.txt
@@ -49,8 +49,8 @@ sleep 1
 adb shell dumpsys media_session > tv-session-stopped.txt
 grep -Fq 'state=PlaybackState {state=PAUSED(2)' tv-session-stopped.txt
 adb shell input keyevent KEYCODE_MEDIA_PLAY
-adb shell pidof com.lastwave.app
+adb shell pidof com.orvimusic.guru
 adb logcat -d > tv-logcat.txt
-if grep -E 'FATAL EXCEPTION|Fatal signal|ANR in com.lastwave.app' tv-logcat.txt; then
+if grep -E 'FATAL EXCEPTION|Fatal signal|ANR in com.orvimusic.guru' tv-logcat.txt; then
     exit 1
 fi

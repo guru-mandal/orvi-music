@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Valkoinen logo mustalla kaistalla</string>
     <string name="app_icon_black">Obsidiaani Musta</string>
     <string name="app_icon_black_sub">Musta logo valkoisilla kaistaleilla</string>
-    <string name="settings_lastwave_theme">Lastwaven Allekirjoitusteema</string>
-    <string name="settings_lastwave_theme_sub">Bespoke logo paletti • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">OrviMusicn Allekirjoitusteema</string>
+    <string name="settings_orvimusic_theme_sub">Bespoke logo paletti • Electric Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">AMOLED-tila</string>
     <string name="settings_amoled_sub">Pelkkä musta tausta (vain arkkitila)</string>
     <string name="settings_legacy_colors">Käytä vanhoja värejä</string>

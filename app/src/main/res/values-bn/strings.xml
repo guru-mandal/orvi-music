@@ -108,8 +108,8 @@
     <string name="app_icon_white_sub">সাদা লোগো</string>
     <string name="app_icon_black">অবসিডিয়ান কালো</string>
     <string name="app_icon_black_sub">সাদা স্ট্রিপ লাইন সহ কালো লোগো</string>
-    <string name="settings_lastwave_theme">Orvi Music স্বাক্ষর থিম</string>
-    <string name="settings_lastwave_theme_sub">বেসপোক লোগো প্যালেট • ইলেকট্রিক লাইম এবং অবসিডিয়ান টিল</string>
+    <string name="settings_orvimusic_theme">Orvi Music স্বাক্ষর থিম</string>
+    <string name="settings_orvimusic_theme_sub">বেসপোক লোগো প্যালেট • ইলেকট্রিক লাইম এবং অবসিডিয়ান টিল</string>
     <string name="settings_amoled">AMOLED মোড</string>
     <string name="settings_amoled_sub">বিশুদ্ধ কালো ব্যাকগ্রাউন্ড (শুধুমাত্র ডার্ক মোড)</string>
     <string name="settings_legacy_colors">লিগ্যাসি রং ব্যবহার করুন</string>

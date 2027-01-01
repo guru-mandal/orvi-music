@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Hvid logo med sorte strimler linjer</string>
     <string name="app_icon_black">Obsidisk Sort</string>
     <string name="app_icon_black_sub">Sort logo med hvide strimler linjer</string>
-    <string name="settings_lastwave_theme">Orvi Music Signaturtema</string>
-    <string name="settings_lastwave_theme_sub">Bespoke logo palet • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Orvi Music Signaturtema</string>
+    <string name="settings_orvimusic_theme_sub">Bespoke logo palet • Electric Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">AMOLED Tilstand</string>
     <string name="settings_amoled_sub">Ren sort baggrund (kun ark tilstand)</string>
     <string name="settings_legacy_colors">Brug ældre farver</string>

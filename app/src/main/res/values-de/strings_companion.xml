@@ -13,7 +13,7 @@
     <string name="companion_connected">Verbunden mit %1$s</string>
     <string name="companion_connecting">Verbinde mit %1$s</string>
     <string name="companion_forget">Desktop vergessen</string>
-    <string name="companion_pair_instructions">Öffnen Sie auf Ihrem Computer Lastwave-Einstellungen → Integrationen → Desktop-Fernbedienung und zeigen Sie den QR-Code an.</string>
+    <string name="companion_pair_instructions">Öffnen Sie auf Ihrem Computer OrviMusic-Einstellungen → Integrationen → Desktop-Fernbedienung und zeigen Sie den QR-Code an.</string>
     <string name="companion_scan">Scan QR code</string>
     <string name="companion_scan_prompt">Scannen Sie den auf Orvi Music Desktop angezeigten QR-Code</string>
     <string name="companion_manual_pair">Code manuell eingeben</string>

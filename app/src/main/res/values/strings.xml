@@ -119,8 +119,8 @@
     <string name="app_icon_black_sub">Black logo with white strip lines</string>
     <string name="settings_ios_theme">iOS theme</string>
     <string name="settings_ios_theme_sub">Glass switches and grouped controls</string>
-    <string name="settings_lastwave_theme">Orvi Music Signature Theme</string>
-    <string name="settings_lastwave_theme_sub">Bespoke logo palette • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Orvi Music Signature Theme</string>
+    <string name="settings_orvimusic_theme_sub">Bespoke logo palette • Electric Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">AMOLED Mode</string>
     <string name="settings_amoled_sub">Pure black background (Dark mode only)</string>
     <string name="settings_legacy_colors">Use legacy colours</string>

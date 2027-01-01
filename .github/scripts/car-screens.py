@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Photographs LastWave on the car emulator's own media screens.
+"""Photographs OrviMusic on the car emulator's own media screens.
 
 Android Auto and Android Automotive draw the media app themselves from the same
 browse tree and media session, so this shows what a driver gets. The app must be
@@ -13,7 +13,7 @@ import time
 import xml.etree.ElementTree as ET
 
 OUT = "car-screens"
-SERVICE = "com.lastwave.app/com.lastwave.app.playback.MusicPlaybackService"
+SERVICE = "com.orvimusic.guru/com.orvimusic.guru.playback.MusicPlaybackService"
 problems = []
 
 
@@ -139,7 +139,7 @@ def main():
         file.write("\n".join(problems))
     print("\n".join(problems) or "every step was found")
     crash = adb("logcat", "-d", "-b", "crash")
-    if "com.lastwave.app" in crash or "com.android.car.media" in crash:
+    if "com.orvimusic.guru" in crash or "com.android.car.media" in crash:
         sys.exit("A crash while the car screens were open:\n" + crash)
 
 

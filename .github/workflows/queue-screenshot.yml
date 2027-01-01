@@ -4,9 +4,9 @@ on:
   pull_request:
     branches: [ main, master ]
     paths:
-      - 'app/src/main/java/com/lastwave/app/ui/player/FullPlayer.kt'
-      - 'app/src/main/java/com/lastwave/app/ui/player/QueuePanel.kt'
-      - 'app/src/androidTest/java/com/lastwave/app/ui/player/QueueHeaderScreenshotTest.kt'
+      - 'app/src/main/java/com/orvimusic/guru/ui/player/FullPlayer.kt'
+      - 'app/src/main/java/com/orvimusic/guru/ui/player/QueuePanel.kt'
+      - 'app/src/androidTest/java/com/orvimusic/guru/ui/player/QueueHeaderScreenshotTest.kt'
       - '.github/workflows/queue-screenshot.yml'
   workflow_dispatch:
 
@@ -69,8 +69,8 @@ jobs:
             adb shell wm dismiss-keyguard
             adb install -r -g apks/debug/app-debug.apk
             adb install -r -g apks/androidTest/debug/app-debug-androidTest.apk
-            adb shell am instrument -w -r -e class com.lastwave.app.ui.player.QueueHeaderScreenshotTest com.lastwave.app.test/androidx.test.runner.AndroidJUnitRunner | tee instrumentation.txt
-            adb pull /sdcard/Android/data/com.lastwave.app/files/queue-screenshots screenshots
+            adb shell am instrument -w -r -e class com.orvimusic.guru.ui.player.QueueHeaderScreenshotTest com.orvimusic.guru.test/androidx.test.runner.AndroidJUnitRunner | tee instrumentation.txt
+            adb pull /sdcard/Android/data/com.orvimusic.guru/files/queue-screenshots screenshots
             grep -Eq '^OK \([1-9][0-9]* tests?\)' instrumentation.txt
       - name: Capture emulator logs
         if: always()

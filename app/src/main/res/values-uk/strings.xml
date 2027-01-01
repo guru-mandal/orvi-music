@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Білий логотип з лініями чорної смуги</string>
     <string name="app_icon_black">Обсидіан Блек</string>
     <string name="app_icon_black_sub">Логотип з білими смужками</string>
-    <string name="settings_lastwave_theme">Тема підпису Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Bespoke logo palette • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Тема підпису Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Bespoke logo palette • Electric Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">Режим AMOLED</string>
     <string name="settings_amoled_sub">Чистий чорний фон (тільки темний режим)</string>
     <string name="settings_legacy_colors">Використовувати збережені кольори</string>

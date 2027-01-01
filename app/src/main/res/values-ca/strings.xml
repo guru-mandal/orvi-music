@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Logotip blanc amb línies negres</string>
     <string name="app_icon_black">Negre obsidiana</string>
     <string name="app_icon_black_sub">Logotip negre amb línies blanques</string>
-    <string name="settings_lastwave_theme">Tema distintiu de Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Paleta exclusiva del logotip • Electric Lime i Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Tema distintiu de Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Paleta exclusiva del logotip • Electric Lime i Obsidian Teal</string>
     <string name="settings_amoled">Mode AMOLED</string>
     <string name="settings_amoled_sub">Fons negre pur (només en mode fosc)</string>
     <string name="settings_legacy_colors">Utilitza els colors clàssics</string>

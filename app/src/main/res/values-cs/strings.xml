@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Bílé logo s černými pruhy</string>
     <string name="app_icon_black">Obsidiánská čerň</string>
     <string name="app_icon_black_sub">Černé logo s bílými pruhy</string>
-    <string name="settings_lastwave_theme">Motiv podpisu Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Paleta s logem Bespoke • Elektrický Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Motiv podpisu Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Paleta s logem Bespoke • Elektrický Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">AMOLED režim</string>
     <string name="settings_amoled_sub">Čistě černé pozadí (pouze režim \"Darkem\")</string>
     <string name="settings_legacy_colors">Použít starší barvy</string>

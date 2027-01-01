@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Qora chiziqli oq logotip</string>
     <string name="app_icon_black">Obsidian qora</string>
     <string name="app_icon_black_sub">Oq chiziqli qora logotip</string>
-    <string name="settings_lastwave_theme">Orvi Music maxsus mavzusi</string>
-    <string name="settings_lastwave_theme_sub">Maxsus logotip palitrasi • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Orvi Music maxsus mavzusi</string>
+    <string name="settings_orvimusic_theme_sub">Maxsus logotip palitrasi • Electric Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">AMOLED rejimi</string>
     <string name="settings_amoled_sub">Sof qora fon (faqat qorong‘i rejimda)</string>
     <string name="settings_legacy_colors">Eski ranglardan foydalanish</string>

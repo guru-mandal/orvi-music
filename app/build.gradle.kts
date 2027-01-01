@@ -191,7 +191,7 @@ abstract class PrepareNativeBridgeTask : DefaultTask() {
 val androidTv = providers.gradleProperty("androidTv").orNull.toBoolean()
 
 android {
-    namespace = "com.lastwave.app"
+    namespace = "com.orvimusic.guru"
     compileSdk = 37
 
     val localProps = Properties().apply {

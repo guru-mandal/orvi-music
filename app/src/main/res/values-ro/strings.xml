@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Logo alb cu linii de benzi negre</string>
     <string name="app_icon_black">Negru Obsidian</string>
     <string name="app_icon_black_sub">Logo negru cu linii de benzi albe</string>
-    <string name="settings_lastwave_theme">Tema semnături Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Paletă pentru logo-ul Bespoke • Electric Lime &amp; Teal Obsidian</string>
+    <string name="settings_orvimusic_theme">Tema semnături Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Paletă pentru logo-ul Bespoke • Electric Lime &amp; Teal Obsidian</string>
     <string name="settings_amoled">Mod AMOLED</string>
     <string name="settings_amoled_sub">Fundal negru pur (doar modul Arc)</string>
     <string name="settings_legacy_colors">Folosește culori moștenite</string>

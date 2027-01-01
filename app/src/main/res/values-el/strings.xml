@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Λευκό λογότυπο με γραμμές μαύρης ταινίας</string>
     <string name="app_icon_black">Μαύρο Οψιδιανό</string>
     <string name="app_icon_black_sub">Μαύρο λογότυπο με λευκές γραμμές λωρίδων</string>
-    <string name="settings_lastwave_theme">Θέμα Υπογραφής Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Bespoke λογότυπο παλέτα • Ηλεκτρικό Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Θέμα Υπογραφής Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Bespoke λογότυπο παλέτα • Ηλεκτρικό Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">Λειτουργία AMOLED</string>
     <string name="settings_amoled_sub">Αμιγές μαύρο φόντο (μόνο λειτουργία Dark)</string>
     <string name="settings_legacy_colors">Χρήση χρωμάτων παλαιού τύπου</string>

@@ -59,7 +59,7 @@
         android:required="false" />
 
     <application
-        android:name=".LastWaveApplication"
+        android:name=".OrviMusicApplication"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -80,7 +80,7 @@
 
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="com.lastwave.app.playback.cast.LastWaveCastOptionsProvider" />
+            android:value="com.orvimusic.guru.playback.cast.OrviMusicCastOptionsProvider" />
         <meta-data
             android:name="com.google.android.gms.wearable.WEARABLE_CAPABILITY_RESOURCE"
             android:resource="@array/android_wear_capabilities" />
@@ -323,7 +323,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
-                <data android:scheme="wear" android:host="*" android:pathPrefix="/lastwave" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/orvimusic" />
             </intent-filter>
         </service>
 
@@ -455,8 +455,8 @@
             android:name=".data.download.DownloadCancelReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.lastwave.app.ACTION_CANCEL_DOWNLOAD" />
-                <action android:name="com.lastwave.app.ACTION_RECONNECT_DOWNLOAD" />
+                <action android:name="com.orvimusic.guru.ACTION_CANCEL_DOWNLOAD" />
+                <action android:name="com.orvimusic.guru.ACTION_RECONNECT_DOWNLOAD" />
             </intent-filter>
         </receiver>
 

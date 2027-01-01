@@ -70,16 +70,16 @@ app/src/main/cpp/SecretsBridge_generated.h
 
 
 # Addon service & credentials (never commit)
-lastwave-addon-service/
+orvimusic-addon-service/
 *.zip
 credentials_backup*
 
 # Isolated git worktrees (never commit their contents)
 .worktrees/
 
-lastwave-live/
+orvimusic-live/
 
-lastwave-jam/
+orvimusic-jam/
 
 # Superpowers artifacts and documentation
 docs/superpowers/

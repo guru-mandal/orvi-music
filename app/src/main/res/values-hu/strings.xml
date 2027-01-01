@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Fehér logó fekete csíkokkal</string>
     <string name="app_icon_black">Obszidián fekete</string>
     <string name="app_icon_black_sub">Fekete logó fehér csíkokkal</string>
-    <string name="settings_lastwave_theme">Orvi Music egyedi téma</string>
-    <string name="settings_lastwave_theme_sub">Egyedi logó-színpaletta • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme">Orvi Music egyedi téma</string>
+    <string name="settings_orvimusic_theme_sub">Egyedi logó-színpaletta • Electric Lime &amp; Obsidian Teal</string>
     <string name="settings_amoled">AMOLED mód</string>
     <string name="settings_amoled_sub">Tiszta fekete háttér (csak sötét módban)</string>
     <string name="settings_legacy_colors">Régi színek használata</string>

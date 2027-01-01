@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Logo blanc avec bandes noires</string>
     <string name="app_icon_black">Noir Obsidienne</string>
     <string name="app_icon_black_sub">Logo noir avec bandes blanches</string>
-    <string name="settings_lastwave_theme">Thème de signature Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Palette de logo Bespoke • Verre Électrique &amp; Turquoise Obsidienne</string>
+    <string name="settings_orvimusic_theme">Thème de signature Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Palette de logo Bespoke • Verre Électrique &amp; Turquoise Obsidienne</string>
     <string name="settings_amoled">Mode AMOLED</string>
     <string name="settings_amoled_sub">Fond noir pur</string>
     <string name="settings_legacy_colors">Utiliser les couleurs anciennes</string>

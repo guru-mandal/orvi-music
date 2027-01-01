@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Białe logo z czarnymi liniami paskowymi</string>
     <string name="app_icon_black">Czarny Obsydian</string>
     <string name="app_icon_black_sub">Czarne logo z białymi liniami paska</string>
-    <string name="settings_lastwave_theme">Motyw Podpisu Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Paleta logo Bespoe • Elektryczny wapień &amp; Obsydian Teal</string>
+    <string name="settings_orvimusic_theme">Motyw Podpisu Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Paleta logo Bespoe • Elektryczny wapień &amp; Obsydian Teal</string>
     <string name="settings_amoled">Tryb AMOLED</string>
     <string name="settings_amoled_sub">Czyste czarne tło (tylko tryb łuku)</string>
     <string name="settings_legacy_colors">Użyj starych kolorów</string>

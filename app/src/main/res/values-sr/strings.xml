@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Бели логотип са црним пругама</string>
     <string name="app_icon_black">Опсидијан црна</string>
     <string name="app_icon_black_sub">Црни логотип са белим пругама</string>
-    <string name="settings_lastwave_theme">Orvi Music препознатљива тема</string>
-    <string name="settings_lastwave_theme_sub">Прилагођена палета логотипа • електрично лимета &amp; опсидијан тиркизна</string>
+    <string name="settings_orvimusic_theme">Orvi Music препознатљива тема</string>
+    <string name="settings_orvimusic_theme_sub">Прилагођена палета логотипа • електрично лимета &amp; опсидијан тиркизна</string>
     <string name="settings_amoled">AMOLED режим</string>
     <string name="settings_amoled_sub">Чисто црна позадина (само у тамном режиму)</string>
     <string name="settings_legacy_colors">Користи старе боје</string>

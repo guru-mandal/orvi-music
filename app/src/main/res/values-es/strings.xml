@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Logotipo blanco con franjas negras</string>
     <string name="app_icon_black">Negro obsidiana</string>
     <string name="app_icon_black_sub">Logotipo negro con franjas blancas</string>
-    <string name="settings_lastwave_theme">Tema distintivo de Orvi Music</string>
-    <string name="settings_lastwave_theme_sub">Paleta a medida del logotipo • Lima eléctrica y verde azulado obsidiana</string>
+    <string name="settings_orvimusic_theme">Tema distintivo de Orvi Music</string>
+    <string name="settings_orvimusic_theme_sub">Paleta a medida del logotipo • Lima eléctrica y verde azulado obsidiana</string>
     <string name="settings_amoled">Modo AMOLED</string>
     <string name="settings_amoled_sub">Fondo negro puro (solo en modo oscuro)</string>
     <string name="settings_legacy_colors">Usar colores heredados</string>

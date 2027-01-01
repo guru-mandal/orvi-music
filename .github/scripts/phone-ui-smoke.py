@@ -24,7 +24,7 @@ PROFILES = [
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apk", type=Path, help="APK to install; omit to test an installed build")
-    parser.add_argument("--package", default=os.environ.get("APP_PACKAGE", "com.lastwave.app"))
+    parser.add_argument("--package", default=os.environ.get("APP_PACKAGE", "com.orvimusic.guru"))
     parser.add_argument("--out", type=Path, default=Path("phone-ui-smoke"))
     parser.add_argument("--serial", default=os.environ.get("ANDROID_SERIAL"))
     parser.add_argument("--profile", choices=[item[0] for item in PROFILES],
@@ -48,9 +48,9 @@ def main():
 
     def hierarchy():
         for _ in range(3):
-            result = shell("uiautomator", "dump", "--compressed", "/sdcard/lastwave-smoke.xml", check=False, timeout=25)
+            result = shell("uiautomator", "dump", "--compressed", "/sdcard/orvimusic-smoke.xml", check=False, timeout=25)
             if "dumped" in result.lower():
-                raw = shell("cat", "/sdcard/lastwave-smoke.xml")
+                raw = shell("cat", "/sdcard/orvimusic-smoke.xml")
                 try:
                     return raw, ET.fromstring(raw)
                 except ET.ParseError:
@@ -111,14 +111,14 @@ def main():
 
     def healthy():
         if not shell("pidof", args.package, check=False).strip():
-            raise RuntimeError("LastWave process exited")
+            raise RuntimeError("OrviMusic process exited")
         logs = command("logcat", "-d", "-v", "brief")
         (args.out / "logcat.txt").write_text(logs)
         escaped = re.escape(args.package)
         patterns = [rf"ANR in {escaped}(?:\s|$)", rf"am_anr.*{escaped}",
                     rf"Process: {escaped}(?:,|\s|$)", rf">>> {escaped}(?::[^ ]+)? <<<"]
         if any(re.search(pattern, logs) for pattern in patterns):
-            raise RuntimeError("Crash or ANR for LastWave found in logcat.txt")
+            raise RuntimeError("Crash or ANR for OrviMusic found in logcat.txt")
 
     def capture(name):
         healthy()
@@ -126,7 +126,7 @@ def main():
         nodes = list(root.iter("node"))
         app_nodes = [node for node in nodes if node.get("package") == args.package]
         if len(app_nodes) < 3:
-            raise RuntimeError(f"{name}: LastWave content is not visible")
+            raise RuntimeError(f"{name}: OrviMusic content is not visible")
         stem = args.out / f"{profile}-{name}"
         stem.with_suffix(".xml").write_text(raw)
         png = command("exec-out", "screencap", "-p", binary=True)
@@ -219,20 +219,20 @@ def main():
     def inspect_local_audio_controls():
         # Exercise the production Open With resolver and widget navigation using real local PCM.
         shell("am", "start", "-W", "-n", launcher_component, "-a", "android.intent.action.VIEW",
-              "-d", "file:///sdcard/Music/lastwave-ui-smoke.wav", "-t", "audio/wav",
+              "-d", "file:///sdcard/Music/orvimusic-ui-smoke.wav", "-t", "audio/wav",
               "--grant-read-uri-permission")
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
             session = shell("dumpsys", "media_session")
             (args.out / f"{profile}-media-session.txt").write_text(session)
-            if (args.package in session and "lastwave-ui-smoke" in session and
+            if (args.package in session and "orvimusic-ui-smoke" in session and
                     re.search(r"state=(?:PLAYING\()?3\b", session)):
                 break
             time.sleep(0.5)
         else:
             raise RuntimeError("The local WAV fixture did not reach PLAYING; see media-session.txt")
         shell("am", "start", "-W", "-n", launcher_component,
-              "-a", "com.lastwave.app.action.OPEN_NOW_PLAYING")
+              "-a", "com.orvimusic.guru.action.OPEN_NOW_PLAYING")
         wait_for("Minimize player")
         capture("now-playing")
         tap(scroll_to("Audio controls", attempts=5))
@@ -296,10 +296,10 @@ def main():
                        for node in selected.iter("node")):
                 raise RuntimeError(f"Now Playing Design setting did not update to {design}")
             shell("am", "start", "-W", "-n", launcher_component, "-a", "android.intent.action.VIEW",
-                  "-d", "file:///sdcard/Music/lastwave-ui-smoke.wav", "-t", "audio/wav",
+                  "-d", "file:///sdcard/Music/orvimusic-ui-smoke.wav", "-t", "audio/wav",
                   "--grant-read-uri-permission")
             shell("am", "start", "-W", "-n", launcher_component,
-                  "-a", "com.lastwave.app.action.OPEN_NOW_PLAYING")
+                  "-a", "com.orvimusic.guru.action.OPEN_NOW_PLAYING")
             wait_for("Minimize player")
             capture("player-" + design.lower())
             scroll_to("Next", attempts=5)
@@ -332,12 +332,12 @@ def main():
         shell("settings", "put", "secure", "show_ime_with_hard_keyboard", "1")
         shell("settings", "put", "system", "accelerometer_rotation", "0")
         shell("settings", "put", "system", "user_rotation", "0")
-        fixture = args.out / "lastwave-ui-smoke.wav"
+        fixture = args.out / "orvimusic-ui-smoke.wav"
         with wave.open(str(fixture), "wb") as audio:
             audio.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
             audio.writeframes(b"\0\0" * (8000 * 180))
         shell("mkdir", "-p", "/sdcard/Music")
-        command("push", str(fixture), "/sdcard/Music/lastwave-ui-smoke.wav")
+        command("push", str(fixture), "/sdcard/Music/orvimusic-ui-smoke.wav")
         profiles = [item for item in PROFILES if args.profile is None or item[0] == args.profile]
         for profile, width, height, density, dark in profiles:
             shell("wm", "size", f"{width}x{height}")

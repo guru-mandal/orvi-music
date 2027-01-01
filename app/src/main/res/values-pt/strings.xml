@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Logotipo branco com linhas tiras pretas</string>
     <string name="app_icon_black">Preto de Obsidiana</string>
     <string name="app_icon_black_sub">Logotipo preto com linhas tiras brancas</string>
-    <string name="settings_lastwave_theme">Tema de Assinatura da Última Onda</string>
-    <string name="settings_lastwave_theme_sub">Paleta do logotipo Bespoke • Limão Elétrico &amp; Azul-petróleo Obsidiana</string>
+    <string name="settings_orvimusic_theme">Tema de Assinatura da Última Onda</string>
+    <string name="settings_orvimusic_theme_sub">Paleta do logotipo Bespoke • Limão Elétrico &amp; Azul-petróleo Obsidiana</string>
     <string name="settings_amoled">Modo AMOLED</string>
     <string name="settings_amoled_sub">Fundo preto puro (apenas no Modo escuro)</string>
     <string name="settings_legacy_colors">Use cores legadas</string>

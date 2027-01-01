@@ -105,8 +105,8 @@
     <string name="app_icon_white_sub">Witte logo met zwarte strip lijnen</string>
     <string name="app_icon_black">Obsidiaan Zwart</string>
     <string name="app_icon_black_sub">Zwart logo met witte strip lijnen</string>
-    <string name="settings_lastwave_theme">Orvi Music Handtekening Thema</string>
-    <string name="settings_lastwave_theme_sub">Bespoke logo palet • Elektrisch Limoen &amp; Obsidiaan Teal</string>
+    <string name="settings_orvimusic_theme">Orvi Music Handtekening Thema</string>
+    <string name="settings_orvimusic_theme_sub">Bespoke logo palet • Elektrisch Limoen &amp; Obsidiaan Teal</string>
     <string name="settings_amoled">AMOLED Modus</string>
     <string name="settings_amoled_sub">Pure zwarte achtergrond (alleen donkere modus)</string>
     <string name="settings_legacy_colors">Oude kleuren gebruiken</string>
