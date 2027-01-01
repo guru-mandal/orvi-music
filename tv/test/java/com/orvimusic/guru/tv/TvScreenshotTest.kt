@@ -516,7 +516,7 @@ class TvScreenshotTest {
         val theme = ThemeUiState(
             darkColorScheme = dark, lightColorScheme = Md3SchemeBuilder.buildMonochromeLightScheme(),
             themeMode = if (light) ThemeMode.LIGHT else ThemeMode.DARK, colorScheme = dark, amoled = false,
-            mode = AccentMode.MANUAL, accentColorHex = "#C9FB00", isOrviMusicTheme = true,
+            mode = AccentMode.MANUAL, accentColorHex = "#A855F7", isOrviMusicTheme = true,
         )
         activity.setContent {
             OrviMusicTheme(theme) {
