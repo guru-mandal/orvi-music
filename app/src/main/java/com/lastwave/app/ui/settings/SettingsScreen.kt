@@ -1755,21 +1755,48 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "integrations.spotify_enabled"),
                             )
-                            else -> SettingsToggleCard(
-                                icon = Icons.Rounded.SmartDisplay,
-                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
-                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = "Local Video-as-Audio",
-                                subtitle = if (misc.includeLocalVideos) {
-                                    "On • indexes local MP4/MKV/WebM videos as audio tracks"
-                                } else {
-                                    "Off • play audio from local music videos on your device"
-                                },
-                                checked = misc.includeLocalVideos,
-                                onCheckedChange = viewModel::setIncludeLocalVideos,
-                                position = position,
-                                isHighlighted = (highlightedSettingId == "library.local_videos"),
-                            )
+                            else -> {
+                                val videoPermLauncher = rememberLauncherForActivityResult(
+                                    ActivityResultContracts.RequestPermission(),
+                                ) { granted ->
+                                    if (granted) {
+                                        viewModel.setIncludeLocalVideos(true)
+                                    } else {
+                                        viewModel.showToast("Video permission is needed to scan local music videos")
+                                    }
+                                }
+                                SettingsToggleCard(
+                                    icon = Icons.Rounded.SmartDisplay,
+                                    iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                    iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    title = "Local Video-as-Audio",
+                                    subtitle = if (misc.includeLocalVideos) {
+                                        "On • indexes local MP4/MKV/WebM videos as audio tracks"
+                                    } else {
+                                        "Off • play audio from local music videos on your device"
+                                    },
+                                    checked = misc.includeLocalVideos,
+                                    onCheckedChange = { enabled ->
+                                        if (enabled) {
+                                            val perm = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                                                android.Manifest.permission.READ_MEDIA_VIDEO
+                                            } else {
+                                                android.Manifest.permission.READ_EXTERNAL_STORAGE
+                                            }
+                                            val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+                                                context,
+                                                perm,
+                                            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                                            if (granted) viewModel.setIncludeLocalVideos(true)
+                                            else videoPermLauncher.launch(perm)
+                                        } else {
+                                            viewModel.setIncludeLocalVideos(false)
+                                        }
+                                    },
+                                    position = position,
+                                    isHighlighted = (highlightedSettingId == "library.local_videos"),
+                                )
+                            }
                         }
                     }
                 }

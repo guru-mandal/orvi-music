@@ -3025,6 +3025,15 @@ class MusicPlayer @Inject constructor(
                     settingsPreferences.setStudioMasterClarity(false)
                 }
                 if (bitPerfectEnabled && !wasBitPerfect) {
+                    // Reset active Slowed+Reverb / Nightcore effects so Bit-Perfect is truly untouched.
+                    onMain {
+                        if (userPlaybackSpeed != 1f || userPlaybackPitch != 1f) {
+                            userPlaybackSpeed = 1f
+                            userPlaybackPitch = 1f
+                            runCatching { player.playbackParameters = PlaybackParameters(1f, 1f) }
+                        }
+                        runCatching { setReverb(com.lastwave.app.data.local.ReverbSettings(enabled = false), save = false) }
+                    }
                     // Freshly engaged: ask for direct USB access right away so
                     // the DAC route is usable without hunting for the dialog.
                     maybeRequestUsbPermission()

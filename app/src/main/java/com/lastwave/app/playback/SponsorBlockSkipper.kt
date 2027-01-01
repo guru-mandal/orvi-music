@@ -39,9 +39,11 @@ internal object SponsorBlockSkipper {
     @Volatile private var activeVideoId: String? = null
     private val skippedStarts = ConcurrentHashMap.newKeySet<Long>()
 
-    /** Pre-fetches segments for [videoId] if not already cached. */
+    private val YT_VIDEO_ID = Regex("^[A-Za-z0-9_-]{11}$")
+
+    /** Pre-fetches segments for [videoId] if it is a valid YouTube ID and not already cached. */
     fun ensureLoaded(videoId: String?) {
-        val id = videoId?.takeIf { it.length in 6..20 } ?: return
+        val id = videoId?.takeIf { YT_VIDEO_ID.matches(it) } ?: return
         if (activeVideoId != id) {
             activeVideoId = id
             skippedStarts.clear()
@@ -79,7 +81,10 @@ internal object SponsorBlockSkipper {
      * unskipped SponsorBlock segment for [videoId], or null otherwise.
      */
     fun skipTargetMs(videoId: String?, positionMs: Long): Long? {
-        val id = videoId?.takeIf { it.isNotBlank() } ?: return null
+        val id = videoId?.takeIf { YT_VIDEO_ID.matches(it) } ?: return null
+        if (positionMs < 1_500L && skippedStarts.isNotEmpty()) {
+            skippedStarts.clear()
+        }
         val segments = cache[id] ?: return null
         for (seg in segments) {
             if (positionMs >= seg.startMs && positionMs < seg.endMs - 800L) {
