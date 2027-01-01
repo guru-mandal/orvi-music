@@ -287,37 +287,41 @@ object Md3SchemeBuilder {
         buildLightScheme("#777777", liquidGlass)
 
     /**
-     * OrviMusic Signature Dark Scheme built specifically around the official app logo colors.
+     * OrviMusic Signature Dark Scheme built directly from the official app icon palette:
+     * Obsidian Midnight (#090A12), Electric Violet (#A855F7), Bright Cyan (#22D3EE),
+     * and Neon Coral-Pink (#FF2E5B).
      */
     fun buildOrviMusicDarkScheme(
         amoled: Boolean,
         @Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false,
         useLegacyColors: Boolean = false,
     ): ColorScheme {
-        val brandLime = Color(0xFFC9FB00)
-        val darkTeal = Color(0xFF012226)
-        val deepTeal = Color(0xFF01181B)
+        val brandViolet = Color(0xFFA855F7)
+        val brandCyan = Color(0xFF22D3EE)
+        val brandCoral = Color(0xFFFF2E5B)
+        val obsidianBg = Color(0xFF090A12)
+        val obsidianSurface = Color(0xFF110E1F)
 
-        val backgroundCol = if (amoled) Color.Black else deepTeal
-        val surfaceCol = if (amoled) Color.Black else darkTeal
-        val surfaceLowCol = if (amoled) Color.Black else Color(0xFF011E22)
-        val surfaceLowestCol = if (amoled) Color.Black else Color(0xFF001214)
+        val backgroundCol = if (amoled) Color.Black else obsidianBg
+        val surfaceCol = if (amoled) Color.Black else obsidianSurface
+        val surfaceLowCol = if (amoled) Color.Black else Color(0xFF0D0B18)
+        val surfaceLowestCol = if (amoled) Color.Black else Color(0xFF06060C)
 
         return darkColorScheme(
-            primary = brandLime,
-            onPrimary = darkTeal,
-            primaryContainer = Color(0xFF063E45),
-            onPrimaryContainer = Color(0xFFD6FF38),
+            primary = brandViolet,
+            onPrimary = Color.White,
+            primaryContainer = Color(0xFF3B1E66),
+            onPrimaryContainer = Color(0xFFEDE9FE),
 
-            secondary = Color(0xFF38E5B7),
-            onSecondary = darkTeal,
-            secondaryContainer = Color(0xFF06474F),
-            onSecondaryContainer = Color(0xFF67F8D8),
+            secondary = brandCyan,
+            onSecondary = Color(0xFF062029),
+            secondaryContainer = Color(0xFF0F3A4A),
+            onSecondaryContainer = Color(0xFFCFFAFE),
 
-            tertiary = Color(0xFFA6FF38),
-            onTertiary = Color(0xFF1B3800),
-            tertiaryContainer = Color(0xFF0C464C),
-            onTertiaryContainer = brandLime,
+            tertiary = brandCoral,
+            onTertiary = Color.White,
+            tertiaryContainer = Color(0xFF4E1226),
+            onTertiaryContainer = Color(0xFFFFD6E0),
 
             error = Color(0xFFFFB4AB),
             errorContainer = Color(0xFF93000A),
@@ -325,73 +329,73 @@ object Md3SchemeBuilder {
             onError = Color(0xFF690005),
 
             background = backgroundCol,
-            onBackground = Color(0xFFE4F8F8),
+            onBackground = Color(0xFFF3F1FF),
             surface = surfaceCol,
-            onSurface = Color(0xFFE4F8F8),
-            surfaceContainer = if (amoled) AmoledSurfaceContainer else Color(0xFF02272C),
-            surfaceContainerHigh = if (amoled) AmoledSurfaceContainerHigh else Color(0xFF04333A),
-            surfaceContainerHighest = if (amoled) AmoledSurfaceContainerHighest else Color(0xFF073F47),
+            onSurface = Color(0xFFF3F1FF),
+            surfaceContainer = if (amoled) AmoledSurfaceContainer else Color(0xFF161129),
+            surfaceContainerHigh = if (amoled) AmoledSurfaceContainerHigh else Color(0xFF1E1736),
+            surfaceContainerHighest = if (amoled) AmoledSurfaceContainerHighest else Color(0xFF281E47),
             surfaceContainerLow = surfaceLowCol,
             surfaceContainerLowest = surfaceLowestCol,
-            surfaceVariant = if (amoled) AmoledSurfaceVariant else Color(0xFF063B42),
-            onSurfaceVariant = Color(0xFFA1CACE),
+            surfaceVariant = if (amoled) AmoledSurfaceVariant else Color(0xFF221A3B),
+            onSurfaceVariant = Color(0xFFC4BBD9),
 
-            outline = Color(0xFF23656E),
-            outlineVariant = Color(0xFF0A444C),
+            outline = Color(0xFF564978),
+            outlineVariant = Color(0xFF2C2345),
 
-            inverseSurface = Color(0xFFE4F8F8),
-            inverseOnSurface = darkTeal,
-            inversePrimary = Color(0xFF486300),
+            inverseSurface = Color(0xFFF3F1FF),
+            inverseOnSurface = obsidianBg,
+            inversePrimary = Color(0xFF7C3AED),
             scrim = Color.Black,
         )
     }
 
     /**
-     * OrviMusic Signature Light Scheme built around the official app logo colors.
+     * OrviMusic Signature Light Scheme built from the official app icon palette.
      */
     fun buildOrviMusicLightScheme(@Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false): ColorScheme {
-        val brandLime = Color(0xFFC9FB00)
-        val darkTeal = Color(0xFF012226)
+        val brandViolet = Color(0xFFA855F7)
+        val obsidian = Color(0xFF090A12)
 
         return lightColorScheme(
-            primary = Color(0xFF486300),
+            primary = Color(0xFF7C3AED),
             onPrimary = Color.White,
-            primaryContainer = Color(0xFFE0FE5B),
-            onPrimaryContainer = darkTeal,
+            primaryContainer = Color(0xFFEDE9FE),
+            onPrimaryContainer = Color(0xFF2E1065),
 
-            secondary = Color(0xFF014D56),
+            secondary = Color(0xFF0891B2),
             onSecondary = Color.White,
-            secondaryContainer = Color(0xFF9FF2E2),
-            onSecondaryContainer = darkTeal,
+            secondaryContainer = Color(0xFFCFFAFE),
+            onSecondaryContainer = Color(0xFF083344),
 
-            tertiary = Color(0xFF2C6855),
+            tertiary = Color(0xFFE11D48),
             onTertiary = Color.White,
-            tertiaryContainer = Color(0xFFB8F9A5),
-            onTertiaryContainer = Color(0xFF0E3800),
+            tertiaryContainer = Color(0xFFFFE4E6),
+            onTertiaryContainer = Color(0xFF4C0519),
 
             error = Color(0xFFBA1A1A),
             errorContainer = Color(0xFFFFDAD6),
             onErrorContainer = Color(0xFF410002),
             onError = Color.White,
 
-            background = Color(0xFFF2FBF7),
-            onBackground = darkTeal,
-            surface = Color(0xFFF2FBF7),
-            onSurface = darkTeal,
-            surfaceContainer = Color(0xFFE0F1EC),
-            surfaceContainerHigh = Color(0xFFD6EAE5),
-            surfaceContainerHighest = Color(0xFFCCE4DE),
-            surfaceContainerLow = Color(0xFFEAF6F2),
+            background = Color(0xFFF8F7FF),
+            onBackground = obsidian,
+            surface = Color(0xFFF8F7FF),
+            onSurface = obsidian,
+            surfaceContainer = Color(0xFFEEEAF9),
+            surfaceContainerHigh = Color(0xFFE5DFF6),
+            surfaceContainerHighest = Color(0xFFDBD3F2),
+            surfaceContainerLow = Color(0xFFF3F0FC),
             surfaceContainerLowest = Color.White,
-            surfaceVariant = Color(0xFFD6ECE8),
-            onSurfaceVariant = Color(0xFF1E464B),
+            surfaceVariant = Color(0xFFE4DEF5),
+            onSurfaceVariant = Color(0xFF4A4063),
 
-            outline = Color(0xFF5A8E89),
-            outlineVariant = Color(0xFFB0D5D0),
+            outline = Color(0xFF7F739E),
+            outlineVariant = Color(0xFFCFC6E6),
 
-            inverseSurface = darkTeal,
-            inverseOnSurface = Color(0xFFE4F8F8),
-            inversePrimary = brandLime,
+            inverseSurface = obsidian,
+            inverseOnSurface = Color(0xFFF3F1FF),
+            inversePrimary = brandViolet,
             scrim = Color.Black,
         )
     }

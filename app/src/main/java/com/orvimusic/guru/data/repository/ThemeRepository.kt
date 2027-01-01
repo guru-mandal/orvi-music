@@ -71,7 +71,7 @@ data class ThemeUiState(
      *  (wallpaper) only takes over when no now-playing color is active:
      *  now-playing wins, wallpaper-dynamic is next, manual/mono last. */
     val isNowPlayingThemed: Boolean = false,
-    /** Dedicated OrviMusic Signature Theme inspired by the app logo icon (#C9FB00 & #012226). */
+    /** Dedicated OrviMusic Signature Theme inspired by the app icon (#A855F7, #FF2E5B, #22D3EE & #090A12). */
     val isOrviMusicTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
@@ -320,7 +320,7 @@ class ThemeRepository @Inject constructor(
             colorScheme = darkScheme,
             amoled = isAmoled,
             mode = prefs.accentMode,
-            accentColorHex = if (isOrviMusic) "#C9FB00" else prefs.accentColor,
+            accentColorHex = if (isOrviMusic) "#A855F7" else prefs.accentColor,
             useCustomFont = misc.useCustomFont,
             appFont = misc.appFont,
             useBoldFont = misc.useBoldFont,

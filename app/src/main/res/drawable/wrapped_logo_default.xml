@@ -1,22 +1,37 @@
-<!-- Official OrviMusic logo converted verbatim from assets/orvimusic_logo_default.svg -->
+<!-- Official OrviMusic logo matching assets/icon.png -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#C9FB00"
+        android:fillColor="#090A12"
         android:pathData="M54,0 A54,54 0 1,0 54,108 A54,54 0 1,0 54,0 Z" />
     <path
-        android:fillColor="#012226"
-        android:pathData="M12.92,36.47 A5.99,5.99 0 0 1 24.89,36.47 L24.89,78.39 A5.99,5.99 0 0 1 12.92,78.39 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#F8FAFC"
+        android:strokeWidth="6.4"
+        android:strokeLineCap="round"
+        android:pathData="M71.5,27.8 A31,31 0 1,0 84.5,48.5" />
     <path
-        android:fillColor="#012226"
-        android:pathData="M36.86,16.58 A6.14,6.14 0 0 1 49.15,16.58 L49.15,92.58 A6.14,6.14 0 0 1 36.86,92.58 Z" />
+        android:fillColor="#FF2E5B"
+        android:pathData="M80.8,33.8m-5.4,0a5.4,5.4 0 1,1 10.8,0a5.4,5.4 0 1,1 -10.8,0" />
     <path
-        android:fillColor="#012226"
-        android:pathData="M60.54,23.12 A6.25,6.25 0 0 1 73.04,23.12 L73.04,84.82 A6.25,6.25 0 0 1 60.54,84.82 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#FF2E5B"
+        android:strokeWidth="6.6"
+        android:strokeLineCap="round"
+        android:pathData="M41.5,45.5 L41.5,62.5" />
     <path
-        android:fillColor="#012226"
-        android:pathData="M83.21,33.72 A6.25,6.25 0 0 1 95.71,33.72 L95.71,74.17 A6.25,6.25 0 0 1 83.21,74.17 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#A855F7"
+        android:strokeWidth="6.6"
+        android:strokeLineCap="round"
+        android:pathData="M54,37.5 L54,70.5" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="6.6"
+        android:strokeLineCap="round"
+        android:pathData="M66.5,44 L66.5,64" />
 </vector>

@@ -58,7 +58,7 @@ data class ThemePrefs(
     /** Interactive predictive back swipe previews vs classic slide transitions. */
     val predictiveBackGestures: Boolean = true,
     val predictiveBackBlur: Boolean = false,
-    /** Dedicated OrviMusic Signature Theme inspired by the app logo icon (#C9FB00 & #012226). */
+    /** Dedicated OrviMusic Signature Theme inspired by the app icon (#A855F7, #FF2E5B, #22D3EE & #090A12). */
     val orviMusicTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
@@ -216,8 +216,8 @@ class ThemePreferences @Inject constructor(
         dataStore.edit {
             it[Keys.ORVIMUSIC_THEME] = enabled
             if (enabled) {
-                it[Keys.ACCENT_COLOR] = "#C9FB00"
-                it[Keys.ACCENT_LIGHT] = "#C9FB00"
+                it[Keys.ACCENT_COLOR] = "#A855F7"
+                it[Keys.ACCENT_LIGHT] = "#A855F7"
                 it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
             }
         }

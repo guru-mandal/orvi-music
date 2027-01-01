@@ -209,29 +209,45 @@ internal fun Modifier.burst(selected: Boolean): Modifier {
     }
 }
 
-// x, top, bottom and width of the four bars of ic_header_logo in its 108 unit viewport.
-private val LogoBars = listOf(
-    floatArrayOf(12.92f, 30.48f, 84.38f, 11.97f),
-    floatArrayOf(36.86f, 10.44f, 98.72f, 12.29f),
-    floatArrayOf(60.54f, 16.87f, 91.07f, 12.5f),
-    floatArrayOf(83.21f, 27.47f, 80.42f, 12.5f),
+// Orvi Music official APK icon colors: Coral-Pink, Electric Violet, Bright Cyan, Pure White arc.
+internal val OrviCoral = Color(0xFFFF2E5B)
+internal val OrviViolet = Color(0xFFA855F7)
+internal val OrviCyan = Color(0xFF22D3EE)
+internal val OrviArcWhite = Color(0xFFF8FAFC)
+
+// Three equalizer bars matching assets/icon.png inside a 108×108 viewport (xCenter, halfHeight, color).
+private data class OrviBarSpec(val x: Float, val halfHeight: Float, val color: Color)
+private val OrviLogoBars = listOf(
+    OrviBarSpec(40f, 10f, OrviCoral),
+    OrviBarSpec(54f, 18.5f, OrviViolet),
+    OrviBarSpec(68f, 11.5f, OrviCyan),
 )
 
 /**
- * The logo as a living equaliser: it can grow in bar by bar, breathes with [energy]
- * and jumps every time [beat] changes.
+ * The Orvi Music APK icon as a living animation:
+ * - White open outer ring sweeps in on intro and subtly breathes
+ * - Coral-pink dot pops in at the arc gap and pulses with the beat
+ * - Coral, violet, and cyan equalizer bars grow in staggered, breathe with [energy], and bounce on [beat]
  */
 @Composable
 internal fun WaveLogo(modifier: Modifier, energy: Float = 1f, beat: Any = Unit, intro: Boolean = false) {
     val motion = setupMotion()
     val held = launchBrandVisible()
-    val colors = MaterialTheme.colorScheme
-    val grow = remember { List(LogoBars.size) { Animatable(if (motion && intro) 0f else 1f) } }
+    val arcReveal = remember { Animatable(if (motion && intro) 0f else 1f) }
+    val dotPop = remember { Animatable(if (motion && intro) 0f else 1f) }
+    val grow = remember { List(OrviLogoBars.size) { Animatable(if (motion && intro) 0f else 1f) } }
     LaunchedEffect(held) {
-        if (!held) grow.forEachIndexed { i, bar ->
+        if (!held) {
+            launch { arcReveal.animateTo(1f, tween(680, easing = FastOutSlowInEasing)) }
             launch {
-                delay(i * 120L)
-                bar.animateTo(1f, spring(.48f, 220f))
+                delay(240L)
+                dotPop.animateTo(1f, spring(.42f, 240f))
+            }
+            grow.forEachIndexed { i, bar ->
+                launch {
+                    delay(120L + i * 110L)
+                    bar.animateTo(1f, spring(.45f, 220f))
+                }
             }
         }
     }
@@ -242,22 +258,72 @@ internal fun WaveLogo(modifier: Modifier, energy: Float = 1f, beat: Any = Unit, 
             kick.animateTo(0f, spring(.35f, 260f))
         }
     }
-    val phase = rememberPhase(2600)
-    val ink = remember(colors) { Brush.linearGradient(listOf(colors.primary, colors.tertiary)) }
+    val phase = rememberPhase(2400)
+    val glowPhase = rememberPhase(4200)
     Canvas(modifier) {
         val unit = size.minDimension / 108f
         val origin = Offset((size.width - 108f * unit) / 2f, (size.height - 108f * unit) / 2f)
         translate(origin.x, origin.y) {
-            LogoBars.forEachIndexed { i, (x, top, bottom, barWidth) ->
-                val width = barWidth * unit
-                val breathe = if (motion) .13f * energy * sin(phase.value + i * 1.6f) else 0f
-                val jump = kick.value * if (i % 2 == 0) .3f else -.2f
-                val height = max(width, (bottom - top) * unit * grow[i].value * (1f + breathe + jump))
+            val c = Offset(54f * unit, 54f * unit)
+            val ringRadius = 35f * unit
+            val arcStroke = 7.4f * unit
+
+            // Soft obsidian-violet & coral breathing aura behind the icon
+            val glowAlpha = (.18f + (if (motion) .08f * energy.coerceAtMost(2f) * (0.5f + 0.5f * sin(glowPhase.value)) else 0f)).coerceIn(0f, .42f)
+            if (glowAlpha > 0.01f) {
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        listOf(OrviViolet.copy(alpha = glowAlpha), OrviCoral.copy(alpha = glowAlpha * 0.45f), Color.Transparent),
+                        center = c,
+                        radius = 52f * unit,
+                    ),
+                    radius = 52f * unit,
+                    center = c,
+                )
+            }
+
+            // Outer white open ring sweeping smoothly from bottom-right gap around counterclockwise
+            val wobble = if (motion) 4f * sin(phase.value * 0.5f) else 0f
+            val sweep = -(296f * arcReveal.value)
+            if (kotlin.math.abs(sweep) > 1f) {
+                drawArc(
+                    color = OrviArcWhite,
+                    startAngle = -56f + wobble,
+                    sweepAngle = sweep,
+                    useCenter = false,
+                    topLeft = Offset(c.x - ringRadius, c.y - ringRadius),
+                    size = Size(ringRadius * 2f, ringRadius * 2f),
+                    style = Stroke(width = arcStroke, cap = StrokeCap.Round),
+                )
+            }
+
+            // Coral-pink pulsing dot perched at the upper-right arc gap
+            val dotAngle = (-36f + wobble) * (PI / 180.0)
+            val dotDist = 37.5f * unit
+            val dotCenter = Offset(c.x + (dotDist * cos(dotAngle)).toFloat(), c.y + (dotDist * sin(dotAngle)).toFloat())
+            val dotPulse = if (motion) 1f + .10f * energy.coerceAtMost(1.8f) * sin(phase.value + 0.9f) + .22f * kick.value else 1f
+            val dotRadius = 6.2f * unit * dotPop.value * dotPulse
+            if (dotRadius > 0.5f) {
+                drawCircle(OrviCoral.copy(alpha = .28f * dotPop.value), radius = dotRadius * 1.55f, center = dotCenter)
+                drawCircle(OrviCoral, radius = dotRadius, center = dotCenter)
+            }
+
+            // Three rounded equalizer bars (Coral, Violet, Cyan)
+            val barWidth = 7.6f * unit
+            OrviLogoBars.forEachIndexed { i, bar ->
+                val breathe = if (motion) .18f * energy * sin(phase.value + i * 1.75f) else 0f
+                val jump = kick.value * when (i) {
+                    1 -> .36f
+                    0 -> .22f
+                    else -> -.16f
+                }
+                val half = max(barWidth / 2f, bar.halfHeight * unit * grow[i].value * (1f + breathe + jump))
+                val x = bar.x * unit
                 drawRoundRect(
-                    ink,
-                    Offset(x * unit, (top + bottom) / 2f * unit - height / 2f),
-                    Size(width, height),
-                    CornerRadius(width / 2f),
+                    color = bar.color,
+                    topLeft = Offset(x - barWidth / 2f, c.y - half),
+                    size = Size(barWidth, half * 2f),
+                    cornerRadius = CornerRadius(barWidth / 2f),
                 )
             }
         }

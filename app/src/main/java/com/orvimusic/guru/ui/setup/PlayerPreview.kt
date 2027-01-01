@@ -172,9 +172,9 @@ internal fun AppearancePage(vm: SettingsViewModel) {
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            // The signature lime on deep teal, taken from the app icon.
-            Swatch(Color(0xFF012226), stringResource(R.string.app_name), theme.isOrviMusicTheme, { vm.setOrviMusicTheme(true) }) {
-                WaveBars(Color(0xFFC9FB00))
+            // The signature Orvi Music icon palette on deep obsidian violet.
+            Swatch(Color(0xFF090A12), stringResource(R.string.app_name), theme.isOrviMusicTheme, { vm.setOrviMusicTheme(true) }) {
+                WaveBars()
             }
             if (Build.VERSION.SDK_INT >= 31) {
                 val picked = !theme.isOrviMusicTheme && theme.mode == AccentMode.DYNAMIC
@@ -215,12 +215,28 @@ private fun Label(text: Int) {
 }
 
 @Composable
-private fun WaveBars(color: Color) {
-    Canvas(Modifier.size(20.dp)) {
-        listOf(.55f, 1f, .8f, .6f).forEachIndexed { i, share ->
-            val x = size.width * (i + .5f) / 4f
-            val half = size.height * share / 2f
-            drawLine(color, Offset(x, center.y - half), Offset(x, center.y + half), 3.dp.toPx(), StrokeCap.Round)
+private fun WaveBars() {
+    Canvas(Modifier.size(22.dp)) {
+        val stroke = 2.2.dp.toPx()
+        val r = size.minDimension * 0.36f
+        drawArc(
+            color = OrviArcWhite,
+            startAngle = -56f,
+            sweepAngle = -296f,
+            useCenter = false,
+            topLeft = Offset(center.x - r, center.y - r),
+            size = Size(r * 2f, r * 2f),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+        drawCircle(OrviCoral, radius = stroke * 0.72f, center = Offset(center.x + r * 0.85f, center.y - r * 0.62f))
+        listOf(
+            Triple(-0.27f, 0.16f, OrviCoral),
+            Triple(0f, 0.28f, OrviViolet),
+            Triple(0.27f, 0.19f, OrviCyan),
+        ).forEach { (dx, halfFrac, col) ->
+            val x = center.x + size.width * dx
+            val half = size.height * halfFrac
+            drawLine(col, Offset(x, center.y - half), Offset(x, center.y + half), stroke, StrokeCap.Round)
         }
     }
 }

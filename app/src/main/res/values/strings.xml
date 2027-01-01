@@ -110,7 +110,7 @@
     <string name="settings_section_app_icon">App Icon</string>
     <string name="settings_app_icon_sub">Choose your home screen &amp; in-app logo</string>
     <string name="app_icon_default">Default</string>
-    <string name="app_icon_default_sub">Original Electric Lime &amp; Obsidian Teal</string>
+    <string name="app_icon_default_sub">Obsidian Violet, Coral Pink, Purple &amp; Cyan</string>
     <string name="app_icon_desktop">Desktop</string>
     <string name="app_icon_desktop_sub">Orvi Music Edition</string>
     <string name="app_icon_white">Pure White</string>
@@ -120,7 +120,7 @@
     <string name="settings_ios_theme">iOS theme</string>
     <string name="settings_ios_theme_sub">Glass switches and grouped controls</string>
     <string name="settings_orvimusic_theme">Orvi Music Signature Theme</string>
-    <string name="settings_orvimusic_theme_sub">Bespoke logo palette • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_orvimusic_theme_sub">Icon palette • Obsidian Violet, Coral Pink &amp; Cyan</string>
     <string name="settings_amoled">AMOLED Mode</string>
     <string name="settings_amoled_sub">Pure black background (Dark mode only)</string>
     <string name="settings_legacy_colors">Use legacy colours</string>
