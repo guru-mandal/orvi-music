@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Επιλέξτε μία ή περισσότερες λίστες αναπαραγωγής"</string>
     <string name="set_quality_hint" formatted="false">"Επιλέξτε την προτιμώμενη ποιότητα για αυτή τη σύνδεση"</string>
     <string name="player_choose_video" formatted="false">"Επιλογή βίντεο"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Κλείσιμο βίντεο"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Κλείσιμο βίντεο, εμφάνιση εξώφυλλου άλμπουμ"</string>
     <string name="profile_community_and_discussions" formatted="false">"Community &amp; discussions"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Το Last.fm επιτρέπει μόνο scrobbling μέσω υπογεγραμμένης συνεδρίας και ο μόνος τρόπος για να αποκτήσετε ένα χωρίς πρόγραμμα περιήγησης είναι με τον κωδικό πρόσβασής σας. Αποστέλλεται μία φορά, απευθείας στο Last.fm μέσω HTTPS, και δεν αποθηκεύτηκε ποτέ."</string>
     <string name="set_sync_retry" formatted="false">"Το τελευταίο πέρασμα απέτυχε - θα ξαναπροσπαθήσει αυτόματα"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Φράση κύριων φωνητικών · 300–3.200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • πιθανό ταίριασμα"</string>
     <string name="player_linked" formatted="false">"Συνδεδεμένο"</string>

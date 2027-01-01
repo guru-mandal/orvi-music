@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-const val LAST_FM_AUTH_CALLBACK_URI = "lastwave://auth-callback"
+const val LAST_FM_AUTH_CALLBACK_URI = "orvimusic://auth-callback"
 
 /** Carries the browser redirect safely into the login ViewModel. */
 @Singleton

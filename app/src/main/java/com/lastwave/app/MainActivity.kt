@@ -447,14 +447,13 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             return
         }
         val uri = intent.data
-        val isJamDeepLink = (uri?.scheme == "lastwave" && (uri.host == "jam" || uri.host == "sync")) ||
-            ((uri?.scheme == "https" || uri?.scheme == "http") && (uri?.host == "jam.clashgram.org" || uri?.host == "jam.clashprojects.qd.je"))
+        val isJamDeepLink = uri?.scheme == "orvimusic" && (uri.host == "jam" || uri.host == "sync")
         if (isJamDeepLink) {
             val code = uri?.getQueryParameter("code")
             runCatching { appRouteNavigator.get().navigateTo(Screen.Jam.createRoute(code)) }
             return
         }
-        if (uri?.scheme == "lastwave" && uri.host == "sdui") {
+        if (uri?.scheme == "orvimusic" && uri.host == "sdui") {
             val code = uri.getQueryParameter("preview").orEmpty()
             lifecycleScope.launch {
                 when (sdui.get().openPreview(code)) {

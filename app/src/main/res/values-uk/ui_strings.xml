@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Виберіть один або декілька списків відтворення"</string>
     <string name="set_quality_hint" formatted="false">"Виберіть бажану якість для цього підключення"</string>
     <string name="player_choose_video" formatted="false">"Вибрати відео"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Закрити відео"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Закрити відео, показувати обкладинки альбому"</string>
     <string name="profile_community_and_discussions" formatted="false">"Community &amp; discussions"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm дозволяє лише скробляти через підписані сесії, та єдиний спосіб без браузера має ваш пароль. Воно відправляється один раз, безпосередньо в Last.fm по HTTPS, і ніколи не зберігається."</string>
     <string name="set_sync_retry" formatted="false">"Останній абонемент не вдався — автоматично повториться"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Ведення голосової фрази · 300–3200 Гц"</string>
     <string name="player_likely_match" formatted="false">" • Ймовірно відповідає"</string>
     <string name="player_linked" formatted="false">"З’єднані"</string>

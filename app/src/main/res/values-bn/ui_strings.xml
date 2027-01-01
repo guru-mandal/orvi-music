@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"এক বা একাধিক প্লেলিস্ট বেছে নিন"</string>
     <string name="set_quality_hint" formatted="false">"এই সংযোগের জন্য পছন্দের কোয়ালিটি বেছে নিন"</string>
     <string name="player_choose_video" formatted="false">"ভিডিও বেছে নিন"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"ভিডিও বন্ধ করুন"</string>
     <string name="player_close_video_show_album_art" formatted="false">"ভিডিও বন্ধ করুন, অ্যালবাম আর্ট দেখান"</string>
     <string name="profile_community_and_discussions" formatted="false">"কমিউনিটি ও আলোচনা"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"কিক কিউ +%1$s মিলিসেকেন্ড"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm শুধুমাত্র সাইন-ইন করা সেশনের মাধ্যমে স্ক্রবলিং অনুমোদন করে, এবং ব্রাউজার ছাড়া এটি পাওয়ার একমাত্র উপায় হলো আপনার পাসওয়ার্ড ব্যবহার করা। এটি HTTPS-এর মাধ্যমে সরাসরি Last.fm-এ একবারই পাঠানো হয় এবং কোথাও সংরক্ষণ করা হয় না।"</string>
     <string name="set_sync_retry" formatted="false">"সর্বশেষ প্রচেষ্টা ব্যর্থ হয়েছে — স্বয়ংক্রিয়ভাবে পুনরায় চেষ্টা করা হবে"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"মূল কণ্ঠের ফ্রেজিং · 300–3,200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • সম্ভাব্য মিল"</string>
     <string name="player_linked" formatted="false">"সংযুক্ত"</string>

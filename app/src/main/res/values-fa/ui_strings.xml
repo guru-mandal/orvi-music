@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"یک یا چند لیست پخش را انتخاب کنید"</string>
     <string name="set_quality_hint" formatted="false">"کیفیت مورد نظر را برای این اتصال انتخاب کنید"</string>
     <string name="player_choose_video" formatted="false">"ویدیو را انتخاب کنید"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"بستن ویدیو"</string>
     <string name="player_close_video_show_album_art" formatted="false">"بستن ویدیو، نمایش هنر آلبوم"</string>
     <string name="profile_community_and_discussions" formatted="false">"بحث های انجمن &amp;"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm فقط اجازه می دهد تا از طریق یک جلسه امضا شده اسکروب کنید، و تنها راه برای دریافت آن بدون مرورگر، رمز عبور است. یک بار، مستقیماً از طریق HTTPS به Last.fm ارسال می‌شود و هرگز ذخیره نمی‌شود."</string>
     <string name="set_sync_retry" formatted="false">"آخرین پاس ناموفق - به طور خودکار دوباره امتحان می شود"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"عبارت آوازی اصلی · 300–3200 هرتز"</string>
     <string name="player_likely_match" formatted="false">" • تطابق احتمالی"</string>
     <string name="player_linked" formatted="false">"پیوند داده شده است"</string>

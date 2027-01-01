@@ -41,7 +41,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 
-private const val SITE = "https://tvaddons.clashgram.org"
+private const val SITE = ""
 private const val IV_BYTES = 12
 private const val CODE_LIFE_MS = 15 * 60_000L
 

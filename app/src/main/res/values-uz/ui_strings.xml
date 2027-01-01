@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Bir yoki bir nechta pleylistni tanlang"</string>
     <string name="set_quality_hint" formatted="false">"Ushbu ulanish uchun afzal sifatni tanlang"</string>
     <string name="player_choose_video" formatted="false">"Videoni tanlang"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Videoni yopish"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Videoni yoping, albom rasmini ko'rsating"</string>
     <string name="profile_community_and_discussions" formatted="false">"&amp; hamjamiyat muhokamalari"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm faqat imzolangan seans orqali scrobbing imkonini beradi va brauzersiz olishning yagona yo'li - parolingiz bilan. U HTTPS orqali to‘g‘ridan-to‘g‘ri Last.fmga bir marta yuboriladi va hech qachon saqlanmaydi."</string>
     <string name="set_sync_retry" formatted="false">"Oxirgi o'tish muvaffaqiyatsiz tugadi - avtomatik ravishda qayta urinib ko'radi"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Ovozli iboralar · 300–3200 Gts"</string>
     <string name="player_likely_match" formatted="false">" • mos kelishi mumkin"</string>
     <string name="player_linked" formatted="false">"Bog'langan"</string>

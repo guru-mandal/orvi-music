@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"اختر قائمة تشغيل واحدة أو أكثر"</string>
     <string name="set_quality_hint" formatted="false">"اختر الجودة المفضلة لهذا الاتصال"</string>
     <string name="player_choose_video" formatted="false">"اختيار الفيديو"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"إغلاق الفيديو"</string>
     <string name="player_close_video_show_album_art" formatted="false">"إغلاق الفيديو وعرض صورة الألبوم"</string>
     <string name="profile_community_and_discussions" formatted="false">"المجتمع &amp; النقاشات"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"نقطة بدء الكيك +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"لا يسمح Last.fm بتسجيل الاستماع إلا عبر جلسة موقّعة، والطريقة الوحيدة للحصول عليها دون متصفح هي باستخدام كلمة المرور. تُرسل مرة واحدة مباشرة إلى Last.fm عبر HTTPS ولا يتم حفظها أبدًا."</string>
     <string name="set_sync_retry" formatted="false">"فشلت المحاولة الأخيرة — ستتم إعادة المحاولة تلقائيًا"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"عبارات الغناء الرئيسي · 300–3,200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • تطابق محتمل"</string>
     <string name="player_linked" formatted="false">"مرتبط"</string>

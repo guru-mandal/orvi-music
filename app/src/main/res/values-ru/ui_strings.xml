@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Выберите один или несколько плейлистов"</string>
     <string name="set_quality_hint" formatted="false">"Выберите предпочтительное качество для этого подключения"</string>
     <string name="player_choose_video" formatted="false">"Выбрать видео"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Закрыть видео"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Закрыть видео, показать обложку альбома"</string>
     <string name="profile_community_and_discussions" formatted="false">"Обсуждения сообщества &amp;"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"ВЫБРАТЬ КУПИТЬ +%1$sмс"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm позволяет скробблинг только через подписанный сеанс, и единственный способ получить его без браузера - ваш пароль. Отправляется один раз, непосредственно на Last.fm по HTTPS, и никогда не хранится."</string>
     <string name="set_sync_retry" formatted="false">"Последняя передача не удалась — повторить попытку автоматически"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Ведущая вокальная фраза · 300–3200 Гц"</string>
     <string name="player_likely_match" formatted="false">" • вероятный матч"</string>
     <string name="player_linked" formatted="false">"Связанные"</string>

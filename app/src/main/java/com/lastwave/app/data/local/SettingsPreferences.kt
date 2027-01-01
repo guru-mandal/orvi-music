@@ -406,7 +406,7 @@ data class MiscSettings(
     /** Display name used in LastWave Jam sessions. */
     val jamDisplayName: String = "",
     /** Custom Jam WebSocket server URL. */
-    val jamServerUrl: String = "wss://jam.clashgram.org/ws",
+    val jamServerUrl: String = "",
     /** Jam Room Mode default: "collaborative" or "host_only". */
     val jamRoomMode: String = "collaborative",
     /** Apple Music-style tactile rhythm synchronization. */
@@ -827,7 +827,7 @@ class SettingsPreferences @Inject constructor(
                 jamDisplayName = p.readSafely(Keys.JAM_DISPLAY_NAME)?.trim().orEmpty(),
                 jamServerUrl = p.readSafely(Keys.JAM_SERVER_URL)?.trim().let { raw ->
                     when {
-                        raw.isNullOrBlank() || raw == "wss://jam.clashprojects.qd.je/ws" -> "wss://jam.clashgram.org/ws"
+                        raw.isNullOrBlank() || raw == "wss://jam.clashprojects.qd.je/ws" || raw == "wss://jam.clashgram.org/ws" -> ""
                         else -> raw
                     }
                 },
@@ -1625,7 +1625,7 @@ class SettingsPreferences @Inject constructor(
     }
 
     suspend fun setJamServerUrl(url: String) {
-        val trimmed = url.trim().ifEmpty { "wss://jam.clashgram.org/ws" }
+        val trimmed = url.trim()
         dataStore.edit { it[Keys.JAM_SERVER_URL] = trimmed }
     }
 

@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Alege una sau mai multe liste de redare"</string>
     <string name="set_quality_hint" formatted="false">"Alegeți calitatea preferată pentru această conexiune"</string>
     <string name="player_choose_video" formatted="false">"Alege videoclipul"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Închide videoclipul"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Închide video, arată coperta de album"</string>
     <string name="profile_community_and_discussions" formatted="false">"Comunitatea &amp; discuții"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm permite doar scrobbling printr-o sesiune semnată, iar singura modalitate de a obține unul fără browser este parola ta. Este trimis o singură dată, direct la Last.fm peste HTTPS, și nu a fost niciodată stocat."</string>
     <string name="set_sync_retry" formatted="false">"Ultima trecere a eșuat — se va reîncerca automat"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Frazare vocală principală · 300–3.200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • potrivire probabilă"</string>
     <string name="player_linked" formatted="false">"Legat"</string>

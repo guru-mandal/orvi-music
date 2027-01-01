@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Kies een of meer snitlyste"</string>
     <string name="set_quality_hint" formatted="false">"Kies die voorkeurkwaliteit vir hierdie verbinding"</string>
     <string name="player_choose_video" formatted="false">"Kies video"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Maak video toe"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Maak video toe, wys albumkuns"</string>
     <string name="profile_community_and_discussions" formatted="false">"Gemeenskap &amp; besprekings"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm laat slegs deur 'n getekende sessie scrobbling toe, en die enigste manier om een sonder 'n blaaier te kry, is met jou wagwoord. Dit word een keer, direk na Last.fm oor HTTPS gestuur, en nooit gestoor nie."</string>
     <string name="set_sync_retry" formatted="false">"Laaste slaag misluk – sal outomaties weer probeer"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Lead vokale frasering · 300–3 200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • waarskynlik ooreenstem"</string>
     <string name="player_linked" formatted="false">"Gekoppel"</string>

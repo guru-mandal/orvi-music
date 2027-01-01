@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"1つ以上のプレイリストを選択してください"</string>
     <string name="set_quality_hint" formatted="false">"この接続に適した品質を選択してください"</string>
     <string name="player_choose_video" formatted="false">"動画を選択"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"ビデオを閉じる"</string>
     <string name="player_close_video_show_album_art" formatted="false">"ビデオを閉じる、アルバムアートを表示"</string>
     <string name="profile_community_and_discussions" formatted="false">"コミュニティ &amp; ディスカッション"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm は署名されたセッションを通してのみscrobbling を許可し、ブラウザなしで得る唯一の方法はあなたのパスワードである。 HTTPS経由でLast.fmに直接送信され、保存されることはありません。"</string>
     <string name="set_sync_retry" formatted="false">"最終パスに失敗しました — 自動的に再試行されます"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"リードボーカルフレーズ· 300–3,200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • おそらく一致する"</string>
     <string name="player_linked" formatted="false">"リンク"</string>

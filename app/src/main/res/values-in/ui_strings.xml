@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Pilih satu atau lebih daftar putar"</string>
     <string name="set_quality_hint" formatted="false">"Pilih kualitas yang diinginkan untuk koneksi ini"</string>
     <string name="player_choose_video" formatted="false">"Pilih video"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Tutup videonya"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Tutup video, tampilkan sampul album"</string>
     <string name="profile_community_and_discussions" formatted="false">"Diskusi komunitas &amp;"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm hanya memungkinkan scrobbling melalui sesi yang ditandatangani, dan satu-satunya cara untuk mendapatkannya tanpa browser adalah dengan kata sandi Anda. Itu dikirim sekali, langsung ke Last.fm melalui HTTPS, dan tidak pernah disimpan."</string>
     <string name="set_sync_retry" formatted="false">"Pass terakhir gagal — akan mencoba lagi secara otomatis"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Frase vokal utama · 300–3.200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • kemungkinan besar cocok"</string>
     <string name="player_linked" formatted="false">"Tertaut"</string>

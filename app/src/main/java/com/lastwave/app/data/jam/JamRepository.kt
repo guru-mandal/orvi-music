@@ -87,8 +87,8 @@ class JamRepository @Inject constructor(
     companion object {
         private const val TAG = "LastWaveJam"
         // Default production sync daemon address
-        const val DEFAULT_JAM_SERVER_WS = "wss://jam.clashgram.org/ws"
-        const val DEFAULT_JAM_SERVER_HTTP = "https://jam.clashgram.org"
+        const val DEFAULT_JAM_SERVER_WS = ""
+        const val DEFAULT_JAM_SERVER_HTTP = ""
     }
 
     private val json = Json {

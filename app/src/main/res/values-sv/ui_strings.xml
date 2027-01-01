@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Välj en eller flera spellistor"</string>
     <string name="set_quality_hint" formatted="false">"Välj önskad kvalitet för denna anslutning"</string>
     <string name="player_choose_video" formatted="false">"Välj video"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Stäng video"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Stäng video, visa skivomslag"</string>
     <string name="profile_community_and_discussions" formatted="false">"Community &amp; diskussioner"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICKA CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm tillåter bara scrobbling genom en signerad session, och det enda sättet att få en utan en webbläsare är med ditt lösenord. Den skickas en gång, direkt till Last.fm över HTTPS, och lagras aldrig."</string>
     <string name="set_sync_retry" formatted="false">"Senaste passeringen misslyckades — försöker automatiskt igen"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Ledande röstfras · 300–3,200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • sannolikt match"</string>
     <string name="player_linked" formatted="false">"Länkad"</string>

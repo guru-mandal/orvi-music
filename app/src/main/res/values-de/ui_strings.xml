@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Wähle eine oder mehrere Wiedergabelisten"</string>
     <string name="set_quality_hint" formatted="false">"Wählen Sie die bevorzugte Qualität für diese Verbindung"</string>
     <string name="player_choose_video" formatted="false">"Video auswählen"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Video schließen"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Video schließen, Albumcover anzeigen"</string>
     <string name="profile_community_and_discussions" formatted="false">"Community- &amp; Diskussionen"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm erlaubt nur das Scrobbeln durch eine signierte Sitzung, und der einzige Weg, eine ohne Browser zu bekommen, ist mit Ihrem Passwort. Es wird einmal direkt über HTTPS an Last.fm gesendet und nie gespeichert."</string>
     <string name="set_sync_retry" formatted="false">"Letzter Pass fehlgeschlagen — wird automatisch erneut versuchen"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Lead-Gesangsphrasierung · 300–3.200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • Wahrscheinlicher Treffer"</string>
     <string name="player_linked" formatted="false">"Verknüpft"</string>

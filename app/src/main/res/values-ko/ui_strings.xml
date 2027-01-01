@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"재생목록을 하나 이상 선택하세요"</string>
     <string name="set_quality_hint" formatted="false">"이 연결에 선호하는 음질을 선택하세요"</string>
     <string name="player_choose_video" formatted="false">"동영상 선택"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"동영상 닫기"</string>
     <string name="player_close_video_show_album_art" formatted="false">"동영상 닫고 앨범 아트 표시"</string>
     <string name="profile_community_and_discussions" formatted="false">"커뮤니티 &amp; 토론"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"킥 큐 +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm는 서명된 세션을 통한 스크롤만 허용하며, 브라우저 없이 이를 얻을 수 있는 유일한 방법은 비밀번호를 사용하는 것입니다. HTTPS를 통해 Last.fm로 직접 한 번 전송되며 저장되지 않습니다."</string>
     <string name="set_sync_retry" formatted="false">"마지막 패스 실패 — 자동으로 다시 시도합니다."</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"리드 보컬 프레이징 · 300~3,200Hz"</string>
     <string name="player_likely_match" formatted="false">" • 일치할 가능성이 높음"</string>
     <string name="player_linked" formatted="false">"연결됨"</string>

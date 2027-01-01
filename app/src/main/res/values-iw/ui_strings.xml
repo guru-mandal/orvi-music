@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"בחר פלייליסט אחד או יותר"</string>
     <string name="set_quality_hint" formatted="false">"בחר את האיכות המועדפת עבור חיבור זה"</string>
     <string name="player_choose_video" formatted="false">"בחר סרטון"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"סגור סרטון"</string>
     <string name="player_close_video_show_album_art" formatted="false">"סגור סרטון, הצג את תמונת האלבום"</string>
     <string name="profile_community_and_discussions" formatted="false">"דיוני &amp; בקהילה"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm מאפשר רק סרבול דרך סשן חתום, והדרך היחידה להשיג אחד ללא דפדפן היא באמצעות הסיסמה שלך. הוא נשלח פעם אחת, ישירות אל Last.fm באמצעות HTTPS, ולעולם לא מאוחסן."</string>
     <string name="set_sync_retry" formatted="false">"המעבר האחרון נכשל - ינסה שוב אוטומטית"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"ניסוח ווקאלי מוביל · 300–3,200 הרץ"</string>
     <string name="player_likely_match" formatted="false">" • התאמה סביר"</string>
     <string name="player_linked" formatted="false">"מקושר"</string>

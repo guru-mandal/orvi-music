@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Trieu una o més llistes de reproducció"</string>
     <string name="set_quality_hint" formatted="false">"Trieu la qualitat preferida per a aquesta connexió"</string>
     <string name="player_choose_video" formatted="false">"Tria el vídeo"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Tanca el vídeo"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Tanca el vídeo, mostra la caràtula de l'àlbum"</string>
     <string name="profile_community_and_discussions" formatted="false">"Debats de la comunitat &amp;"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm només permet navegar per una sessió signada i l'única manera d'aconseguir-ne una sense navegador és amb la vostra contrasenya. S'envia una vegada, directament a Last.fm per HTTPS i mai s'emmagatzema."</string>
     <string name="set_sync_retry" formatted="false">"L'última passada ha fallat: es tornarà a intentar automàticament"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Frase vocal principal · 300–3.200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • coincidència probable"</string>
     <string name="player_linked" formatted="false">"Enllaçat"</string>

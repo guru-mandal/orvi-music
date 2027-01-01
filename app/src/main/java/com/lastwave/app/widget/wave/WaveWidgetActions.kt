@@ -85,7 +85,7 @@ object WaveWidgetActions {
         stableRequestCode("$appWidgetId|search"),
         AppIconManager.openIntent(context)
             .setAction(Intent.ACTION_SEARCH)
-            .setData(Uri.parse("lastwave://wave-widget/$appWidgetId/search"))
+            .setData(Uri.parse("orvimusic://wave-widget/$appWidgetId/search"))
             .putExtra("widget_navigation", "search"),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )

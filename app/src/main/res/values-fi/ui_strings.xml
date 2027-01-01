@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Valitse yksi tai useampi soittolista"</string>
     <string name="set_quality_hint" formatted="false">"Valitse haluamasi laatu tälle yhteydelle"</string>
     <string name="player_choose_video" formatted="false">"Valitse video"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Sulje video"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Sulje video, näytä albumin kansikuva"</string>
     <string name="profile_community_and_discussions" formatted="false">"Yhteisö &amp; keskustelut"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm sallii scrobblaamisen vain allekirjoitetun istunnon läpi, ja ainoa tapa saada se ilman selainta on salasanasi. Se lähetetään kerran, suoraan Last.fm-palveluun HTTPS:n kautta, eikä koskaan tallennettu."</string>
     <string name="set_sync_retry" formatted="false">"Viimeisin syöte epäonnistui — yritä uudelleen automaattisesti"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Päälaulun fraseeraus · 300–3 200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • todennäköisesti täsmää"</string>
     <string name="player_linked" formatted="false">"Linkitetty"</string>

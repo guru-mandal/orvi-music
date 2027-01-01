@@ -127,8 +127,6 @@
     <string name="pl_choose" formatted="false">"Válasszon ki egy vagy több lejátszási listát"</string>
     <string name="set_quality_hint" formatted="false">"Válassza ki a kívánt minőséget ehhez a kapcsolathoz"</string>
     <string name="player_choose_video" formatted="false">"Válassz videót"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">""</string>
-    <string name="profile_clashprojects_support" formatted="false">""</string>
     <string name="player_close_video" formatted="false">"Videó bezárása"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Videó bezárása, albumborító megjelenítése"</string>
     <string name="profile_community_and_discussions" formatted="false">"Közösségi &amp; beszélgetések"</string>
@@ -197,7 +195,6 @@
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Az Last.fm csak aláírt munkameneten való scrollozást tesz lehetővé, és az egyetlen módja annak, hogy böngésző nélkül szerezzen be egyet, a jelszó megadása. Egyszer küldi el, közvetlenül az Last.fm címre HTTPS-en keresztül, és soha nem tárolja."</string>
     <string name="set_sync_retry" formatted="false">"Az utolsó továbbítás sikertelen – automatikusan újra próbálkozik"</string>
-    <string name="profile_lastwave_discord" formatted="false">""</string>
     <string name="haptics_vocals_sub" formatted="false">"Vezető vokális fogalmazás · 300–3200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • valószínű egyezés"</string>
     <string name="player_linked" formatted="false">"Összekapcsolva"</string>
