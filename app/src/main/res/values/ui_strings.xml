@@ -203,7 +203,7 @@
     <string name="haptics_vocals_sub" formatted="false">"Lead vocal phrasing · 300–3,200 Hz"</string>
     <string name="player_likely_match" formatted="false">" • likely match"</string>
     <string name="player_linked" formatted="false">"Linked"</string>
-    <string name="jam_listen_together" formatted="false">"LISTEN TOGETHER"</string>
+    <string name="jam_listen_together" formatted="false">"COMING SOON"</string>
     <string name="common_listening_stats" formatted="false">"Listening stats"</string>
     <string name="youtube_login_personalization_sub" formatted="false">"Log in to YouTube Music, or create a free account, to get personalized songs and queues."</string>
     <string name="set_data_saver_sub" formatted="false">"Low-bitrate audio to reduce mobile data use"</string>

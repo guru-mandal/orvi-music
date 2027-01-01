@@ -71,6 +71,12 @@
 
 ---
 
+## Upcoming Features
+
+- **Orvi Music Jam (Listen Together):** Real-time WebSocket playback sync, shared host queue, live chat, and 24/7 radio rooms (server setup planned for a future release).
+
+---
+
 ## Building from Source
 
 ### Prerequisites

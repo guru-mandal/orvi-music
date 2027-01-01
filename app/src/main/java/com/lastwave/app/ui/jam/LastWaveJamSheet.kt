@@ -191,7 +191,7 @@ fun LastWaveJamSheet(
                                     .padding(horizontal = 6.dp, vertical = 2.dp),
                             ) {
                                 Text(
-                                    text = if (uiState.isConnected) "LIVE" else if (uiState.isConnecting) "CONNECTING" else "LISTEN TOGETHER",
+                                    text = if (uiState.isConnected) "LIVE" else if (uiState.isConnecting) "CONNECTING" else if (JamRepository.DEFAULT_JAM_SERVER_WS.isBlank()) "COMING SOON" else "LISTEN TOGETHER",
                                     color = LimeAccent,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
@@ -210,6 +210,30 @@ fun LastWaveJamSheet(
             Spacer(modifier = Modifier.height(14.dp))
 
             if (!uiState.isConnected) {
+                if (JamRepository.DEFAULT_JAM_SERVER_WS.isBlank()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(SkinCornerShape(12.dp))
+                            .background(LimeAccent.copy(alpha = 0.12f))
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(
+                                text = "Upcoming Feature",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = LimeAccent,
+                            )
+                            Text(
+                                text = "Orvi Music Jam (real-time Listen Together, shared queue & live chat) is coming soon and will be enabled in a future update.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
                 // Pre-connection: SimpMusic / Metrolist segmented tabs
                 TabRow(
                     selectedTabIndex = selectedTabIndex,
