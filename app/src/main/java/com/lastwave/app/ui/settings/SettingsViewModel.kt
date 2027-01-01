@@ -832,6 +832,30 @@ class SettingsViewModel @Inject constructor(
         settingsPreferences.setKaraokeModeEnabled(enabled)
     }
 
+    fun setSkipSilenceEnabled(enabled: Boolean) = launchSettingsAction("update Skip Silence") {
+        settingsPreferences.setSkipSilenceEnabled(enabled)
+    }
+
+    fun setMonoAudioEnabled(enabled: Boolean) = launchSettingsAction("update Mono Audio") {
+        settingsPreferences.setMonoAudioEnabled(enabled)
+    }
+
+    fun setCrossfeedEnabled(enabled: Boolean) = launchSettingsAction("update Headphone Crossfeed") {
+        settingsPreferences.setCrossfeedEnabled(enabled)
+    }
+
+    fun setSwapChannelsEnabled(enabled: Boolean) = launchSettingsAction("update Swap L/R Channels") {
+        settingsPreferences.setSwapChannelsEnabled(enabled)
+    }
+
+    fun setTrebleBoostEnabled(enabled: Boolean) = launchSettingsAction("update Treble Boost") {
+        settingsPreferences.setTrebleBoostEnabled(enabled)
+    }
+
+    fun setPauseOnMuteEnabled(enabled: Boolean) = launchSettingsAction("update Pause on Mute") {
+        settingsPreferences.setPauseOnMuteEnabled(enabled)
+    }
+
     fun setSystemEffectsMode(enabled: Boolean) = launchSettingsAction("update system effects mode") {
         settingsPreferences.setSystemEffectsMode(enabled)
     }

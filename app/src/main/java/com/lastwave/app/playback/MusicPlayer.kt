@@ -820,6 +820,11 @@ class MusicPlayer @Inject constructor(
     @Volatile private var eightDAudioPref = false
     @Volatile private var bassBoostPref = false
     @Volatile private var karaokeModePref = false
+    @Volatile private var monoAudioPref = false
+    @Volatile private var crossfeedPref = false
+    @Volatile private var swapChannelsPref = false
+    @Volatile private var trebleBoostPref = false
+    @Volatile private var pauseOnMutePref = false
     @Volatile private var sponsorBlockPref = false
     /** Effective mode: pref ON and on a mixer route (bypass routes suspend). */
     @Volatile internal var systemEffectsEffective = false
@@ -2047,7 +2052,7 @@ class MusicPlayer @Inject constructor(
                     val sink = DefaultAudioSink.Builder(context)
                         .setEnableFloatOutput(enableFloatOutput)
                         .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                        .setAudioProcessors(arrayOf(SpatialisationProcessor({ spatialisationPref }, { eightDAudioPref }, { bassBoostPref }, { karaokeModePref })))
+                        .setAudioProcessors(arrayOf(SpatialisationProcessor({ spatialisationPref }, { eightDAudioPref }, { bassBoostPref }, { karaokeModePref }, { monoAudioPref }, { crossfeedPref }, { swapChannelsPref }, { trebleBoostPref })))
                         .build()
                     return FocusAudioSink(sink) { focusGain }
                 }
@@ -2095,6 +2100,10 @@ class MusicPlayer @Inject constructor(
                     eightDAudio = { eightDAudioPref },
                     bassBoost = { bassBoostPref },
                     karaokeMode = { karaokeModePref },
+                    monoAudio = { monoAudioPref },
+                    crossfeed = { crossfeedPref },
+                    swapChannels = { swapChannelsPref },
+                    trebleBoost = { trebleBoostPref },
                 ).also { createdSink ->
                     createdSink.setUsbVolumeMode(
                         forceSoftware = exclusiveUsbOutput.isForceSoftwareVolume(),
@@ -2609,6 +2618,12 @@ class MusicPlayer @Inject constructor(
                                     player.seekTo(skipTo)
                                 }
                             }
+                            if (pauseOnMutePref && player.isPlaying && !isCasting && !desktop.active) {
+                                val vol = runCatching { audioManager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) }.getOrDefault(1)
+                                if (vol == 0) {
+                                    pause()
+                                }
+                            }
 
                             val upcomingIdx = player.nextMediaItemIndex
                             val nextItem = if (upcomingIdx != C.INDEX_UNSET && upcomingIdx in 0 until player.mediaItemCount) {
@@ -2975,7 +2990,17 @@ class MusicPlayer @Inject constructor(
                 eightDAudioPref = settings.eightDAudio
                 bassBoostPref = settings.bassBoostEnabled
                 karaokeModePref = settings.karaokeModeEnabled
+                monoAudioPref = settings.monoAudioEnabled
+                crossfeedPref = settings.crossfeedEnabled
+                swapChannelsPref = settings.swapChannelsEnabled
+                trebleBoostPref = settings.trebleBoostEnabled
+                pauseOnMutePref = settings.pauseOnMuteEnabled
                 sponsorBlockPref = settings.sponsorBlockEnabled
+                if (playerDelegate.isInitialized()) {
+                    onMain {
+                        runCatching { player.skipSilenceEnabled = settings.skipSilenceEnabled && !bitPerfectEnabled }
+                    }
+                }
                 onMain { updateBitPerfectState() }
                 recomputeUsbExclusivePref()
                 if (!isTvAudioOnly && settings.isBitPerfectEnabled && settings.isStudioMasterClarityEnabled) {

@@ -1774,6 +1774,106 @@ fun SettingsScreen(
                     }
                 }
             }
+
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SectionLabel("Pro Audio & Playback")
+                    SettingsGroup(rowCount = 6) { index, position ->
+                        when (index) {
+                            0 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Bolt,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = "Auto-Skip Silence",
+                                subtitle = if (misc.skipSilenceEnabled) {
+                                    "On • trims silent gaps inside tracks & podcasts"
+                                } else {
+                                    "Off • skip silent parts automatically during playback"
+                                },
+                                checked = misc.skipSilenceEnabled,
+                                onCheckedChange = viewModel::setSkipSilenceEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "playback.skip_silence"),
+                            )
+                            1 -> SettingsToggleCard(
+                                icon = Icons.Rounded.VolumeUp,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = "Mono Audio",
+                                subtitle = if (misc.monoAudioEnabled) {
+                                    "On • L+R combined (ideal for single-earbud listening)"
+                                } else {
+                                    "Off • play stereo channels separately"
+                                },
+                                checked = misc.monoAudioEnabled,
+                                onCheckedChange = viewModel::setMonoAudioEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.mono"),
+                            )
+                            2 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Tune,
+                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                title = "Headphone Crossfeed",
+                                subtitle = if (misc.crossfeedEnabled) {
+                                    "On • gentle L↔R acoustic blend reduces ear fatigue"
+                                } else {
+                                    "Off • soften extreme hard-panned stereo mixes"
+                                },
+                                checked = misc.crossfeedEnabled,
+                                onCheckedChange = viewModel::setCrossfeedEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.crossfeed"),
+                            )
+                            3 -> SettingsToggleCard(
+                                icon = Icons.Rounded.SwapHoriz,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = "Swap L/R Channels",
+                                subtitle = if (misc.swapChannelsEnabled) {
+                                    "On • left and right stereo channels reversed"
+                                } else {
+                                    "Off • normal left/right stereo mapping"
+                                },
+                                checked = misc.swapChannelsEnabled,
+                                onCheckedChange = viewModel::setSwapChannelsEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.swap_lr"),
+                            )
+                            4 -> SettingsToggleCard(
+                                icon = Icons.Rounded.HighQuality,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = "Treble Boost (Air & Clarity)",
+                                subtitle = if (misc.trebleBoostEnabled) {
+                                    "On • crisp high-frequency lift above 4 kHz"
+                                } else {
+                                    "Off • add sparkle & vocal clarity on warm headphones"
+                                },
+                                checked = misc.trebleBoostEnabled,
+                                onCheckedChange = viewModel::setTrebleBoostEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.treble_boost"),
+                            )
+                            else -> SettingsToggleCard(
+                                icon = Icons.Rounded.GraphicEq,
+                                iconContainer = MaterialTheme.colorScheme.errorContainer,
+                                iconTint = MaterialTheme.colorScheme.onErrorContainer,
+                                title = "Pause on Mute (Volume 0)",
+                                subtitle = if (misc.pauseOnMuteEnabled) {
+                                    "On • pauses playback when media volume reaches 0"
+                                } else {
+                                    "Off • keeps playing even when muted"
+                                },
+                                checked = misc.pauseOnMuteEnabled,
+                                onCheckedChange = viewModel::setPauseOnMuteEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "playback.pause_on_mute"),
+                            )
+                        }
+                    }
+                }
+            }
                     }
 
                     SettingsTab.APPEARANCE -> {

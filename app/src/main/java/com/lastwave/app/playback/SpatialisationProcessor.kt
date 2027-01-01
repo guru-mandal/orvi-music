@@ -52,10 +52,23 @@ internal class SpatialField {
     private var eightDAmount = 0f
     private var bassBoostAmount = 0f
     private var karaokeAmount = 0f
+    private var monoAmount = 0f
+    private var crossfeedAmount = 0f
+    private var trebleAmount = 0f
     private var fade = 0f
     private var eightDFade = 0f
     private var bassBoostFade = 0f
     private var karaokeFade = 0f
+    private var monoFade = 0f
+    private var crossfeedFade = 0f
+    private var trebleFade = 0f
+    private var swapChannels = false
+    private var cfLeft = 0f
+    private var cfRight = 0f
+    private var cfPole = 0f
+    private var trebleLeft = 0f
+    private var trebleRight = 0f
+    private var treblePole = 0f
     private var boostBassLeft = 0f
     private var boostBassRight = 0f
     private var boostPole = 0f
@@ -85,10 +98,18 @@ internal class SpatialField {
         eightD: Boolean = false,
         bassBoost: Boolean = false,
         karaoke: Boolean = false,
+        mono: Boolean = false,
+        crossfeed: Boolean = false,
+        swapLR: Boolean = false,
+        trebleBoost: Boolean = false,
     ): Boolean {
         if (sampleRate !in 1..MAX_RATE ||
-            (!on && amount == 0f && !eightD && eightDAmount == 0f && !bassBoost && bassBoostAmount == 0f && !karaoke && karaokeAmount == 0f)
+            (!on && amount == 0f && !eightD && eightDAmount == 0f &&
+                !bassBoost && bassBoostAmount == 0f && !karaoke && karaokeAmount == 0f &&
+                !mono && monoAmount == 0f && !crossfeed && crossfeedAmount == 0f &&
+                !swapLR && !trebleBoost && trebleAmount == 0f)
         ) return false
+        swapChannels = swapLR
         if (sampleRate != rate) {
             rate = sampleRate
             stepSin = sin(2 * PI / (rate * TURN_SECONDS))
@@ -97,6 +118,8 @@ internal class SpatialField {
             panStepCos = cos(2 * PI / (rate * EIGHT_D_TURN_SECONDS))
             bassPole = pole(BASS_HZ)
             boostPole = pole(BASS_BOOST_HZ)
+            cfPole = pole(CROSSFEED_HZ)
+            treblePole = pole(TREBLE_HZ)
             airPole = pole(AIR_HZ)
             clear()
             // Different times on each side, so the two never add up to one audible echo.
@@ -107,6 +130,9 @@ internal class SpatialField {
         eightDFade = (if (eightD) 1f else -1f) / (rate * FADE_SECONDS)
         bassBoostFade = (if (bassBoost) 1f else -1f) / (rate * FADE_SECONDS)
         karaokeFade = (if (karaoke) 1f else -1f) / (rate * FADE_SECONDS)
+        monoFade = (if (mono) 1f else -1f) / (rate * FADE_SECONDS)
+        crossfeedFade = (if (crossfeed) 1f else -1f) / (rate * FADE_SECONDS)
+        trebleFade = (if (trebleBoost) 1f else -1f) / (rate * FADE_SECONDS)
         // Rounding would slowly change the size of the circle.
         val radius = hypot(turnSin, turnCos)
         turnSin /= radius
@@ -123,9 +149,41 @@ internal class SpatialField {
         eightDAmount = (eightDAmount + eightDFade).coerceIn(0f, 1f)
         bassBoostAmount = (bassBoostAmount + bassBoostFade).coerceIn(0f, 1f)
         karaokeAmount = (karaokeAmount + karaokeFade).coerceIn(0f, 1f)
+        monoAmount = (monoAmount + monoFade).coerceIn(0f, 1f)
+        crossfeedAmount = (crossfeedAmount + crossfeedFade).coerceIn(0f, 1f)
+        trebleAmount = (trebleAmount + trebleFade).coerceIn(0f, 1f)
 
-        var workLeft = inLeft
-        var workRight = inRight
+        var workLeft = if (swapChannels) inRight else inLeft
+        var workRight = if (swapChannels) inLeft else inRight
+
+        // Gentle acoustic headphone crossfeed (~25% low-passed bleed between L and R).
+        if (crossfeedAmount > 0f) {
+            cfLeft += cfPole * (workLeft - cfLeft)
+            cfRight += cfPole * (workRight - cfRight)
+            val mixedL = workLeft * (1f - CROSSFEED_MIX * 0.5f) + cfRight * CROSSFEED_MIX
+            val mixedR = workRight * (1f - CROSSFEED_MIX * 0.5f) + cfLeft * CROSSFEED_MIX
+            workLeft += (mixedL - workLeft) * crossfeedAmount
+            workRight += (mixedR - workRight) * crossfeedAmount
+        }
+
+        // Crisp high-frequency air & treble lift above ~4 kHz.
+        if (trebleAmount > 0f) {
+            trebleLeft += treblePole * (workLeft - trebleLeft)
+            trebleRight += treblePole * (workRight - trebleRight)
+            val highL = workLeft - trebleLeft
+            val highR = workRight - trebleRight
+            val brightL = soften(workLeft + highL * TREBLE_GAIN)
+            val brightR = soften(workRight + highR * TREBLE_GAIN)
+            workLeft += (brightL - workLeft) * trebleAmount
+            workRight += (brightR - workRight) * trebleAmount
+        }
+
+        // Clean L+R stereo downmix to mono for single-earbud listening.
+        if (monoAmount > 0f) {
+            val mono = (workLeft + workRight) * 0.5f
+            workLeft += (mono - workLeft) * monoAmount
+            workRight += (mono - workRight) * monoAmount
+        }
 
         // OrviTune Karaoke: real-time Mid/Side vocal reduction keeping bass intact.
         if (karaokeAmount > 0f) {
@@ -201,6 +259,10 @@ internal class SpatialField {
         boostBassRight = 0f
         vocalBassLeft = 0f
         vocalBassRight = 0f
+        cfLeft = 0f
+        cfRight = 0f
+        trebleLeft = 0f
+        trebleRight = 0f
         airMiddle = 0f
         airSide = 0f
         spaceLeft?.clear()
@@ -248,6 +310,10 @@ internal class SpatialField {
         const val BASS_HZ = 160f
         const val BASS_BOOST_HZ = 120f
         const val BASS_BOOST_GAIN = 0.65f
+        const val CROSSFEED_HZ = 700f
+        const val CROSSFEED_MIX = 0.25f
+        const val TREBLE_HZ = 4_000f
+        const val TREBLE_GAIN = 0.45f
         const val AIR_HZ = 6_500f
         const val MIDDLE_TO_SPACE = 0.15f
         const val SIDE_TO_SPACE = 0.9f
@@ -266,6 +332,10 @@ internal class SpatialisationProcessor(
     private val eightDEnabled: () -> Boolean = { false },
     private val bassBoostEnabled: () -> Boolean = { false },
     private val karaokeEnabled: () -> Boolean = { false },
+    private val monoEnabled: () -> Boolean = { false },
+    private val crossfeedEnabled: () -> Boolean = { false },
+    private val swapChannelsEnabled: () -> Boolean = { false },
+    private val trebleBoostEnabled: () -> Boolean = { false },
 ) : BaseAudioProcessor() {
     private val field = SpatialField()
 
@@ -280,7 +350,7 @@ internal class SpatialisationProcessor(
         val frames = inputBuffer.remaining() / 4
         if (frames == 0) return
         val output = replaceOutputBuffer(frames * 4)
-        if (field.begin(enabled(), inputAudioFormat.sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled())) {
+        if (field.begin(enabled(), inputAudioFormat.sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled(), monoEnabled(), crossfeedEnabled(), swapChannelsEnabled(), trebleBoostEnabled())) {
             repeat(frames) {
                 field.next(inputBuffer.getShort() / 32768f, inputBuffer.getShort() / 32768f)
                 output.putShort(pcm(field.left)).putShort(pcm(field.right))
@@ -304,11 +374,15 @@ internal class SpatialStage(
     private val eightDEnabled: () -> Boolean = { false },
     private val bassBoostEnabled: () -> Boolean = { false },
     private val karaokeEnabled: () -> Boolean = { false },
+    private val monoEnabled: () -> Boolean = { false },
+    private val crossfeedEnabled: () -> Boolean = { false },
+    private val swapChannelsEnabled: () -> Boolean = { false },
+    private val trebleBoostEnabled: () -> Boolean = { false },
 ) {
     private val field = SpatialField()
 
     fun process(output: ByteBuffer, channelCount: Int, sampleRate: Int) {
-        if (channelCount != 2 || !field.begin(enabled(), sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled())) return
+        if (channelCount != 2 || !field.begin(enabled(), sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled(), monoEnabled(), crossfeedEnabled(), swapChannelsEnabled(), trebleBoostEnabled())) return
         val samples = output.duplicate().order(ByteOrder.nativeOrder()).asFloatBuffer()
         for (i in 0 until samples.remaining() - 1 step 2) {
             field.next(samples.get(i), samples.get(i + 1))

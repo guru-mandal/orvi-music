@@ -264,6 +264,18 @@ data class MiscSettings(
     val bassBoostEnabled: Boolean = false,
     /** OrviTune Karaoke real-time center-channel vocal remover. */
     val karaokeModeEnabled: Boolean = false,
+    /** Auto-skip silent sections during playback (InnerTune / Metrolist / RiMusic). */
+    val skipSilenceEnabled: Boolean = false,
+    /** Downmix stereo to mono for single-earbud listening (Auxio / Metrolist). */
+    val monoAudioEnabled: Boolean = false,
+    /** Gentle acoustic headphone crossfeed to reduce hard-pan fatigue (Foobar2000 / Auxio). */
+    val crossfeedEnabled: Boolean = false,
+    /** Swap left and right stereo channels (Auxio / Namida). */
+    val swapChannelsEnabled: Boolean = false,
+    /** Crisp high-frequency air & treble lift (Poweramp / Namida). */
+    val trebleBoostEnabled: Boolean = false,
+    /** Automatically pause playback when media volume hits zero (RiMusic / Poweramp). */
+    val pauseOnMuteEnabled: Boolean = false,
     /** Clarity output preset index (0 Reference, 1 Speaker, 2 Headphone, 3 DAC). */
     val clarityPreset: Int = 0,
     /** When true, the clarity chain bypasses on multichannel/spatial sources. */
@@ -617,6 +629,12 @@ class SettingsPreferences @Inject constructor(
         val NIGHTCORE = booleanPreferencesKey("orvitune_nightcore")
         val BASS_BOOST = booleanPreferencesKey("orvitune_bass_boost")
         val KARAOKE_MODE = booleanPreferencesKey("orvitune_karaoke_mode")
+        val SKIP_SILENCE = booleanPreferencesKey("orvi_skip_silence")
+        val MONO_AUDIO = booleanPreferencesKey("orvi_mono_audio")
+        val CROSSFEED = booleanPreferencesKey("orvi_crossfeed")
+        val SWAP_CHANNELS = booleanPreferencesKey("orvi_swap_channels")
+        val TREBLE_BOOST = booleanPreferencesKey("orvi_treble_boost")
+        val PAUSE_ON_MUTE = booleanPreferencesKey("orvi_pause_on_mute")
         val CLARITY_PRESET = intPreferencesKey("lw_clarity_preset")
         val CLARITY_ATMOS_BYPASS = booleanPreferencesKey("lw_clarity_atmos_bypass")
         val BIT_PERFECT_ENABLED = booleanPreferencesKey("lw_bit_perfect_enabled")
@@ -780,6 +798,12 @@ class SettingsPreferences @Inject constructor(
                 nightcoreEnabled = p.readSafely(Keys.NIGHTCORE) ?: false,
                 bassBoostEnabled = p.readSafely(Keys.BASS_BOOST) ?: false,
                 karaokeModeEnabled = p.readSafely(Keys.KARAOKE_MODE) ?: false,
+                skipSilenceEnabled = p.readSafely(Keys.SKIP_SILENCE) ?: false,
+                monoAudioEnabled = p.readSafely(Keys.MONO_AUDIO) ?: false,
+                crossfeedEnabled = p.readSafely(Keys.CROSSFEED) ?: false,
+                swapChannelsEnabled = p.readSafely(Keys.SWAP_CHANNELS) ?: false,
+                trebleBoostEnabled = p.readSafely(Keys.TREBLE_BOOST) ?: false,
+                pauseOnMuteEnabled = p.readSafely(Keys.PAUSE_ON_MUTE) ?: false,
                 // Clarity is a single on/off again: always the Reference curve, never bypassed on spatial.
                 clarityPreset = 0,
                 clarityAtmosBypass = false,
@@ -1274,6 +1298,45 @@ class SettingsPreferences @Inject constructor(
         }
     }
 
+    suspend fun setSkipSilenceEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.SKIP_SILENCE] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setMonoAudioEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.MONO_AUDIO] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setCrossfeedEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.CROSSFEED] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setSwapChannelsEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.SWAP_CHANNELS] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setTrebleBoostEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.TREBLE_BOOST] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setPauseOnMuteEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.PAUSE_ON_MUTE] = enabled }
+    }
+
     suspend fun setSystemEffectsMode(enabled: Boolean) {
         dataStore.edit { it[Keys.SYSTEM_EFFECTS_MODE] = enabled }
     }
@@ -1332,6 +1395,11 @@ class SettingsPreferences @Inject constructor(
                 it[Keys.KARAOKE_MODE] = false
                 it[Keys.SLOWED_REVERB] = false
                 it[Keys.NIGHTCORE] = false
+                it[Keys.SKIP_SILENCE] = false
+                it[Keys.MONO_AUDIO] = false
+                it[Keys.CROSSFEED] = false
+                it[Keys.SWAP_CHANNELS] = false
+                it[Keys.TREBLE_BOOST] = false
             }
         }
     }
