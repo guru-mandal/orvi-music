@@ -457,7 +457,17 @@ internal fun AppleMusicQualityBadge(
         label = "AutoMixMorph",
     )
     val mix = mixState.value
-    val capsuleColor = lerp(baseCapsuleColor, Color.Black.copy(alpha = 0.55f), mix)
+    val orviCyberBadge = !ios && !isMixActive && !isFadeActive && mix < 0.05f
+    val orviGradientBrush = remember {
+        Brush.horizontalGradient(
+            listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE)),
+        )
+    }
+    val capsuleColor = lerp(
+        if (orviCyberBadge && !lightCapsule) Color(0xFF0F0B1E).copy(alpha = 0.90f) else baseCapsuleColor,
+        Color.Black.copy(alpha = 0.55f),
+        mix,
+    )
     val targetTint = when {
         // Two decks are live during a transition, so the signal path report
         // flips between them; keep a neutral tint until it settles.
@@ -506,7 +516,13 @@ internal fun AppleMusicQualityBadge(
                 }
                 .clip(badgeShape)
                 .background(capsuleColor)
-                .then(if (neonPhase != null) Modifier.autoMixNeonBorder(neonPhase) { mixState.value } else Modifier)
+                .then(
+                    when {
+                        neonPhase != null -> Modifier.autoMixNeonBorder(neonPhase) { mixState.value }
+                        orviCyberBadge -> Modifier.border(width = 1.4.dp, brush = orviGradientBrush, shape = badgeShape)
+                        else -> Modifier
+                    },
+                )
                 .combinedClickable(
                     onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -526,13 +542,18 @@ internal fun AppleMusicQualityBadge(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
-            Icon(
-                imageVector = badgeIcon,
-                contentDescription = null,
-                tint = tintColor,
-                modifier = Modifier.size(androidx.compose.ui.unit.lerp(if (ios) 12.dp else 13.dp, 15.dp, mix)),
-            )
-            Spacer(Modifier.width(androidx.compose.ui.unit.lerp(4.dp, 5.dp, mix)))
+            if (orviCyberBadge) {
+                OrviBadgeEqualizer(isPlaying = state.isPlaying)
+                Spacer(Modifier.width(6.dp))
+            } else {
+                Icon(
+                    imageVector = badgeIcon,
+                    contentDescription = null,
+                    tint = tintColor,
+                    modifier = Modifier.size(androidx.compose.ui.unit.lerp(if (ios) 12.dp else 13.dp, 15.dp, mix)),
+                )
+                Spacer(Modifier.width(androidx.compose.ui.unit.lerp(4.dp, 5.dp, mix)))
+            }
             val fullText = when {
                 isMixActive || isFadeActive || switch != null -> displayTitle
                 else -> qualityBadgeText(displayTitle, baseLabel)
@@ -595,3 +616,45 @@ private fun Modifier.autoMixNeonBorder(
             style = androidx.compose.ui.graphics.drawscope.Stroke(stroke),
         )
     }
+
+@Composable
+private fun OrviBadgeEqualizer(isPlaying: Boolean) {
+    val barColors = remember {
+        listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE))
+    }
+    val transition = if (isPlaying) rememberInfiniteTransition(label = "OrviBadgeEq") else null
+    val h0 = transition?.animateFloat(
+        initialValue = 0.35f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(420, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "eq0",
+    )
+    val h1 = transition?.animateFloat(
+        initialValue = 1f,
+        targetValue = 0.32f,
+        animationSpec = infiniteRepeatable(tween(360, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "eq1",
+    )
+    val h2 = transition?.animateFloat(
+        initialValue = 0.55f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(480, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "eq2",
+    )
+    Canvas(modifier = Modifier.size(width = 12.dp, height = 13.dp)) {
+        val barWidth = 2.4.dp.toPx()
+        val gap = (size.width - barWidth * 3f) / 2f
+        val fractions = listOf(h0?.value ?: 0.52f, h1?.value ?: 0.92f, h2?.value ?: 0.68f)
+        fractions.forEachIndexed { index, fraction ->
+            val barHeight = (size.height * fraction).coerceAtLeast(barWidth)
+            val x = index * (barWidth + gap)
+            val y = (size.height - barHeight) / 2f
+            drawRoundRect(
+                color = barColors[index],
+                topLeft = Offset(x, y),
+                size = Size(barWidth, barHeight),
+                cornerRadius = CornerRadius(barWidth / 2f),
+            )
+        }
+    }
+}

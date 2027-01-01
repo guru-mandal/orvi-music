@@ -435,6 +435,9 @@ internal fun TransportRow(
             shadowElevation = 0.dp,
             modifier = Modifier
                 .size(sideSize)
+                .then(
+                    if (!ios) Modifier.border(1.dp, playerForeground.copy(alpha = 0.16f), CircleShape) else Modifier,
+                )
                 .playerLikeNextTarget()
                 .graphicsLayer {
                     scaleX = prevScale
@@ -465,6 +468,12 @@ internal fun TransportRow(
         val isPillGlassActive = LocalLiquidGlass.current &&
             isLiquidGlassBackdropSupported() &&
             LocalLiquidGlassBackdrop.current != null
+        val orviCyberRing = remember {
+            Brush.horizontalGradient(
+                listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE)),
+            )
+        }
+        val useOrviCyberPlay = !ios && !isPillGlassActive
         LiquidGlassSurface(
             glassModifier = Modifier.liquidGlassChrome(pillShape, LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls, interactionSource = playInteraction),
             onClick = hapticClick(if (state.isPlaying) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn) {
@@ -476,11 +485,9 @@ internal fun TransportRow(
             },
             interactionSource = playInteraction,
             shape = pillShape,
-            // Fallback matches the sibling prev/next buttons (14% white veil,
-            // never solid white): on the full player's dark scrim the white
-            // icon stays readable with or without refraction.
-            color = if (ios) Color.Transparent else liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.primary),
-            contentColor = if (ios) playerForeground else if (isPillGlassActive) {
+            // A3 Orvi Cyber Tactile: deep obsidian capsule wrapped in tri-color gradient ring.
+            color = if (ios) Color.Transparent else if (useOrviCyberPlay) Color(0xFF150F2B) else liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.primary),
+            contentColor = if (ios) playerForeground else if (useOrviCyberPlay) Color.White else if (isPillGlassActive) {
                 if (isTranslucent) playerForeground else MaterialTheme.colorScheme.primary
             } else if (isTranslucent) playerForeground.copy(alpha = 0.94f) else MaterialTheme.colorScheme.onPrimary,
             tonalElevation = 0.dp,
@@ -488,6 +495,9 @@ internal fun TransportRow(
             modifier = Modifier
                 .width(pillWidth)
                 .height(if (isTranslucent) 56.dp else 60.dp)
+                .then(
+                    if (useOrviCyberPlay) Modifier.border(1.8.dp, orviCyberRing, pillShape) else Modifier,
+                )
                 .playerLikePauseTarget()
                 .graphicsLayer {
                     val s = playScale * playPulse.value
@@ -543,6 +553,9 @@ internal fun TransportRow(
             shadowElevation = 0.dp,
             modifier = Modifier
                 .size(sideSize)
+                .then(
+                    if (!ios) Modifier.border(1.dp, playerForeground.copy(alpha = 0.16f), CircleShape) else Modifier,
+                )
                 .playerLikeNextTarget()
                 .graphicsLayer {
                     scaleX = nextScale
@@ -671,20 +684,15 @@ internal fun PlayerUtilityControls(
         ios && solidContent == null -> colors.onSurface
         else -> solidContent ?: colors.onSecondaryContainer
     }
-    val railColor = when {
-        translucent || ios -> Color.Transparent
-        LocalSelectedUtility.current != null -> colors.surfaceContainerLowest
-        monet != null -> monet
-        else -> colors.surfaceContainerLow
-    }
+    val railColor = Color.Transparent
     val segmentColor = when {
-        translucent -> pillForeground.copy(alpha = if (ios) 0.09f else 0.14f)
+        translucent -> pillForeground.copy(alpha = if (ios) 0.09f else 0.12f)
         monet != null -> androidx.compose.ui.graphics.lerp(monet, colors.surfaceContainerLowest, 0.72f)
         ios -> solidContainer ?: colors.surfaceContainerHigh
-        else -> solidContainer ?: colors.secondaryContainer
+        else -> solidContainer ?: Color(0xFF150F2B)
     }
     val iconSize = if (isTranslucent) 19.dp else 20.dp
-    val pillHeight = if (ios) 52.dp else if (isTranslucent) 58.dp else 62.dp
+    val pillHeight = if (ios) 52.dp else if (isTranslucent) 52.dp else 54.dp
 
     Surface(
         shape = CircleShape,
@@ -699,10 +707,11 @@ internal fun PlayerUtilityControls(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .then(if (ios) Modifier else Modifier.padding(horizontal = 6.dp, vertical = 5.dp)),
-            horizontalArrangement = Arrangement.spacedBy(if (ios) 4.dp else 6.dp),
+                .then(if (ios) Modifier else Modifier.padding(horizontal = 4.dp, vertical = 3.dp)),
+            horizontalArrangement = Arrangement.spacedBy(if (ios) 4.dp else 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            val tileShape = SkinCornerShape(14.dp)
             PlayerModeButton(
                 active = state.shuffleEnabled,
                 description = if (state.shuffleEnabled) textContext.getString(R.string.player_shuffle_on) else textContext.getString(R.string.player_shuffle_off),
@@ -710,14 +719,23 @@ internal fun PlayerUtilityControls(
                 onClick = player::toggleShuffle,
                 background = segmentColor,
                 foreground = pillForeground,
-                shape = SkinCornerShape(
+                shape = if (ios) SkinCornerShape(
                     topStart = CornerSize(50), bottomStart = CornerSize(50),
                     topEnd = CornerSize(8.dp), bottomEnd = CornerSize(8.dp),
-                ),
+                ) else tileShape,
                 iconSize = iconSize,
                 useGlass = glass,
                 isTranslucent = translucent,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .then(
+                        if (!ios) Modifier.border(
+                            1.dp,
+                            if (state.shuffleEnabled) Color(0xFF22D3EE).copy(alpha = 0.55f) else pillForeground.copy(alpha = 0.12f),
+                            tileShape,
+                        ) else Modifier,
+                    ),
             )
             val eqEnabled by remember(player) { player.isEqualizerEnabled }
                 .collectAsStateWithLifecycle(initialValue = false)
@@ -739,11 +757,20 @@ internal fun PlayerUtilityControls(
                 onClick = onOpenAudioControls,
                 background = segmentColor,
                 foreground = pillForeground,
-                shape = SkinCornerShape(8.dp),
+                shape = if (ios) SkinCornerShape(8.dp) else tileShape,
                 iconSize = iconSize,
                 useGlass = glass,
                 isTranslucent = translucent,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .then(
+                        if (!ios) Modifier.border(
+                            1.dp,
+                            if (isCustomAudio) Color(0xFFA855F7).copy(alpha = 0.55f) else pillForeground.copy(alpha = 0.12f),
+                            tileShape,
+                        ) else Modifier,
+                    ),
                 haptic = HapticFeedbackType.ContextClick,
             )
             PlayerModeButton(
@@ -757,14 +784,23 @@ internal fun PlayerUtilityControls(
                 onClick = player::cycleRepeatMode,
                 background = segmentColor,
                 foreground = pillForeground,
-                shape = SkinCornerShape(
+                shape = if (ios) SkinCornerShape(
                     topStart = CornerSize(8.dp), bottomStart = CornerSize(8.dp),
                     topEnd = CornerSize(50), bottomEnd = CornerSize(50),
-                ),
+                ) else tileShape,
                 iconSize = iconSize,
                 useGlass = glass,
                 isTranslucent = translucent,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .then(
+                        if (!ios) Modifier.border(
+                            1.dp,
+                            if (state.repeatMode != Player.REPEAT_MODE_OFF) Color(0xFFFF2E5B).copy(alpha = 0.55f) else pillForeground.copy(alpha = 0.12f),
+                            tileShape,
+                        ) else Modifier,
+                    ),
                 // Repeat one is the last stop before off.
                 haptic = if (state.repeatMode == Player.REPEAT_MODE_ONE) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
             )
