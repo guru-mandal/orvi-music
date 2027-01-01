@@ -7,8 +7,8 @@
 
 #include "DspProcessor.h"
 
-using lastwave::audio::DspProcessor;
-using lastwave::audio::Reverb;
+using orvimusic::audio::DspProcessor;
+using orvimusic::audio::Reverb;
 
 namespace {
 

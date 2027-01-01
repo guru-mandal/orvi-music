@@ -27,7 +27,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace lastwave::audio {
+namespace orvimusic::audio {
 
 /**
  * Stereo reverb: four allpass diffusers per side into eight delay lines that
@@ -232,4 +232,4 @@ private:
     std::array<float, 2> low_{};
 };
 
-}  // namespace lastwave::audio
+}  // namespace orvimusic::audio

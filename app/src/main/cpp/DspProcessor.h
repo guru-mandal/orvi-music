@@ -31,7 +31,7 @@
 #include "Reverb.h"
 #include "SoundGraph.h"
 
-namespace lastwave::audio {
+namespace orvimusic::audio {
 
 class DspProcessor final {
 public:
@@ -260,4 +260,4 @@ private:
     void applyClarityTrim(std::size_t stage, float trimDb) noexcept;
 };
 
-}  // namespace lastwave::audio
+}  // namespace orvimusic::audio

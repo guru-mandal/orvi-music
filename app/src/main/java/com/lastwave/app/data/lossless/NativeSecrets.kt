@@ -48,7 +48,7 @@ class NativeSecrets @Inject constructor(
                 if (libraryLoadAttempted) return
                 libraryLoadAttempted = true
                 try {
-                    System.loadLibrary("lastwave_audio")
+                    System.loadLibrary("orvimusic_audio")
                 } catch (_: Throwable) {
                 }
             }

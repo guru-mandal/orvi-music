@@ -13,7 +13,7 @@
 #include "DspProcessor.h"
 #include "SoundGraph.h"
 
-using namespace lastwave::audio;
+using namespace orvimusic::audio;
 
 namespace {
 

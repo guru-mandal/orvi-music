@@ -24,7 +24,7 @@
 #include <ctime>
 #include <utility>
 
-namespace lastwave::audio {
+namespace orvimusic::audio {
 namespace {
 
 constexpr float kPi = 3.14159265358979323846F;
@@ -1410,4 +1410,4 @@ void SoundModule::process(float* samples, std::int32_t frameCount, std::int32_t 
     if (load_ > 0.5F) overloaded_.store(true, std::memory_order_relaxed);
 }
 
-}  // namespace lastwave::audio
+}  // namespace orvimusic::audio

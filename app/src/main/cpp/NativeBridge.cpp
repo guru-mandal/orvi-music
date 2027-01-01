@@ -34,8 +34,8 @@
 
 namespace {
 
-using lastwave::audio::AudioEngine;
-using lastwave::audio::PcmFormat;
+using orvimusic::audio::AudioEngine;
+using orvimusic::audio::PcmFormat;
 
 // The handle owns one reference; a late Oboe error callback can own another.
 using Holder = std::shared_ptr<AudioEngine>;
@@ -167,7 +167,7 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeSetClarityWet(
     jlong handle,
     jfloat wet) {
     if (fromHandle(handle) == nullptr) return;
-    lastwave::audio::DspProcessor::broadcastClarityWet(wet);
+    orvimusic::audio::DspProcessor::broadcastClarityWet(wet);
 }
 
 extern "C" JNIEXPORT void JNICALL
@@ -178,13 +178,13 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeSetClarityTrims(
     jfloatArray trimsDb) {
     if (fromHandle(handle) == nullptr || trimsDb == nullptr ||
         env->GetArrayLength(trimsDb) !=
-            static_cast<jsize>(lastwave::audio::DspProcessor::kClarityTrimCount)) {
+            static_cast<jsize>(orvimusic::audio::DspProcessor::kClarityTrimCount)) {
         return;
     }
-    std::array<float, lastwave::audio::DspProcessor::kClarityTrimCount> trims{};
+    std::array<float, orvimusic::audio::DspProcessor::kClarityTrimCount> trims{};
     env->GetFloatArrayRegion(trimsDb, 0, static_cast<jsize>(trims.size()), trims.data());
     if (env->ExceptionCheck()) return;
-    lastwave::audio::DspProcessor::broadcastClarityTrims(trims.data(), trims.size());
+    orvimusic::audio::DspProcessor::broadcastClarityTrims(trims.data(), trims.size());
 }
 
 extern "C" JNIEXPORT void JNICALL
@@ -194,7 +194,7 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeSetClarityPreset(
     jlong handle,
     jint preset) {
     if (fromHandle(handle) == nullptr) return;
-    lastwave::audio::DspProcessor::broadcastClarityPreset(preset);
+    orvimusic::audio::DspProcessor::broadcastClarityPreset(preset);
 }
 
 extern "C" JNIEXPORT void JNICALL
@@ -204,7 +204,7 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeSetClarityAtmosBypass(
     jlong handle,
     jboolean enabled) {
     if (fromHandle(handle) == nullptr) return;
-    lastwave::audio::DspProcessor::broadcastClarityAtmosBypass(enabled == JNI_TRUE);
+    orvimusic::audio::DspProcessor::broadcastClarityAtmosBypass(enabled == JNI_TRUE);
 }
 
 extern "C" JNIEXPORT void JNICALL
@@ -227,12 +227,12 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeSetSoundModule(
     jfloatArray program) {
     auto* engine = fromHandle(handle);
     if (engine == nullptr) return nullptr;
-    lastwave::audio::SoundProgram decoded;
+    orvimusic::audio::SoundProgram decoded;
     if (program != nullptr) {
         std::vector<float> data(static_cast<std::size_t>(env->GetArrayLength(program)));
         env->GetFloatArrayRegion(program, 0, static_cast<jsize>(data.size()), data.data());
         if (env->ExceptionCheck()) return nullptr;
-        const char* problem = lastwave::audio::SoundProgram::decode(data.data(), data.size(), decoded);
+        const char* problem = orvimusic::audio::SoundProgram::decode(data.data(), data.size(), decoded);
         if (problem != nullptr) return env->NewStringUTF(problem);
     }
     engine->setSoundModule(decoded);
@@ -272,8 +272,8 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeSoundProblem(
     std::vector<float> data(static_cast<std::size_t>(env->GetArrayLength(program)));
     env->GetFloatArrayRegion(program, 0, static_cast<jsize>(data.size()), data.data());
     if (env->ExceptionCheck()) return nullptr;
-    lastwave::audio::SoundProgram decoded;
-    const char* problem = lastwave::audio::SoundProgram::decode(data.data(), data.size(), decoded);
+    orvimusic::audio::SoundProgram decoded;
+    const char* problem = orvimusic::audio::SoundProgram::decode(data.data(), data.size(), decoded);
     return problem == nullptr ? nullptr : env->NewStringUTF(problem);
 }
 
@@ -318,10 +318,10 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeSetEqualizer(
     auto* engine = fromHandle(handle);
     if (engine == nullptr || gainsDb == nullptr ||
         env->GetArrayLength(gainsDb) !=
-            static_cast<jsize>(lastwave::audio::DspProcessor::kEqualizerBandCount)) {
+            static_cast<jsize>(orvimusic::audio::DspProcessor::kEqualizerBandCount)) {
         return;
     }
-    std::array<float, lastwave::audio::DspProcessor::kEqualizerBandCount> gains{};
+    std::array<float, orvimusic::audio::DspProcessor::kEqualizerBandCount> gains{};
     env->GetFloatArrayRegion(gainsDb, 0, static_cast<jsize>(gains.size()), gains.data());
     if (env->ExceptionCheck()) return;
     engine->setEqualizer(enabled == JNI_TRUE, gains.data(), gains.size());
@@ -379,7 +379,7 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeProcessMediaPcm(
     const std::size_t frames = static_cast<std::size_t>(frameCount);
     const std::size_t channels = static_cast<std::size_t>(channelCount);
     const std::size_t inputBytesPerFrame =
-        lastwave::audio::PcmConverter::bytesPerSample(format) * channels;
+        orvimusic::audio::PcmConverter::bytesPerSample(format) * channels;
     const std::size_t outputBytesPerFrame = sizeof(float) * channels;
     if (frames > std::numeric_limits<std::size_t>::max() / inputBytesPerFrame ||
         frames > std::numeric_limits<std::size_t>::max() / outputBytesPerFrame) {
@@ -481,7 +481,7 @@ Java_com_lastwave_app_playback_NativeAudioEngine_nativeWritePcm(
         return 0;
     }
 
-    const std::size_t bytesPerFrame = lastwave::audio::PcmConverter::bytesPerSample(format) *
+    const std::size_t bytesPerFrame = orvimusic::audio::PcmConverter::bytesPerSample(format) *
         static_cast<std::size_t>(inputChannelCount);
     const std::size_t frames = static_cast<std::size_t>(frameCount);
     if (bytesPerFrame == 0 || frames > std::numeric_limits<std::size_t>::max() / bytesPerFrame) {

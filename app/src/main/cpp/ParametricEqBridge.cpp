@@ -28,7 +28,7 @@
 
 namespace {
 
-using lastwave::audio::ParametricEq;
+using orvimusic::audio::ParametricEq;
 
 ParametricEq* fromHandle(jlong handle) noexcept {
     return reinterpret_cast<ParametricEq*>(static_cast<std::uintptr_t>(handle));

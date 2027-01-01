@@ -29,7 +29,7 @@
 
 #include "Reverb.h"
 
-namespace lastwave::audio {
+namespace orvimusic::audio {
 
 /** The blocks a sound module is wired from. The numbers are part of the program format: only add at the end. */
 enum class SoundBlock : std::int32_t {
@@ -306,4 +306,4 @@ private:
     float held_{1.0F};
 };
 
-}  // namespace lastwave::audio
+}  // namespace orvimusic::audio

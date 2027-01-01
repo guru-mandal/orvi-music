@@ -29,8 +29,8 @@
 
 namespace {
 
-using lastwave::audio::DirectOutputStream;
-using lastwave::audio::DirectProbe;
+using orvimusic::audio::DirectOutputStream;
+using orvimusic::audio::DirectProbe;
 
 // The handle owns one reference; a late Oboe error callback can own another.
 using Holder = std::shared_ptr<DirectOutputStream>;
@@ -100,7 +100,7 @@ Java_com_lastwave_app_playback_InternalDirectStream_nativeOpen(
     jint channelCount,
     jint encoding) {
     auto* stream = fromHandle(handle);
-    if (stream == nullptr) return lastwave::audio::kOpenBadArgs;
+    if (stream == nullptr) return orvimusic::audio::kOpenBadArgs;
     return stream->open(sampleRate, channelCount, encoding);
 }
 
