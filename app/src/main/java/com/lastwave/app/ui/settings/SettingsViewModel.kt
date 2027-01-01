@@ -793,6 +793,45 @@ class SettingsViewModel @Inject constructor(
         spotifyPreferences.setSpotifyEnabled(enabled)
     }
 
+    fun setSlowedReverbEnabled(enabled: Boolean) = launchSettingsAction("update Slowed + Reverb") {
+        settingsPreferences.setSlowedReverbEnabled(enabled)
+        if (enabled) {
+            musicPlayer.setPlaybackParameters(0.85f, 0.85f)
+            musicPlayer.setReverb(
+                com.lastwave.app.data.local.ReverbSettings(
+                    enabled = true,
+                    type = com.lastwave.app.data.local.ReverbType.HALL,
+                    amount = 0.40f,
+                ),
+            )
+            showToast("Slowed + Reverb ON (0.85×)")
+        } else {
+            musicPlayer.resetPlaybackParameters()
+            musicPlayer.setReverb(com.lastwave.app.data.local.ReverbSettings(enabled = false))
+            showToast("Slowed + Reverb OFF")
+        }
+    }
+
+    fun setNightcoreEnabled(enabled: Boolean) = launchSettingsAction("update Nightcore") {
+        settingsPreferences.setNightcoreEnabled(enabled)
+        if (enabled) {
+            musicPlayer.setReverb(com.lastwave.app.data.local.ReverbSettings(enabled = false))
+            musicPlayer.setPlaybackParameters(1.25f, 1.25f)
+            showToast("Nightcore ON (1.25×)")
+        } else {
+            musicPlayer.resetPlaybackParameters()
+            showToast("Nightcore OFF")
+        }
+    }
+
+    fun setBassBoostEnabled(enabled: Boolean) = launchSettingsAction("update Bass Boost") {
+        settingsPreferences.setBassBoostEnabled(enabled)
+    }
+
+    fun setKaraokeModeEnabled(enabled: Boolean) = launchSettingsAction("update Karaoke vocal remover") {
+        settingsPreferences.setKaraokeModeEnabled(enabled)
+    }
+
     fun setSystemEffectsMode(enabled: Boolean) = launchSettingsAction("update system effects mode") {
         settingsPreferences.setSystemEffectsMode(enabled)
     }

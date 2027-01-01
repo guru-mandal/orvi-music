@@ -256,6 +256,14 @@ data class MiscSettings(
     val sponsorBlockEnabled: Boolean = false,
     /** Include local MP4 / MKV / WebM videos as audio-only tracks in Local Music. */
     val includeLocalVideos: Boolean = false,
+    /** OrviTune Slowed + Reverb preset (0.85x speed/pitch + Hall reverb). */
+    val slowedReverbEnabled: Boolean = false,
+    /** OrviTune Nightcore / Sped-Up preset (1.25x speed/pitch). */
+    val nightcoreEnabled: Boolean = false,
+    /** OrviTune Bass Boost DSP low-shelf below ~120 Hz. */
+    val bassBoostEnabled: Boolean = false,
+    /** OrviTune Karaoke real-time center-channel vocal remover. */
+    val karaokeModeEnabled: Boolean = false,
     /** Clarity output preset index (0 Reference, 1 Speaker, 2 Headphone, 3 DAC). */
     val clarityPreset: Int = 0,
     /** When true, the clarity chain bypasses on multichannel/spatial sources. */
@@ -605,6 +613,10 @@ class SettingsPreferences @Inject constructor(
         val EIGHT_D_AUDIO = booleanPreferencesKey("orvi_eight_d_audio")
         val SPONSORBLOCK_ENABLED = booleanPreferencesKey("orvi_sponsorblock_enabled")
         val INCLUDE_LOCAL_VIDEOS = booleanPreferencesKey("orvi_include_local_videos")
+        val SLOWED_REVERB = booleanPreferencesKey("orvitune_slowed_reverb")
+        val NIGHTCORE = booleanPreferencesKey("orvitune_nightcore")
+        val BASS_BOOST = booleanPreferencesKey("orvitune_bass_boost")
+        val KARAOKE_MODE = booleanPreferencesKey("orvitune_karaoke_mode")
         val CLARITY_PRESET = intPreferencesKey("lw_clarity_preset")
         val CLARITY_ATMOS_BYPASS = booleanPreferencesKey("lw_clarity_atmos_bypass")
         val BIT_PERFECT_ENABLED = booleanPreferencesKey("lw_bit_perfect_enabled")
@@ -764,6 +776,10 @@ class SettingsPreferences @Inject constructor(
                 eightDAudio = p.readSafely(Keys.EIGHT_D_AUDIO) ?: false,
                 sponsorBlockEnabled = p.readSafely(Keys.SPONSORBLOCK_ENABLED) ?: false,
                 includeLocalVideos = p.readSafely(Keys.INCLUDE_LOCAL_VIDEOS) ?: false,
+                slowedReverbEnabled = p.readSafely(Keys.SLOWED_REVERB) ?: false,
+                nightcoreEnabled = p.readSafely(Keys.NIGHTCORE) ?: false,
+                bassBoostEnabled = p.readSafely(Keys.BASS_BOOST) ?: false,
+                karaokeModeEnabled = p.readSafely(Keys.KARAOKE_MODE) ?: false,
                 // Clarity is a single on/off again: always the Reference curve, never bypassed on spatial.
                 clarityPreset = 0,
                 clarityAtmosBypass = false,
@@ -1224,6 +1240,40 @@ class SettingsPreferences @Inject constructor(
         dataStore.edit { it[Keys.INCLUDE_LOCAL_VIDEOS] = enabled }
     }
 
+    suspend fun setSlowedReverbEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.SLOWED_REVERB] = enabled
+            if (enabled) {
+                it[Keys.NIGHTCORE] = false
+                it[Keys.BIT_PERFECT_ENABLED] = false
+            }
+        }
+    }
+
+    suspend fun setNightcoreEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.NIGHTCORE] = enabled
+            if (enabled) {
+                it[Keys.SLOWED_REVERB] = false
+                it[Keys.BIT_PERFECT_ENABLED] = false
+            }
+        }
+    }
+
+    suspend fun setBassBoostEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.BASS_BOOST] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setKaraokeModeEnabled(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.KARAOKE_MODE] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
     suspend fun setSystemEffectsMode(enabled: Boolean) {
         dataStore.edit { it[Keys.SYSTEM_EFFECTS_MODE] = enabled }
     }
@@ -1278,6 +1328,10 @@ class SettingsPreferences @Inject constructor(
             if (enabled) {
                 it[Keys.SPATIALISATION] = false
                 it[Keys.EIGHT_D_AUDIO] = false
+                it[Keys.BASS_BOOST] = false
+                it[Keys.KARAOKE_MODE] = false
+                it[Keys.SLOWED_REVERB] = false
+                it[Keys.NIGHTCORE] = false
             }
         }
     }

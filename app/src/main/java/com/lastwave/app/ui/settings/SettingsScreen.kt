@@ -1647,10 +1647,70 @@ fun SettingsScreen(
 
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("Orvi Extras")
-                    SettingsGroup(rowCount = 4) { index, position ->
+                    SectionLabel("OrviTune & Extras")
+                    SettingsGroup(rowCount = 8) { index, position ->
                         when (index) {
                             0 -> SettingsToggleCard(
+                                icon = Icons.Rounded.GraphicEq,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = "Slowed + Reverb",
+                                subtitle = if (misc.slowedReverbEnabled) {
+                                    "On • 0.85× speed & pitch with warm Hall reverb"
+                                } else {
+                                    "Off • dreamy slowed-down vibe with lush reverb"
+                                },
+                                checked = misc.slowedReverbEnabled,
+                                onCheckedChange = viewModel::setSlowedReverbEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "orvitune.slowed_reverb"),
+                            )
+                            1 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Bolt,
+                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                title = "Nightcore / Sped-Up",
+                                subtitle = if (misc.nightcoreEnabled) {
+                                    "On • 1.25× speed & pitch boosted"
+                                } else {
+                                    "Off • upbeat sped-up Nightcore playback"
+                                },
+                                checked = misc.nightcoreEnabled,
+                                onCheckedChange = viewModel::setNightcoreEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "orvitune.nightcore"),
+                            )
+                            2 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Equalizer,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = "Bass Boost",
+                                subtitle = if (misc.bassBoostEnabled) {
+                                    "On • deep sub-bass boost below 120 Hz"
+                                } else {
+                                    "Off • add extra punchy low-end warmth"
+                                },
+                                checked = misc.bassBoostEnabled,
+                                onCheckedChange = viewModel::setBassBoostEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "orvitune.bass_boost"),
+                            )
+                            3 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Mic,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = "Karaoke Vocal Remover",
+                                subtitle = if (misc.karaokeModeEnabled) {
+                                    "On • real-time center-channel vocal reduction"
+                                } else {
+                                    "Off • reduce vocals on stereo tracks for karaoke"
+                                },
+                                checked = misc.karaokeModeEnabled,
+                                onCheckedChange = viewModel::setKaraokeModeEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "orvitune.karaoke"),
+                            )
+                            4 -> SettingsToggleCard(
                                 icon = Icons.Rounded.SpatialAudio,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -1665,7 +1725,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.eight_d"),
                             )
-                            1 -> SettingsToggleCard(
+                            5 -> SettingsToggleCard(
                                 icon = Icons.Rounded.Bolt,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -1680,7 +1740,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "playback.sponsorblock"),
                             )
-                            2 -> SettingsToggleCard(
+                            6 -> SettingsToggleCard(
                                 icon = Icons.Rounded.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,

@@ -818,6 +818,8 @@ class MusicPlayer @Inject constructor(
     @Volatile internal var systemEffectsModePref = false
     @Volatile private var spatialisationPref = false
     @Volatile private var eightDAudioPref = false
+    @Volatile private var bassBoostPref = false
+    @Volatile private var karaokeModePref = false
     @Volatile private var sponsorBlockPref = false
     /** Effective mode: pref ON and on a mixer route (bypass routes suspend). */
     @Volatile internal var systemEffectsEffective = false
@@ -2045,7 +2047,7 @@ class MusicPlayer @Inject constructor(
                     val sink = DefaultAudioSink.Builder(context)
                         .setEnableFloatOutput(enableFloatOutput)
                         .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                        .setAudioProcessors(arrayOf(SpatialisationProcessor({ spatialisationPref }, { eightDAudioPref })))
+                        .setAudioProcessors(arrayOf(SpatialisationProcessor({ spatialisationPref }, { eightDAudioPref }, { bassBoostPref }, { karaokeModePref })))
                         .build()
                     return FocusAudioSink(sink) { focusGain }
                 }
@@ -2091,6 +2093,8 @@ class MusicPlayer @Inject constructor(
                     loudness = LoudnessStage(loudnessPrefs.settings, loudnessAlbumKey),
                     spatialisation = { spatialisationPref },
                     eightDAudio = { eightDAudioPref },
+                    bassBoost = { bassBoostPref },
+                    karaokeMode = { karaokeModePref },
                 ).also { createdSink ->
                     createdSink.setUsbVolumeMode(
                         forceSoftware = exclusiveUsbOutput.isForceSoftwareVolume(),
@@ -2969,6 +2973,8 @@ class MusicPlayer @Inject constructor(
                 systemEffectsModePref = settings.systemEffectsMode
                 spatialisationPref = settings.spatialisation
                 eightDAudioPref = settings.eightDAudio
+                bassBoostPref = settings.bassBoostEnabled
+                karaokeModePref = settings.karaokeModeEnabled
                 sponsorBlockPref = settings.sponsorBlockEnabled
                 onMain { updateBitPerfectState() }
                 recomputeUsbExclusivePref()

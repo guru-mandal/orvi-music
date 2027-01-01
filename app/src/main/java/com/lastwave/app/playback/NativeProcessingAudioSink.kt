@@ -89,8 +89,10 @@ class NativeProcessingAudioSink(
     private val loudness: LoudnessStage? = null,
     spatialisation: () -> Boolean = { false },
     eightDAudio: () -> Boolean = { false },
+    bassBoost: () -> Boolean = { false },
+    karaokeMode: () -> Boolean = { false },
 ) : AudioSink {
-    private val spatial = SpatialStage(spatialisation, eightDAudio)
+    private val spatial = SpatialStage(spatialisation, eightDAudio, bassBoost, karaokeMode)
     private var activeDelegate: DefaultAudioSink = fallbackDelegate
     // Read on the main thread for the signal-path verdict, written on the
     // renderer thread — volatile so bypass/stale reads never go stale.

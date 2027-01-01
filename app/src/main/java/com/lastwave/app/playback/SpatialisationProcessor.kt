@@ -50,8 +50,17 @@ internal class SpatialField {
     private var rate = 0
     private var amount = 0f
     private var eightDAmount = 0f
+    private var bassBoostAmount = 0f
+    private var karaokeAmount = 0f
     private var fade = 0f
     private var eightDFade = 0f
+    private var bassBoostFade = 0f
+    private var karaokeFade = 0f
+    private var boostBassLeft = 0f
+    private var boostBassRight = 0f
+    private var boostPole = 0f
+    private var vocalBassLeft = 0f
+    private var vocalBassRight = 0f
     private var panSin = 0.0
     private var panCos = 1.0
     private var panStepSin = 0.0
@@ -70,8 +79,16 @@ internal class SpatialField {
     private var spaceRight: Space? = null
 
     /** Call before every block of [next]; false means the block must stay as it is. */
-    fun begin(on: Boolean, sampleRate: Int, eightD: Boolean = false): Boolean {
-        if (sampleRate !in 1..MAX_RATE || (!on && amount == 0f && !eightD && eightDAmount == 0f)) return false
+    fun begin(
+        on: Boolean,
+        sampleRate: Int,
+        eightD: Boolean = false,
+        bassBoost: Boolean = false,
+        karaoke: Boolean = false,
+    ): Boolean {
+        if (sampleRate !in 1..MAX_RATE ||
+            (!on && amount == 0f && !eightD && eightDAmount == 0f && !bassBoost && bassBoostAmount == 0f && !karaoke && karaokeAmount == 0f)
+        ) return false
         if (sampleRate != rate) {
             rate = sampleRate
             stepSin = sin(2 * PI / (rate * TURN_SECONDS))
@@ -79,6 +96,7 @@ internal class SpatialField {
             panStepSin = sin(2 * PI / (rate * EIGHT_D_TURN_SECONDS))
             panStepCos = cos(2 * PI / (rate * EIGHT_D_TURN_SECONDS))
             bassPole = pole(BASS_HZ)
+            boostPole = pole(BASS_BOOST_HZ)
             airPole = pole(AIR_HZ)
             clear()
             // Different times on each side, so the two never add up to one audible echo.
@@ -87,6 +105,8 @@ internal class SpatialField {
         }
         fade = (if (on) 1f else -1f) / (rate * FADE_SECONDS)
         eightDFade = (if (eightD) 1f else -1f) / (rate * FADE_SECONDS)
+        bassBoostFade = (if (bassBoost) 1f else -1f) / (rate * FADE_SECONDS)
+        karaokeFade = (if (karaoke) 1f else -1f) / (rate * FADE_SECONDS)
         // Rounding would slowly change the size of the circle.
         val radius = hypot(turnSin, turnCos)
         turnSin /= radius
@@ -101,9 +121,36 @@ internal class SpatialField {
     fun next(inLeft: Float, inRight: Float) {
         amount = (amount + fade).coerceIn(0f, 1f)
         eightDAmount = (eightDAmount + eightDFade).coerceIn(0f, 1f)
+        bassBoostAmount = (bassBoostAmount + bassBoostFade).coerceIn(0f, 1f)
+        karaokeAmount = (karaokeAmount + karaokeFade).coerceIn(0f, 1f)
 
         var workLeft = inLeft
         var workRight = inRight
+
+        // OrviTune Karaoke: real-time Mid/Side vocal reduction keeping bass intact.
+        if (karaokeAmount > 0f) {
+            vocalBassLeft += bassPole * (workLeft - vocalBassLeft)
+            vocalBassRight += bassPole * (workRight - vocalBassRight)
+            val highL = workLeft - vocalBassLeft
+            val highR = workRight - vocalBassRight
+            val mid = (highL + highR) * 0.5f
+            val side = (highL - highR) * 0.5f
+            val reducedMid = mid * 0.12f
+            val karL = soften(vocalBassLeft + reducedMid + side * 1.15f)
+            val karR = soften(vocalBassRight + reducedMid - side * 1.15f)
+            workLeft += (karL - workLeft) * karaokeAmount
+            workRight += (karR - workRight) * karaokeAmount
+        }
+
+        // OrviTune Bass Boost: smooth low-shelf sub-bass boost below ~120 Hz.
+        if (bassBoostAmount > 0f) {
+            boostBassLeft += boostPole * (workLeft - boostBassLeft)
+            boostBassRight += boostPole * (workRight - boostBassRight)
+            val boostedL = soften(workLeft + boostBassLeft * BASS_BOOST_GAIN)
+            val boostedR = soften(workRight + boostBassRight * BASS_BOOST_GAIN)
+            workLeft += (boostedL - workLeft) * bassBoostAmount
+            workRight += (boostedR - workRight) * bassBoostAmount
+        }
 
         if (amount > 0f) {
             val nextSin = turnSin * stepCos + turnCos * stepSin
@@ -150,6 +197,10 @@ internal class SpatialField {
     fun clear() {
         bassLeft = 0f
         bassRight = 0f
+        boostBassLeft = 0f
+        boostBassRight = 0f
+        vocalBassLeft = 0f
+        vocalBassRight = 0f
         airMiddle = 0f
         airSide = 0f
         spaceLeft?.clear()
@@ -195,6 +246,8 @@ internal class SpatialField {
         const val EIGHT_D_DEPTH = 0.85f
         const val FADE_SECONDS = 0.4f
         const val BASS_HZ = 160f
+        const val BASS_BOOST_HZ = 120f
+        const val BASS_BOOST_GAIN = 0.65f
         const val AIR_HZ = 6_500f
         const val MIDDLE_TO_SPACE = 0.15f
         const val SIDE_TO_SPACE = 0.9f
@@ -211,6 +264,8 @@ internal class SpatialField {
 internal class SpatialisationProcessor(
     private val enabled: () -> Boolean,
     private val eightDEnabled: () -> Boolean = { false },
+    private val bassBoostEnabled: () -> Boolean = { false },
+    private val karaokeEnabled: () -> Boolean = { false },
 ) : BaseAudioProcessor() {
     private val field = SpatialField()
 
@@ -225,7 +280,7 @@ internal class SpatialisationProcessor(
         val frames = inputBuffer.remaining() / 4
         if (frames == 0) return
         val output = replaceOutputBuffer(frames * 4)
-        if (field.begin(enabled(), inputAudioFormat.sampleRate, eightDEnabled())) {
+        if (field.begin(enabled(), inputAudioFormat.sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled())) {
             repeat(frames) {
                 field.next(inputBuffer.getShort() / 32768f, inputBuffer.getShort() / 32768f)
                 output.putShort(pcm(field.left)).putShort(pcm(field.right))
@@ -247,11 +302,13 @@ internal class SpatialisationProcessor(
 internal class SpatialStage(
     private val enabled: () -> Boolean,
     private val eightDEnabled: () -> Boolean = { false },
+    private val bassBoostEnabled: () -> Boolean = { false },
+    private val karaokeEnabled: () -> Boolean = { false },
 ) {
     private val field = SpatialField()
 
     fun process(output: ByteBuffer, channelCount: Int, sampleRate: Int) {
-        if (channelCount != 2 || !field.begin(enabled(), sampleRate, eightDEnabled())) return
+        if (channelCount != 2 || !field.begin(enabled(), sampleRate, eightDEnabled(), bassBoostEnabled(), karaokeEnabled())) return
         val samples = output.duplicate().order(ByteOrder.nativeOrder()).asFloatBuffer()
         for (i in 0 until samples.remaining() - 1 step 2) {
             field.next(samples.get(i), samples.get(i + 1))
