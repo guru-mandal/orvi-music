@@ -102,6 +102,6 @@ Use `-PminSdk=24` for Android 7.0+ builds.
 
 ## License
 
-Orvi Music is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE) for full terms.
+Orvi Music is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE) for full terms and [NOTICE.md](NOTICE.md) for modification and attribution details.
 
-Modified and rebranded as Orvi Music (`com.orvimusic.guru`) on 2027-01-01. Existing copyright and third-party license notices are preserved inside their respective source and license files in compliance with GPL-3.0, MIT, and OFL requirements.
+Orvi Music modifications (`com.orvimusic.guru`): Copyright (C) 2027 Guru Mandal. Modified on 2027-01-01. Existing copyright and third-party license notices are preserved inside their respective source and license files in compliance with GPL-3.0, MIT, and OFL requirements.
