@@ -817,6 +817,8 @@ class MusicPlayer @Inject constructor(
     /** System audio-effects mode pref (Settings -> Experimental, default OFF). */
     @Volatile internal var systemEffectsModePref = false
     @Volatile private var spatialisationPref = false
+    @Volatile private var eightDAudioPref = false
+    @Volatile private var sponsorBlockPref = false
     /** Effective mode: pref ON and on a mixer route (bypass routes suspend). */
     @Volatile internal var systemEffectsEffective = false
     internal val systemEffectsBridge by lazy { SystemEffectsBridge(appContext) }
@@ -2043,7 +2045,7 @@ class MusicPlayer @Inject constructor(
                     val sink = DefaultAudioSink.Builder(context)
                         .setEnableFloatOutput(enableFloatOutput)
                         .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                        .setAudioProcessors(arrayOf(SpatialisationProcessor { spatialisationPref }))
+                        .setAudioProcessors(arrayOf(SpatialisationProcessor({ spatialisationPref }, { eightDAudioPref })))
                         .build()
                     return FocusAudioSink(sink) { focusGain }
                 }
@@ -2088,6 +2090,7 @@ class MusicPlayer @Inject constructor(
                     internalDirect = internalDirectOutput,
                     loudness = LoudnessStage(loudnessPrefs.settings, loudnessAlbumKey),
                     spatialisation = { spatialisationPref },
+                    eightDAudio = { eightDAudioPref },
                 ).also { createdSink ->
                     createdSink.setUsbVolumeMode(
                         forceSoftware = exclusiveUsbOutput.isForceSoftwareVolume(),
@@ -2594,6 +2597,14 @@ class MusicPlayer @Inject constructor(
                             val buf = player.bufferedPosition.coerceAtLeast(0)
                             val sleepRemaining = sleepTimerDeadlineMs?.minus(SystemClock.elapsedRealtime())?.coerceAtLeast(0)
                             maybeAdaptQualityForBuffer(player, pos, buf)
+                            if (sponsorBlockPref && player.isPlaying) {
+                                val sbVideoId = _state.value.current?.videoId
+                                SponsorBlockSkipper.ensureLoaded(sbVideoId)
+                                val skipTo = SponsorBlockSkipper.skipTargetMs(sbVideoId, pos)
+                                if (skipTo != null && (dur <= 0L || skipTo < dur - 500L)) {
+                                    player.seekTo(skipTo)
+                                }
+                            }
 
                             val upcomingIdx = player.nextMediaItemIndex
                             val nextItem = if (upcomingIdx != C.INDEX_UNSET && upcomingIdx in 0 until player.mediaItemCount) {
@@ -2957,6 +2968,8 @@ class MusicPlayer @Inject constructor(
                 bitPerfectEnabled = !isTvAudioOnly && settings.isBitPerfectEnabled && !bitPerfectOutputFailed
                 systemEffectsModePref = settings.systemEffectsMode
                 spatialisationPref = settings.spatialisation
+                eightDAudioPref = settings.eightDAudio
+                sponsorBlockPref = settings.sponsorBlockEnabled
                 onMain { updateBitPerfectState() }
                 recomputeUsbExclusivePref()
                 if (!isTvAudioOnly && settings.isBitPerfectEnabled && settings.isStudioMasterClarityEnabled) {

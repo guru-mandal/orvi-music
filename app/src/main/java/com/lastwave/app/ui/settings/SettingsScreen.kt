@@ -559,6 +559,7 @@ fun SettingsScreen(
     val theme by viewModel.theme.collectAsStateWithLifecycle()
     val savedAccentPresets by viewModel.savedAccentPresets.collectAsStateWithLifecycle()
     val misc by viewModel.misc.collectAsStateWithLifecycle()
+    val spotifyEnabled by viewModel.spotifyEnabled.collectAsStateWithLifecycle()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val matchProgress by viewModel.matchProgress.collectAsStateWithLifecycle()
     val downloadCount by viewModel.downloadCount.collectAsStateWithLifecycle()
@@ -1638,6 +1639,76 @@ fun SettingsScreen(
                                 onClick = { showDsdOutputModeDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.dsd_output_mode"),
+                            )
+                        }
+                    }
+                }
+            }
+
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SectionLabel("Orvi Extras")
+                    SettingsGroup(rowCount = 4) { index, position ->
+                        when (index) {
+                            0 -> SettingsToggleCard(
+                                icon = Icons.Rounded.SpatialAudio,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = "8D Audio",
+                                subtitle = if (misc.eightDAudio) {
+                                    "On • smooth circular 360° stereo orbit (auto-off in Bit-Perfect)"
+                                } else {
+                                    "Off • enable rotating 8D headphone surround effect"
+                                },
+                                checked = misc.eightDAudio,
+                                onCheckedChange = viewModel::setEightDAudio,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "audio.eight_d"),
+                            )
+                            1 -> SettingsToggleCard(
+                                icon = Icons.Rounded.Bolt,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = "SponsorBlock Auto-Skip",
+                                subtitle = if (misc.sponsorBlockEnabled) {
+                                    "On • skips sponsors, intros, outros & non-music segments"
+                                } else {
+                                    "Off • automatically skip non-music segments on YouTube tracks"
+                                },
+                                checked = misc.sponsorBlockEnabled,
+                                onCheckedChange = viewModel::setSponsorBlockEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "playback.sponsorblock"),
+                            )
+                            2 -> SettingsToggleCard(
+                                icon = Icons.Rounded.AutoAwesome,
+                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                title = "Spotify Discovery",
+                                subtitle = if (spotifyEnabled) {
+                                    "On • uses connected Spotify account for mixes & radio"
+                                } else {
+                                    "Paused • stays signed in while using YouTube Music discovery"
+                                },
+                                checked = spotifyEnabled,
+                                onCheckedChange = viewModel::setSpotifyEnabled,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "integrations.spotify_enabled"),
+                            )
+                            else -> SettingsToggleCard(
+                                icon = Icons.Rounded.SmartDisplay,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = "Local Video-as-Audio",
+                                subtitle = if (misc.includeLocalVideos) {
+                                    "On • indexes local MP4/MKV/WebM videos as audio tracks"
+                                } else {
+                                    "Off • play audio from local music videos on your device"
+                                },
+                                checked = misc.includeLocalVideos,
+                                onCheckedChange = viewModel::setIncludeLocalVideos,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "library.local_videos"),
                             )
                         }
                     }

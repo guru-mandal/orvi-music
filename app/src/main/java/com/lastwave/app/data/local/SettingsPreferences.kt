@@ -148,7 +148,10 @@ enum class NowPlayingDesign(val id: String, val title: String, val subtitle: Str
     ORBIT("orbit", "Orbit", "Circular playback buttons with a bold center"),
     MOSAIC("mosaic", "Mosaic", "Asymmetric rounded playback buttons"),
     FOCUS("focus", "Focus", "Compact tonal playback buttons"),
-    GALLERY("gallery", "Gallery", "Soft square playback buttons");
+    GALLERY("gallery", "Gallery", "Soft square playback buttons"),
+    APPLE_MUSIC("apple_music", "Apple Music", "Centered clean transport with bold play icon"),
+    SOUNDCLOUD("soundcloud", "SoundCloud", "Sharp flat controls inspired by waveform players"),
+    MINIMAL("minimal", "Minimal", "Ultra-clean distraction-free transport buttons");
 
     fun visibleIn(iosTheme: Boolean) = this != IOS || iosTheme
     fun resolved(iosTheme: Boolean) = if (visibleIn(iosTheme)) this else CLASSIC
@@ -247,6 +250,12 @@ data class MiscSettings(
     val isStudioMasterClarityEnabled: Boolean = true,
     /** Music opens up around the listener. Never on together with Bit-Perfect. */
     val spatialisation: Boolean = false,
+    /** Rotating 8D circular stereo panning effect. Never on together with Bit-Perfect. */
+    val eightDAudio: Boolean = false,
+    /** Automatically skip SponsorBlock non-music / sponsor / intro / outro segments. */
+    val sponsorBlockEnabled: Boolean = false,
+    /** Include local MP4 / MKV / WebM videos as audio-only tracks in Local Music. */
+    val includeLocalVideos: Boolean = false,
     /** Clarity output preset index (0 Reference, 1 Speaker, 2 Headphone, 3 DAC). */
     val clarityPreset: Int = 0,
     /** When true, the clarity chain bypasses on multichannel/spatial sources. */
@@ -593,6 +602,9 @@ class SettingsPreferences @Inject constructor(
         val DOWNLOAD_QUALITY = intPreferencesKey("lw_download_quality")
         val MUSIC_ENHANCER = booleanPreferencesKey("lw_music_enhancer")
         val SPATIALISATION = booleanPreferencesKey("lw_spatialisation")
+        val EIGHT_D_AUDIO = booleanPreferencesKey("orvi_eight_d_audio")
+        val SPONSORBLOCK_ENABLED = booleanPreferencesKey("orvi_sponsorblock_enabled")
+        val INCLUDE_LOCAL_VIDEOS = booleanPreferencesKey("orvi_include_local_videos")
         val CLARITY_PRESET = intPreferencesKey("lw_clarity_preset")
         val CLARITY_ATMOS_BYPASS = booleanPreferencesKey("lw_clarity_atmos_bypass")
         val BIT_PERFECT_ENABLED = booleanPreferencesKey("lw_bit_perfect_enabled")
@@ -749,6 +761,9 @@ class SettingsPreferences @Inject constructor(
                 showAutoEqInVolumePanel = p.readSafely(Keys.SHOW_AUTO_EQ_IN_VOLUME_PANEL) ?: true,
                 isStudioMasterClarityEnabled = p.readSafely(Keys.MUSIC_ENHANCER) ?: true,
                 spatialisation = p.readSafely(Keys.SPATIALISATION) ?: false,
+                eightDAudio = p.readSafely(Keys.EIGHT_D_AUDIO) ?: false,
+                sponsorBlockEnabled = p.readSafely(Keys.SPONSORBLOCK_ENABLED) ?: false,
+                includeLocalVideos = p.readSafely(Keys.INCLUDE_LOCAL_VIDEOS) ?: false,
                 // Clarity is a single on/off again: always the Reference curve, never bypassed on spatial.
                 clarityPreset = 0,
                 clarityAtmosBypass = false,
@@ -1194,6 +1209,21 @@ class SettingsPreferences @Inject constructor(
         }
     }
 
+    suspend fun setEightDAudio(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.EIGHT_D_AUDIO] = enabled
+            if (enabled) it[Keys.BIT_PERFECT_ENABLED] = false
+        }
+    }
+
+    suspend fun setSponsorBlockEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.SPONSORBLOCK_ENABLED] = enabled }
+    }
+
+    suspend fun setIncludeLocalVideos(enabled: Boolean) {
+        dataStore.edit { it[Keys.INCLUDE_LOCAL_VIDEOS] = enabled }
+    }
+
     suspend fun setSystemEffectsMode(enabled: Boolean) {
         dataStore.edit { it[Keys.SYSTEM_EFFECTS_MODE] = enabled }
     }
@@ -1245,7 +1275,10 @@ class SettingsPreferences @Inject constructor(
     suspend fun setBitPerfectEnabled(enabled: Boolean) {
         dataStore.edit {
             it[Keys.BIT_PERFECT_ENABLED] = enabled
-            if (enabled) it[Keys.SPATIALISATION] = false
+            if (enabled) {
+                it[Keys.SPATIALISATION] = false
+                it[Keys.EIGHT_D_AUDIO] = false
+            }
         }
     }
 

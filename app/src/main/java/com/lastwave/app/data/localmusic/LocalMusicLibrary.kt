@@ -120,6 +120,9 @@ class LocalMusicLibrary @Inject constructor(
     private val _filterNonMusicAudio = MutableStateFlow(prefs.getBoolean(KEY_FILTER_NON_MUSIC, true))
     val filterNonMusicAudio: StateFlow<Boolean> = _filterNonMusicAudio.asStateFlow()
 
+    private val _includeLocalVideos = MutableStateFlow(prefs.getBoolean(KEY_INCLUDE_VIDEOS, false))
+    val includeLocalVideos: StateFlow<Boolean> = _includeLocalVideos.asStateFlow()
+
     init {
         if (_folders.value.isNotEmpty() || (_autoScanEnabled.value && hasAudioPermission())) {
             rescanAll()
@@ -146,6 +149,21 @@ class LocalMusicLibrary @Inject constructor(
     fun setFilterNonMusicAudio(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_FILTER_NON_MUSIC, enabled).apply()
         _filterNonMusicAudio.value = enabled
+        rescanAll()
+    }
+
+    fun hasVideoPermission(): Boolean {
+        val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Manifest.permission.READ_MEDIA_VIDEO
+        } else {
+            Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+        return ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+    }
+
+    fun setIncludeLocalVideos(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_INCLUDE_VIDEOS, enabled).apply()
+        _includeLocalVideos.value = enabled
         rescanAll()
     }
 
@@ -749,6 +767,73 @@ class LocalMusicLibrary @Inject constructor(
                 }
             }
 
+            // Optional local video-as-audio scan (MP4 / MKV / WebM music videos played as audio tracks).
+            if (prefs.getBoolean(KEY_INCLUDE_VIDEOS, false) && hasVideoPermission()) {
+                val videoUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
+                } else {
+                    MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+                }
+                val videoCols = mutableListOf(
+                    MediaStore.Video.Media._ID,
+                    MediaStore.Video.Media.DISPLAY_NAME,
+                    MediaStore.Video.Media.TITLE,
+                    MediaStore.Video.Media.ARTIST,
+                    MediaStore.Video.Media.ALBUM,
+                    MediaStore.Video.Media.DURATION,
+                    @Suppress("DEPRECATION") MediaStore.Video.Media.DATA,
+                )
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    videoCols += MediaStore.Video.Media.RELATIVE_PATH
+                }
+                runCatching {
+                    context.contentResolver.query(
+                        videoUri,
+                        videoCols.toTypedArray(),
+                        "${MediaStore.Video.Media.DURATION} >= 15000",
+                        null,
+                        null,
+                    )?.use { vc ->
+                        val vId = vc.getColumnIndex(MediaStore.Video.Media._ID)
+                        val vName = vc.getColumnIndex(MediaStore.Video.Media.DISPLAY_NAME)
+                        val vTitle = vc.getColumnIndex(MediaStore.Video.Media.TITLE)
+                        val vArtist = vc.getColumnIndex(MediaStore.Video.Media.ARTIST)
+                        val vAlbum = vc.getColumnIndex(MediaStore.Video.Media.ALBUM)
+                        val vDur = vc.getColumnIndex(MediaStore.Video.Media.DURATION)
+                        val vData = vc.getColumnIndex(MediaStore.Video.Media.DATA)
+                        val vRel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                            vc.getColumnIndex(MediaStore.Video.Media.RELATIVE_PATH)
+                        } else -1
+                        while (vc.moveToNext()) {
+                            currentCoroutineContext().ensureActive()
+                            val id = if (vId >= 0) vc.getLong(vId) else continue
+                            val dataPath = if (vData >= 0) vc.getString(vData)?.takeIf { it.isNotBlank() } else null
+                            val displayName = (if (vName >= 0) vc.getString(vName) else null)
+                                ?: dataPath?.substringAfterLast('/')
+                                ?: continue
+                            val ext = displayName.substringAfterLast('.', "").lowercase()
+                            if (ext !in setOf("mp4", "mkv", "webm", "m4v")) continue
+                            val relPath = if (vRel >= 0) vc.getString(vRel) else null
+                            val directFile = dataPath?.let(::File)?.takeIf { it.isFile && it.canRead() }
+                            val contentUri = ContentUris.withAppendedId(videoUri, id)
+                            val audioUrl = directFile?.absolutePath ?: contentUri.toString()
+                            if (!seenUrls.add(audioUrl)) continue
+                            out += DiscoveredEntry(
+                                audioUrl = audioUrl,
+                                displayName = displayName,
+                                filterPath = dataPath ?: "${relPath.orEmpty()}/$displayName",
+                                docUri = contentUri,
+                                prefillTitle = if (vTitle >= 0) vc.getString(vTitle)?.takeIf { it.isNotBlank() } else null,
+                                prefillArtist = if (vArtist >= 0) vc.getString(vArtist)?.takeIf { it.isNotBlank() && it != "<unknown>" } else null,
+                                prefillAlbum = if (vAlbum >= 0) vc.getString(vAlbum)?.takeIf { it.isNotBlank() && it != "<unknown>" } else null,
+                                prefillDurationMs = if (vDur >= 0 && !vc.isNull(vDur)) vc.getLong(vDur).takeIf { it > 0L } else null,
+                            )
+                            if (out.size % 25 == 0) _state.value = ImportState.Scanning(out.size)
+                        }
+                    }
+                }
+            }
+
             true
         } catch (e: CancellationException) {
             throw e
@@ -1080,6 +1165,7 @@ class LocalMusicLibrary @Inject constructor(
         private const val KEY_TRACK_LRC_URIS = "track_lrc_uris"
         private const val KEY_AUTO_SCAN = "auto_scan_enabled"
         private const val KEY_FILTER_NON_MUSIC = "filter_non_music_audio"
+        private const val KEY_INCLUDE_VIDEOS = "include_local_videos"
         private const val MAX_DEPTH = 24
         private const val COPY_BUFFER = 256 * 1024
         const val UNKNOWN_ARTIST = "Unknown artist"

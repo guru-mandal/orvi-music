@@ -949,6 +949,9 @@ internal fun NowPlayingDesignDialog(
                     com.lastwave.app.data.local.NowPlayingDesign.MOSAIC -> Icons.Rounded.Dashboard
                     com.lastwave.app.data.local.NowPlayingDesign.FOCUS -> Icons.Rounded.GraphicEq
                     com.lastwave.app.data.local.NowPlayingDesign.GALLERY -> Icons.Rounded.Apps
+                    com.lastwave.app.data.local.NowPlayingDesign.APPLE_MUSIC -> Icons.Rounded.Album
+                    com.lastwave.app.data.local.NowPlayingDesign.SOUNDCLOUD -> Icons.Rounded.Waves
+                    com.lastwave.app.data.local.NowPlayingDesign.MINIMAL -> Icons.Rounded.PlayArrow
                 }
                 ExpressiveSegmentedOptionRow(
                     selected = current == design,

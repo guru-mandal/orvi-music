@@ -57,6 +57,9 @@ class SpotifyPreferences @Inject constructor(
         .flowOn(Dispatchers.IO)
 
     val isConnected: Flow<Boolean> = spdc.map { !it.isNullOrBlank() }
+    val spotifyEnabled: Flow<Boolean> = dataStore.data
+        .recoverPreferences("SpotifyPreferences")
+        .map { it.readSafely(SPOTIFY_ENABLED_KEY) ?: true }
     val displayName: Flow<String?> = dataStore.data
         .recoverPreferences("SpotifyPreferences")
         .map { it.readSafely(DISPLAY_NAME_KEY)?.trim()?.takeIf(String::isNotBlank) }
@@ -73,6 +76,7 @@ class SpotifyPreferences @Inject constructor(
     suspend fun getClientTokenExpires(): Long = clientTokenExpires.first()
     suspend fun isCanvasEnabled(): Boolean = canvasEnabled.first()
     suspend fun isPreferSpotifyCanvas(): Boolean = preferSpotifyCanvas.first()
+    suspend fun isSpotifyEnabled(): Boolean = spotifyEnabled.first()
 
     /**
      * The device id this install presents, generated once and kept.
@@ -144,6 +148,12 @@ class SpotifyPreferences @Inject constructor(
         }
     }
 
+    suspend fun setSpotifyEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[SPOTIFY_ENABLED_KEY] = enabled
+        }
+    }
+
 
     suspend fun clearConnection() {
         dataStore.edit { prefs ->
@@ -166,5 +176,6 @@ class SpotifyPreferences @Inject constructor(
         val CANVAS_ENABLED_KEY = booleanPreferencesKey("spotify_canvas_enabled")
         val PREFER_SPOTIFY_CANVAS_KEY = booleanPreferencesKey("spotify_prefer_canvas")
         val DEVICE_ID_KEY = stringPreferencesKey("spotify_device_id")
+        val SPOTIFY_ENABLED_KEY = booleanPreferencesKey("spotify_master_enabled")
     }
 }

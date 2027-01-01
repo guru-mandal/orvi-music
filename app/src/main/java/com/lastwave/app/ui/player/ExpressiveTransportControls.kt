@@ -61,9 +61,11 @@ internal fun ExpressiveTransportControls(
     isTranslucent: Boolean = false,
 ) {
     val shape: Shape = when (design) {
-        NowPlayingDesign.ORBIT -> CircleShape
+        NowPlayingDesign.ORBIT, NowPlayingDesign.APPLE_MUSIC -> CircleShape
         NowPlayingDesign.MOSAIC -> SkinCornerShape(topStart = 32.dp, topEnd = 8.dp, bottomEnd = 32.dp, bottomStart = 8.dp)
         NowPlayingDesign.FOCUS -> SkinCornerShape(50)
+        NowPlayingDesign.SOUNDCLOUD -> SkinCornerShape(8.dp)
+        NowPlayingDesign.MINIMAL -> SkinCornerShape(14.dp)
         else -> SkinCornerShape(24.dp)
     }
     val scope = rememberCoroutineScope()
@@ -73,7 +75,9 @@ internal fun ExpressiveTransportControls(
     val playPulse = remember { Animatable(1f) }
     val expressiveCorner by animateDpAsState(
         targetValue = when {
-            design == NowPlayingDesign.ORBIT -> 50.dp
+            design == NowPlayingDesign.ORBIT || design == NowPlayingDesign.APPLE_MUSIC -> 50.dp
+            design == NowPlayingDesign.SOUNDCLOUD -> 6.dp
+            design == NowPlayingDesign.MINIMAL -> 16.dp
             state.isPlaying -> 18.dp
             else -> 32.dp
         },
@@ -81,7 +85,9 @@ internal fun ExpressiveTransportControls(
         label = "expressivePlayCorner",
     )
     val playShape: Shape = when (design) {
-        NowPlayingDesign.ORBIT -> CircleShape
+        NowPlayingDesign.ORBIT, NowPlayingDesign.APPLE_MUSIC -> CircleShape
+        NowPlayingDesign.SOUNDCLOUD -> SkinCornerShape(6.dp)
+        NowPlayingDesign.MINIMAL -> SkinCornerShape(16.dp)
         NowPlayingDesign.MOSAIC -> SkinCornerShape(
             topStart = expressiveCorner,
             topEnd = 10.dp,

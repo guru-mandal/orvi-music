@@ -49,7 +49,13 @@ internal class SpatialField {
 
     private var rate = 0
     private var amount = 0f
+    private var eightDAmount = 0f
     private var fade = 0f
+    private var eightDFade = 0f
+    private var panSin = 0.0
+    private var panCos = 1.0
+    private var panStepSin = 0.0
+    private var panStepCos = 1.0
     private var turnSin = 0.0
     private var turnCos = 1.0
     private var stepSin = 0.0
@@ -64,12 +70,14 @@ internal class SpatialField {
     private var spaceRight: Space? = null
 
     /** Call before every block of [next]; false means the block must stay as it is. */
-    fun begin(on: Boolean, sampleRate: Int): Boolean {
-        if (sampleRate !in 1..MAX_RATE || (!on && amount == 0f)) return false
+    fun begin(on: Boolean, sampleRate: Int, eightD: Boolean = false): Boolean {
+        if (sampleRate !in 1..MAX_RATE || (!on && amount == 0f && !eightD && eightDAmount == 0f)) return false
         if (sampleRate != rate) {
             rate = sampleRate
             stepSin = sin(2 * PI / (rate * TURN_SECONDS))
             stepCos = cos(2 * PI / (rate * TURN_SECONDS))
+            panStepSin = sin(2 * PI / (rate * EIGHT_D_TURN_SECONDS))
+            panStepCos = cos(2 * PI / (rate * EIGHT_D_TURN_SECONDS))
             bassPole = pole(BASS_HZ)
             airPole = pole(AIR_HZ)
             clear()
@@ -78,35 +86,65 @@ internal class SpatialField {
             spaceRight = Space(rate, 8.9f, 3.7f, 6.1f, 7.7f, 14.9f)
         }
         fade = (if (on) 1f else -1f) / (rate * FADE_SECONDS)
+        eightDFade = (if (eightD) 1f else -1f) / (rate * FADE_SECONDS)
         // Rounding would slowly change the size of the circle.
         val radius = hypot(turnSin, turnCos)
         turnSin /= radius
         turnCos /= radius
+        val panRadius = hypot(panSin, panCos)
+        panSin /= panRadius
+        panCos /= panRadius
         return true
     }
 
     /** Takes one pair of samples (full scale is 1) and leaves the result in [left] and [right]. */
     fun next(inLeft: Float, inRight: Float) {
         amount = (amount + fade).coerceIn(0f, 1f)
-        val nextSin = turnSin * stepCos + turnCos * stepSin
-        turnCos = turnCos * stepCos - turnSin * stepSin
-        turnSin = nextSin
-        val turn = turnSin.toFloat()
+        eightDAmount = (eightDAmount + eightDFade).coerceIn(0f, 1f)
 
-        bassLeft += bassPole * (inLeft - bassLeft)
-        bassRight += bassPole * (inRight - bassRight)
-        val middle = (inLeft - bassLeft + inRight - bassRight) * 0.5f
-        val side = (inLeft - bassLeft - inRight + bassRight) * 0.5f
-        airMiddle += airPole * (middle * MIDDLE_TO_SPACE - airMiddle)
-        airSide += airPole * (side * SIDE_TO_SPACE - airSide)
-        val aroundLeft = spaceLeft!!.next(airMiddle + airSide) * sqrt(1f + TRAVEL * turn)
-        val aroundRight = spaceRight!!.next(airMiddle - airSide) * sqrt(1f - TRAVEL * turn)
+        var workLeft = inLeft
+        var workRight = inRight
 
-        // Only what differs between the channels moves; a voice in the middle must not.
-        val outLeft = (bassLeft + middle + side * WIDTH * (1f + SWAY * turn) + aroundLeft) * GAIN
-        val outRight = (bassRight + middle - side * WIDTH * (1f - SWAY * turn) + aroundRight) * GAIN
-        left = inLeft + (soften(outLeft) - inLeft) * amount
-        right = inRight + (soften(outRight) - inRight) * amount
+        if (amount > 0f) {
+            val nextSin = turnSin * stepCos + turnCos * stepSin
+            turnCos = turnCos * stepCos - turnSin * stepSin
+            turnSin = nextSin
+            val turn = turnSin.toFloat()
+
+            bassLeft += bassPole * (inLeft - bassLeft)
+            bassRight += bassPole * (inRight - bassRight)
+            val middle = (inLeft - bassLeft + inRight - bassRight) * 0.5f
+            val side = (inLeft - bassLeft - inRight + bassRight) * 0.5f
+            airMiddle += airPole * (middle * MIDDLE_TO_SPACE - airMiddle)
+            airSide += airPole * (side * SIDE_TO_SPACE - airSide)
+            val aroundLeft = spaceLeft!!.next(airMiddle + airSide) * sqrt(1f + TRAVEL * turn)
+            val aroundRight = spaceRight!!.next(airMiddle - airSide) * sqrt(1f - TRAVEL * turn)
+
+            // Only what differs between the channels moves; a voice in the middle must not.
+            val outLeft = (bassLeft + middle + side * WIDTH * (1f + SWAY * turn) + aroundLeft) * GAIN
+            val outRight = (bassRight + middle - side * WIDTH * (1f - SWAY * turn) + aroundRight) * GAIN
+            workLeft = inLeft + (soften(outLeft) - inLeft) * amount
+            workRight = inRight + (soften(outRight) - inRight) * amount
+        }
+
+        if (eightDAmount > 0f) {
+            val nextPanSin = panSin * panStepCos + panCos * panStepSin
+            panCos = panCos * panStepCos - panSin * panStepSin
+            panSin = nextPanSin
+            // Smooth constant-power circular L <-> R orbit (~8s full rotation).
+            val pan = panSin.toFloat() * EIGHT_D_DEPTH
+            val angle = (pan + 1f) * (PI.toFloat() * 0.25f)
+            val gainL = cos(angle) * 1.18f
+            val gainR = sin(angle) * 1.18f
+            val mono = (workLeft + workRight) * 0.5f
+            val pannedL = soften((workLeft * 0.55f + mono * 0.45f) * gainL)
+            val pannedR = soften((workRight * 0.55f + mono * 0.45f) * gainR)
+            workLeft += (pannedL - workLeft) * eightDAmount
+            workRight += (pannedR - workRight) * eightDAmount
+        }
+
+        left = workLeft
+        right = workRight
     }
 
     fun clear() {
@@ -153,6 +191,8 @@ internal class SpatialField {
     private companion object {
         const val MAX_RATE = 192_000
         const val TURN_SECONDS = 16.0
+        const val EIGHT_D_TURN_SECONDS = 8.0
+        const val EIGHT_D_DEPTH = 0.85f
         const val FADE_SECONDS = 0.4f
         const val BASS_HZ = 160f
         const val AIR_HZ = 6_500f
@@ -168,7 +208,10 @@ internal class SpatialField {
 }
 
 /** [SpatialField] for Media3's own sink, which Android TV plays through. Only 16-bit stereo is changed. */
-internal class SpatialisationProcessor(private val enabled: () -> Boolean) : BaseAudioProcessor() {
+internal class SpatialisationProcessor(
+    private val enabled: () -> Boolean,
+    private val eightDEnabled: () -> Boolean = { false },
+) : BaseAudioProcessor() {
     private val field = SpatialField()
 
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat =
@@ -182,7 +225,7 @@ internal class SpatialisationProcessor(private val enabled: () -> Boolean) : Bas
         val frames = inputBuffer.remaining() / 4
         if (frames == 0) return
         val output = replaceOutputBuffer(frames * 4)
-        if (field.begin(enabled(), inputAudioFormat.sampleRate)) {
+        if (field.begin(enabled(), inputAudioFormat.sampleRate, eightDEnabled())) {
             repeat(frames) {
                 field.next(inputBuffer.getShort() / 32768f, inputBuffer.getShort() / 32768f)
                 output.putShort(pcm(field.left)).putShort(pcm(field.right))
@@ -201,11 +244,14 @@ internal class SpatialisationProcessor(private val enabled: () -> Boolean) : Bas
 }
 
 /** [SpatialField] on the phone's own Float32 output, changed in place. Only stereo is changed. */
-internal class SpatialStage(private val enabled: () -> Boolean) {
+internal class SpatialStage(
+    private val enabled: () -> Boolean,
+    private val eightDEnabled: () -> Boolean = { false },
+) {
     private val field = SpatialField()
 
     fun process(output: ByteBuffer, channelCount: Int, sampleRate: Int) {
-        if (channelCount != 2 || !field.begin(enabled(), sampleRate)) return
+        if (channelCount != 2 || !field.begin(enabled(), sampleRate, eightDEnabled())) return
         val samples = output.duplicate().order(ByteOrder.nativeOrder()).asFloatBuffer()
         for (i in 0 until samples.remaining() - 1 step 2) {
             field.next(samples.get(i), samples.get(i + 1))

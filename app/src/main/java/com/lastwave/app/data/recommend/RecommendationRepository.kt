@@ -71,6 +71,7 @@ class RecommendationRepository @Inject constructor(
         // The TV app has no Spotify; a restored phone backup may still hold a session.
         !com.lastwave.app.BuildConfig.ANDROID_TV &&
             settingsPreferences.settings.first().recommendationSource == RecommendationSource.SPOTIFY &&
+            spotifyPreferences.isSpotifyEnabled() &&
             spotifyPreferences.isConnected.first()
 
     private suspend fun spotifyTracks(

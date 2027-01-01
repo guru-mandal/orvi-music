@@ -768,6 +768,31 @@ class SettingsViewModel @Inject constructor(
         settingsPreferences.setSpatialisation(enabled)
     }
 
+    fun setEightDAudio(enabled: Boolean) = launchSettingsAction("update 8D audio") {
+        settingsPreferences.setEightDAudio(enabled)
+    }
+
+    fun setSponsorBlockEnabled(enabled: Boolean) = launchSettingsAction("update SponsorBlock") {
+        settingsPreferences.setSponsorBlockEnabled(enabled)
+    }
+
+    fun setIncludeLocalVideos(enabled: Boolean) = launchSettingsAction("update local video-as-audio") {
+        appContext.getSharedPreferences("local_music", android.content.Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean("include_local_videos", enabled)
+            .apply()
+        settingsPreferences.setIncludeLocalVideos(enabled)
+        showToast(if (enabled) "Local videos enabled — rescan in Local Music" else "Local videos hidden from library")
+    }
+
+    val spotifyEnabled: StateFlow<Boolean> = spotifyPreferences.spotifyEnabled
+        .withSettingsFallback("Spotify enabled preference", true)
+        .stateIn(viewModelScope, SettingsSharing, true)
+
+    fun setSpotifyEnabled(enabled: Boolean) = launchSettingsAction("update Spotify discovery toggle") {
+        spotifyPreferences.setSpotifyEnabled(enabled)
+    }
+
     fun setSystemEffectsMode(enabled: Boolean) = launchSettingsAction("update system effects mode") {
         settingsPreferences.setSystemEffectsMode(enabled)
     }
