@@ -429,27 +429,33 @@ internal fun IconBadge(painter: Painter, container: Color, tint: Color, modifier
 }
 
 @Composable
-internal fun orviMusicSwitchColors(): SwitchColors = SwitchDefaults.colors(
-    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-    checkedTrackColor = MaterialTheme.colorScheme.primary,
-    checkedBorderColor = MaterialTheme.colorScheme.primary,
-    uncheckedThumbColor = MaterialTheme.colorScheme.outline,
-    uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-    uncheckedBorderColor = MaterialTheme.colorScheme.outline,
-    disabledCheckedThumbColor = MaterialTheme.colorScheme.surface,
-    disabledCheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
-    disabledUncheckedThumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-    disabledUncheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
-)
+internal fun orviMusicSwitchColors(): SwitchColors {
+    val isDark = com.orvimusic.guru.ui.theme.LocalIsDarkTheme.current
+    return SwitchDefaults.colors(
+        checkedThumbColor = Color.White,
+        checkedTrackColor = if (isDark) Color(0xFFA855F7) else Color(0xFF7C3AED),
+        checkedBorderColor = if (isDark) Color(0xFF22D3EE).copy(alpha = 0.72f) else Color(0xFF7C3AED),
+        uncheckedThumbColor = if (isDark) Color(0xFFB4A9CF) else MaterialTheme.colorScheme.outline,
+        uncheckedTrackColor = if (isDark) Color(0xFF1A1430) else MaterialTheme.colorScheme.surfaceContainerHighest,
+        uncheckedBorderColor = if (isDark) Color(0xFF4B3E70) else MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
+        disabledCheckedThumbColor = MaterialTheme.colorScheme.surface,
+        disabledCheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+        disabledUncheckedThumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+        disabledUncheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+    )
+}
 
 @Composable
-internal fun orviMusicSliderColors(): SliderColors = SliderDefaults.colors(
-    thumbColor = MaterialTheme.colorScheme.primary,
-    activeTrackColor = MaterialTheme.colorScheme.primary,
-    inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-    activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.5f),
-    inactiveTickColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-)
+internal fun orviMusicSliderColors(): SliderColors {
+    val isDark = com.orvimusic.guru.ui.theme.LocalIsDarkTheme.current
+    return SliderDefaults.colors(
+        thumbColor = if (isDark) Color(0xFFFF2E5B) else Color(0xFF7C3AED),
+        activeTrackColor = if (isDark) Color(0xFFA855F7) else Color(0xFF7C3AED),
+        inactiveTrackColor = if (isDark) Color(0xFF261D42) else MaterialTheme.colorScheme.surfaceContainerHighest,
+        activeTickColor = if (isDark) Color(0xFF22D3EE).copy(alpha = 0.85f) else Color.White.copy(alpha = 0.7f),
+        inactiveTickColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
+    )
+}
 
 @Composable
 internal fun SettingsToggleCard(
