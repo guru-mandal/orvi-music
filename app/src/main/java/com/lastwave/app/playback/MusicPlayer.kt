@@ -2619,7 +2619,7 @@ class MusicPlayer @Inject constructor(
                                 }
                             }
                             if (pauseOnMutePref && player.isPlaying && !isCasting && !desktop.active) {
-                                val vol = runCatching { audioManager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) }.getOrDefault(1)
+                                val vol = runCatching { audioManager?.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) ?: 1 }.getOrDefault(1)
                                 if (vol == 0) {
                                     pause()
                                 }

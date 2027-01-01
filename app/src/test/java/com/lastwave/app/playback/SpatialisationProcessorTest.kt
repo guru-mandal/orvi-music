@@ -69,7 +69,7 @@ class SpatialisationProcessorTest {
         fun through(channels: Int): FloatArray {
             val buffer = ByteBuffer.allocateDirect(music.size * 4).order(ByteOrder.nativeOrder())
             buffer.asFloatBuffer().put(music)
-            SpatialStage { true }.process(buffer, channels, rate)
+            SpatialStage(enabled = { true }).process(buffer, channels, rate)
             return FloatArray(music.size).also { buffer.asFloatBuffer().get(it) }
         }
         assertThat(likeness(through(2))).isLessThan(likeness(music) - 0.1)
