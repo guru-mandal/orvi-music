@@ -689,6 +689,7 @@ class SettingsViewModel @Inject constructor(
     fun setThemeMode(mode: ThemeMode) = launchSettingsAction("update theme mode") { themeRepository.setThemeMode(mode) }
     fun setOrviMusicTheme(enabled: Boolean) = launchSettingsAction("update OrviMusic signature theme") { themeRepository.setOrviMusicTheme(enabled) }
     fun setDotMatrixTheme(enabled: Boolean) = launchSettingsAction("update OrviMusic Dot Matrix theme") { themeRepository.setDotMatrixTheme(enabled) }
+    fun setOrviTuneTheme(enabled: Boolean) = launchSettingsAction("update OrviTune Studio theme") { themeRepository.setOrviTuneTheme(enabled) }
     fun setAppIcon(icon: AppIcon) = launchSettingsAction("update app icon") { themeRepository.setAppIcon(icon) }
     fun setAmoled(enabled: Boolean) = launchSettingsAction("update AMOLED mode") { themeRepository.setAmoled(enabled) }
     fun setLegacyColors(enabled: Boolean) = launchSettingsAction("update legacy colors") { themeRepository.setLegacyColors(enabled) }

@@ -504,6 +504,108 @@ object Md3SchemeBuilder {
         )
     }
 
+    /**
+     * OrviTune Studio Dark Scheme: warm carbon (#0C0A09 / #161210), Studio Gold (#F59E0B),
+     * Copper (#FB923C), and Hi-Res Emerald (#10B981).
+     */
+    fun buildOrviTuneDarkScheme(): ColorScheme {
+        val studioGold = Color(0xFFF59E0B)
+        val studioEmerald = Color(0xFF10B981)
+        val studioCopper = Color(0xFFFB923C)
+        val carbonBg = Color(0xFF0C0A09)
+        val carbonSurface = Color(0xFF161210)
+
+        return darkColorScheme(
+            primary = studioGold,
+            onPrimary = Color(0xFF1C1102),
+            primaryContainer = Color(0xFF3E2808),
+            onPrimaryContainer = Color(0xFFFEF3C7),
+
+            secondary = studioEmerald,
+            onSecondary = Color(0xFF032117),
+            secondaryContainer = Color(0xFF0B3A2C),
+            onSecondaryContainer = Color(0xFFD1FAE5),
+
+            tertiary = studioCopper,
+            onTertiary = Color(0xFF281103),
+            tertiaryContainer = Color(0xFF42210C),
+            onTertiaryContainer = Color(0xFFFFEDD5),
+
+            error = Color(0xFFFFB4AB),
+            errorContainer = Color(0xFF93000A),
+            onErrorContainer = Color(0xFFFFDAD6),
+            onError = Color(0xFF690005),
+
+            background = carbonBg,
+            onBackground = Color(0xFFFAF6F0),
+            surface = carbonSurface,
+            onSurface = Color(0xFFFAF6F0),
+            surfaceContainer = Color(0xFF1B1612),
+            surfaceContainerHigh = Color(0xFF241D17),
+            surfaceContainerHighest = Color(0xFF2F251E),
+            surfaceContainerLow = Color(0xFF110E0C),
+            surfaceContainerLowest = Color(0xFF080706),
+            surfaceVariant = Color(0xFF261F19),
+            onSurfaceVariant = Color(0xFFCDBFA8),
+
+            outline = Color(0xFF66533D),
+            outlineVariant = Color(0xFF382D22),
+
+            inverseSurface = Color(0xFFFAF6F0),
+            inverseOnSurface = carbonBg,
+            inversePrimary = Color(0xFFB45309),
+            scrim = Color.Black,
+        )
+    }
+
+    /**
+     * OrviTune Studio Light Scheme: warm ivory, deep amber (#B45309), and emerald (#047857).
+     */
+    fun buildOrviTuneLightScheme(): ColorScheme {
+        val carbonBg = Color(0xFF161210)
+        return lightColorScheme(
+            primary = Color(0xFFB45309),
+            onPrimary = Color.White,
+            primaryContainer = Color(0xFFFEF3C7),
+            onPrimaryContainer = Color(0xFF451A03),
+
+            secondary = Color(0xFF047857),
+            onSecondary = Color.White,
+            secondaryContainer = Color(0xFFD1FAE5),
+            onSecondaryContainer = Color(0xFF022C22),
+
+            tertiary = Color(0xFFC2410C),
+            onTertiary = Color.White,
+            tertiaryContainer = Color(0xFFFFEDD5),
+            onTertiaryContainer = Color(0xFF431407),
+
+            error = Color(0xFFBA1A1A),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF410002),
+            onError = Color.White,
+
+            background = Color(0xFFFFFBF5),
+            onBackground = carbonBg,
+            surface = Color(0xFFFFFBF5),
+            onSurface = carbonBg,
+            surfaceContainer = Color(0xFFF5EFE6),
+            surfaceContainerHigh = Color(0xFFECE4D8),
+            surfaceContainerHighest = Color(0xFFE3D9CA),
+            surfaceContainerLow = Color(0xFFFAF5EE),
+            surfaceContainerLowest = Color.White,
+            surfaceVariant = Color(0xFFECE4D8),
+            onSurfaceVariant = Color(0xFF574A3A),
+
+            outline = Color(0xFF8C7A62),
+            outlineVariant = Color(0xFFD8CCB9),
+
+            inverseSurface = carbonBg,
+            inverseOnSurface = Color(0xFFFAF6F0),
+            inversePrimary = Color(0xFFF59E0B),
+            scrim = Color.Black,
+        )
+    }
+
     internal fun contrast(a: Color, b: Color): Double {
         val la = a.luminance() + 0.05
         val lb = b.luminance() + 0.05

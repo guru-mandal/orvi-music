@@ -376,8 +376,10 @@ internal fun TransportRow(
     // The player background can be dark even while the app uses a light surface scheme.
     val isSignature = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current && !ios
     val isDotMatrix = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current && !ios
+    val isOrviTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current && !ios
     val sideContainer = when {
         ios -> Color.Transparent
+        isOrviTune -> Color(0xFF1A1410).copy(alpha = 0.94f)
         isDotMatrix -> Color(0xFF0D0D10).copy(alpha = 0.94f)
         isSignature -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
         else -> liquidGlassContainerColor(
@@ -426,7 +428,7 @@ internal fun TransportRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
         LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(CircleShape, if (isSignature || isDotMatrix) false else LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = prevInteraction),
+            glassModifier = Modifier.liquidGlassChrome(CircleShape, if (isSignature || isDotMatrix || isOrviTune) false else LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = prevInteraction),
             onClick = hapticClick {
                 scope.launch {
                     prevNudge.snapTo(-10f)
@@ -438,6 +440,7 @@ internal fun TransportRow(
             shape = CircleShape,
             color = sideContainer,
             contentColor = when {
+                isOrviTune -> Color(0xFFF59E0B)
                 isDotMatrix -> Color.White
                 isSignature -> Color(0xFFFF2E5B)
                 else -> sideContent
@@ -448,6 +451,7 @@ internal fun TransportRow(
                 .size(sideSize)
                 .then(
                     when {
+                        isOrviTune -> Modifier.border(1.4.dp, Color(0xFFF59E0B).copy(alpha = 0.72f), CircleShape)
                         isDotMatrix -> Modifier.border(1.2.dp, Color(0xFF2B2B33), CircleShape)
                         isSignature -> Modifier.border(1.6.dp, Color(0xFFFF2E5B), CircleShape)
                         else -> Modifier
@@ -465,6 +469,7 @@ internal fun TransportRow(
                     textContext.getString(R.string.desc_previous),
                     Modifier.size(if (ios) 44.dp else if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = prevNudge.value },
                     tint = when {
+                        isOrviTune -> Color(0xFFF59E0B)
                         isDotMatrix -> Color.White
                         isSignature -> Color(0xFFFF2E5B)
                         else -> sideContent
@@ -493,11 +498,15 @@ internal fun TransportRow(
                 listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE)),
             )
         }
-        // Strictly apply only the active theme: Signature, Dot Matrix, or pure Liquid Glass.
+        val orviTuneRing = remember {
+            Brush.horizontalGradient(listOf(Color(0xFFF59E0B), Color(0xFF10B981)))
+        }
+        // Strictly apply only the active theme: Signature, Dot Matrix, OrviTune, or pure Liquid Glass.
         val useOrviCyberPlay = isSignature
         val useDotMatrixPlay = isDotMatrix
+        val useOrviTunePlay = isOrviTune
         LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(pillShape, if (useOrviCyberPlay || useDotMatrixPlay) false else LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls, interactionSource = playInteraction),
+            glassModifier = Modifier.liquidGlassChrome(pillShape, if (useOrviCyberPlay || useDotMatrixPlay || useOrviTunePlay) false else LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls, interactionSource = playInteraction),
             onClick = hapticClick(if (state.isPlaying) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn) {
                 scope.launch {
                     playPulse.snapTo(1.07f)
@@ -509,12 +518,14 @@ internal fun TransportRow(
             shape = pillShape,
             color = when {
                 ios -> Color.Transparent
+                useOrviTunePlay -> Color(0xFFF59E0B)
                 useDotMatrixPlay -> Color(0xFFD71921)
                 useOrviCyberPlay -> Color(0xFF0B0816).copy(alpha = 0.92f)
                 else -> liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.primary)
             },
             contentColor = when {
                 ios -> playerForeground
+                useOrviTunePlay -> Color(0xFF1C1102)
                 useDotMatrixPlay -> Color.White
                 useOrviCyberPlay -> Color(0xFFE9D5FF)
                 isPillGlassActive -> if (isTranslucent) playerForeground else MaterialTheme.colorScheme.primary
@@ -528,6 +539,7 @@ internal fun TransportRow(
                 .height(if (isTranslucent) 56.dp else 60.dp)
                 .then(
                     when {
+                        useOrviTunePlay -> Modifier.border(1.6.dp, orviTuneRing, pillShape)
                         useDotMatrixPlay -> Modifier.border(1.4.dp, Color(0xFFFF2E37), pillShape)
                         useOrviCyberPlay -> Modifier.border(1.9.dp, orviCyberRing, pillShape)
                         else -> Modifier
@@ -572,7 +584,7 @@ internal fun TransportRow(
             }
         }
         LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(CircleShape, if (isSignature || isDotMatrix) false else LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = nextInteraction),
+            glassModifier = Modifier.liquidGlassChrome(CircleShape, if (isSignature || isDotMatrix || isOrviTune) false else LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = nextInteraction),
             onClick = hapticClick {
                 scope.launch {
                     nextNudge.snapTo(10f)
@@ -584,6 +596,7 @@ internal fun TransportRow(
             shape = CircleShape,
             color = sideContainer,
             contentColor = when {
+                isOrviTune -> Color(0xFF10B981)
                 isDotMatrix -> Color.White
                 isSignature -> Color(0xFF22D3EE)
                 else -> sideContent
@@ -594,6 +607,7 @@ internal fun TransportRow(
                 .size(sideSize)
                 .then(
                     when {
+                        isOrviTune -> Modifier.border(1.4.dp, Color(0xFF10B981).copy(alpha = 0.72f), CircleShape)
                         isDotMatrix -> Modifier.border(1.2.dp, Color(0xFF2B2B33), CircleShape)
                         isSignature -> Modifier.border(1.6.dp, Color(0xFF22D3EE), CircleShape)
                         else -> Modifier
@@ -611,6 +625,7 @@ internal fun TransportRow(
                     textContext.getString(R.string.desc_next),
                     Modifier.size(if (ios) 44.dp else if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = nextNudge.value },
                     tint = when {
+                        isOrviTune -> Color(0xFF10B981)
                         isDotMatrix -> Color.White
                         isSignature -> Color(0xFF22D3EE)
                         else -> sideContent
@@ -761,6 +776,8 @@ internal fun PlayerUtilityControls(
         ) {
             val isSignatureUtil = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current && !ios
             val isDotMatrixUtil = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current && !ios
+            val isOrviTuneUtil = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current && !ios
+            val customTile = isSignatureUtil || isDotMatrixUtil || isOrviTuneUtil
             val tileShape = SkinCornerShape(14.dp)
             PlayerModeButton(
                 active = state.shuffleEnabled,
@@ -768,27 +785,34 @@ internal fun PlayerUtilityControls(
                 icon = Icons.Rounded.Shuffle,
                 onClick = player::toggleShuffle,
                 background = when {
+                    isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)
                     isDotMatrixUtil -> Color(0xFF0D0D10).copy(alpha = 0.94f)
                     isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
                     else -> segmentColor
                 },
                 foreground = when {
+                    isOrviTuneUtil -> Color(0xFFF59E0B)
                     isDotMatrixUtil -> if (state.shuffleEnabled) Color(0xFFD71921) else Color.White
                     isSignatureUtil -> Color(0xFF22D3EE)
                     else -> pillForeground
                 },
-                shape = if (isSignatureUtil || isDotMatrixUtil) tileShape else SkinCornerShape(
+                shape = if (customTile) tileShape else SkinCornerShape(
                     topStart = CornerSize(50), bottomStart = CornerSize(50),
                     topEnd = CornerSize(8.dp), bottomEnd = CornerSize(8.dp),
                 ),
                 iconSize = iconSize,
-                useGlass = if (isSignatureUtil || isDotMatrixUtil) false else glass,
+                useGlass = if (customTile) false else glass,
                 isTranslucent = translucent,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
                     .then(
                         when {
+                            isOrviTuneUtil -> Modifier.border(
+                                if (state.shuffleEnabled) 1.5.dp else 1.1.dp,
+                                Color(0xFFF59E0B).copy(alpha = if (state.shuffleEnabled) 1f else 0.55f),
+                                tileShape,
+                            )
                             isDotMatrixUtil -> Modifier.border(
                                 if (state.shuffleEnabled) 1.4.dp else 1.1.dp,
                                 if (state.shuffleEnabled) Color(0xFFD71921) else Color(0xFF2B2B33),
@@ -822,24 +846,31 @@ internal fun PlayerUtilityControls(
                 icon = if (isCustomAudio) Icons.Rounded.Tune else Icons.Rounded.VolumeUp,
                 onClick = onOpenAudioControls,
                 background = when {
+                    isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)
                     isDotMatrixUtil -> Color(0xFF0D0D10).copy(alpha = 0.94f)
                     isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
                     else -> segmentColor
                 },
                 foreground = when {
+                    isOrviTuneUtil -> Color(0xFF10B981)
                     isDotMatrixUtil -> if (isCustomAudio) Color(0xFFD71921) else Color.White
                     isSignatureUtil -> Color(0xFFC084FC)
                     else -> pillForeground
                 },
-                shape = if (isSignatureUtil || isDotMatrixUtil) tileShape else SkinCornerShape(8.dp),
+                shape = if (customTile) tileShape else SkinCornerShape(8.dp),
                 iconSize = iconSize,
-                useGlass = if (isSignatureUtil || isDotMatrixUtil) false else glass,
+                useGlass = if (customTile) false else glass,
                 isTranslucent = translucent,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
                     .then(
                         when {
+                            isOrviTuneUtil -> Modifier.border(
+                                if (isCustomAudio) 1.5.dp else 1.1.dp,
+                                Color(0xFF10B981).copy(alpha = if (isCustomAudio) 1f else 0.55f),
+                                tileShape,
+                            )
                             isDotMatrixUtil -> Modifier.border(
                                 if (isCustomAudio) 1.4.dp else 1.1.dp,
                                 if (isCustomAudio) Color(0xFFD71921) else Color(0xFF2B2B33),
@@ -865,27 +896,34 @@ internal fun PlayerUtilityControls(
                 icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
                 onClick = player::cycleRepeatMode,
                 background = when {
+                    isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)
                     isDotMatrixUtil -> Color(0xFF0D0D10).copy(alpha = 0.94f)
                     isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
                     else -> segmentColor
                 },
                 foreground = when {
+                    isOrviTuneUtil -> Color(0xFFFB923C)
                     isDotMatrixUtil -> if (state.repeatMode != Player.REPEAT_MODE_OFF) Color(0xFFD71921) else Color.White
                     isSignatureUtil -> Color(0xFFFF2E5B)
                     else -> pillForeground
                 },
-                shape = if (isSignatureUtil || isDotMatrixUtil) tileShape else SkinCornerShape(
+                shape = if (customTile) tileShape else SkinCornerShape(
                     topStart = CornerSize(8.dp), bottomStart = CornerSize(8.dp),
                     topEnd = CornerSize(50), bottomEnd = CornerSize(50),
                 ),
                 iconSize = iconSize,
-                useGlass = if (isSignatureUtil || isDotMatrixUtil) false else glass,
+                useGlass = if (customTile) false else glass,
                 isTranslucent = translucent,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
                     .then(
                         when {
+                            isOrviTuneUtil -> Modifier.border(
+                                if (state.repeatMode != Player.REPEAT_MODE_OFF) 1.5.dp else 1.1.dp,
+                                Color(0xFFFB923C).copy(alpha = if (state.repeatMode != Player.REPEAT_MODE_OFF) 1f else 0.55f),
+                                tileShape,
+                            )
                             isDotMatrixUtil -> Modifier.border(
                                 if (state.repeatMode != Player.REPEAT_MODE_OFF) 1.4.dp else 1.1.dp,
                                 if (state.repeatMode != Player.REPEAT_MODE_OFF) Color(0xFFD71921) else Color(0xFF2B2B33),

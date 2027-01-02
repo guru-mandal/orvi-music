@@ -459,7 +459,9 @@ internal fun PlayerProgressSlider(
     val dragged by interactionSource.collectIsDraggedAsState()
     val isSignature = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
     val isDotMatrix = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
+    val isOrviTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
     val primary = when {
+        isOrviTune -> Color(0xFFF59E0B)
         isDotMatrix -> Color(0xFFD71921)
         isSignature -> Color(0xFFA855F7)
         playerForeground.luminance() < 0.5f -> MaterialTheme.colorScheme.primary
@@ -474,6 +476,7 @@ internal fun PlayerProgressSlider(
     val fraction = ((current - valueRange.start) / range).coerceIn(0f, 1f)
     val thumbColor = when {
         !enabled -> playerForeground.copy(alpha = 0.34f)
+        isOrviTune -> Color(0xFF10B981)
         isDotMatrix -> Color(0xFFD71921)
         isSignature -> Color(0xFF22D3EE)
         else -> primary

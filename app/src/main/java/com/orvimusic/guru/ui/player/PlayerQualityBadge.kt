@@ -459,15 +459,23 @@ internal fun AppleMusicQualityBadge(
     val mix = mixState.value
     val isSignature = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
     val isDotMatrix = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
+    val isOrviTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
     val orviCyberBadge = isSignature && !ios && !isMixActive && !isFadeActive && mix < 0.05f
     val dotMatrixBadge = isDotMatrix && !ios && !isMixActive && !isFadeActive && mix < 0.05f
+    val orviTuneBadge = isOrviTune && !ios && !isMixActive && !isFadeActive && mix < 0.05f
     val orviGradientBrush = remember {
         Brush.horizontalGradient(
             listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE)),
         )
     }
+    val orviTuneGradientBrush = remember {
+        Brush.horizontalGradient(
+            listOf(Color(0xFFF59E0B), Color(0xFF10B981)),
+        )
+    }
     val capsuleColor = lerp(
         when {
+            orviTuneBadge && !lightCapsule -> Color(0xFF1A1410).copy(alpha = 0.94f)
             dotMatrixBadge && !lightCapsule -> Color(0xFF0D0D10).copy(alpha = 0.94f)
             orviCyberBadge && !lightCapsule -> Color(0xFF0F0B1E).copy(alpha = 0.90f)
             else -> baseCapsuleColor
@@ -506,7 +514,11 @@ internal fun AppleMusicQualityBadge(
         if (it.fontSize.isSpecified) it.copy(fontSize = it.fontSize * (1f + 0.09f * mix)) else it
     }
 
-    val badgeShape = if (ios && !isMixActive) RoundedCornerShape(6.dp) else CircleShape
+    val badgeShape = when {
+        dotMatrixBadge -> RoundedCornerShape(6.dp)
+        ios && !isMixActive -> RoundedCornerShape(6.dp)
+        else -> CircleShape
+    }
     Box(
         modifier = modifier.fillMaxWidth(),
         contentAlignment = Alignment.Center,
@@ -526,6 +538,7 @@ internal fun AppleMusicQualityBadge(
                 .then(
                     when {
                         neonPhase != null -> Modifier.autoMixNeonBorder(neonPhase) { mixState.value }
+                        orviTuneBadge -> Modifier.border(width = 1.4.dp, brush = orviTuneGradientBrush, shape = badgeShape)
                         dotMatrixBadge -> Modifier.border(width = 1.2.dp, color = Color(0xFF2B2B33), shape = badgeShape)
                         orviCyberBadge -> Modifier.border(width = 1.4.dp, brush = orviGradientBrush, shape = badgeShape)
                         else -> Modifier
@@ -550,20 +563,28 @@ internal fun AppleMusicQualityBadge(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
-            if (dotMatrixBadge) {
-                OrviBadgeEqualizer(isPlaying = state.isPlaying, dotMatrix = true)
-                Spacer(Modifier.width(6.dp))
-            } else if (orviCyberBadge) {
-                OrviBadgeEqualizer(isPlaying = state.isPlaying, dotMatrix = false)
-                Spacer(Modifier.width(6.dp))
-            } else {
-                Icon(
-                    imageVector = badgeIcon,
-                    contentDescription = null,
-                    tint = tintColor,
-                    modifier = Modifier.size(androidx.compose.ui.unit.lerp(if (ios) 12.dp else 13.dp, 15.dp, mix)),
-                )
-                Spacer(Modifier.width(androidx.compose.ui.unit.lerp(4.dp, 5.dp, mix)))
+            when {
+                orviTuneBadge -> {
+                    OrviTuneVuBadgeMeter(isPlaying = state.isPlaying)
+                    Spacer(Modifier.width(6.dp))
+                }
+                dotMatrixBadge -> {
+                    DotMatrixBadgeGrid(isPlaying = state.isPlaying)
+                    Spacer(Modifier.width(6.dp))
+                }
+                orviCyberBadge -> {
+                    OrviBadgeEqualizer(isPlaying = state.isPlaying, dotMatrix = false)
+                    Spacer(Modifier.width(6.dp))
+                }
+                else -> {
+                    Icon(
+                        imageVector = badgeIcon,
+                        contentDescription = null,
+                        tint = tintColor,
+                        modifier = Modifier.size(androidx.compose.ui.unit.lerp(if (ios) 12.dp else 13.dp, 15.dp, mix)),
+                    )
+                    Spacer(Modifier.width(androidx.compose.ui.unit.lerp(4.dp, 5.dp, mix)))
+                }
             }
             val fullText = when {
                 isMixActive || isFadeActive || switch != null -> displayTitle
@@ -578,10 +599,15 @@ internal fun AppleMusicQualityBadge(
                     text = label,
                     style = badgeTextStyle.copy(
                         fontSize = if (ios && !isMixActive) 10.5.sp else badgeTextStyle.fontSize,
+                        fontFamily = if (dotMatrixBadge) androidx.compose.ui.text.font.FontFamily.Monospace else badgeTextStyle.fontFamily,
                         fontWeight = FontWeight(androidx.compose.ui.util.lerp(if (ios) 600 else 700, 900, mix)),
-                        letterSpacing = if (ios && !isMixActive) 0.3.sp else 0.4.sp,
+                        letterSpacing = if (dotMatrixBadge) 0.8.sp else if (ios && !isMixActive) 0.3.sp else 0.4.sp,
                     ),
-                    color = tintColor,
+                    color = when {
+                        orviTuneBadge && !lightCapsule -> Color(0xFFFEF3C7)
+                        dotMatrixBadge && !lightCapsule -> Color.White
+                        else -> tintColor
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -627,6 +653,61 @@ private fun Modifier.autoMixNeonBorder(
             style = androidx.compose.ui.graphics.drawscope.Stroke(stroke),
         )
     }
+
+@Composable
+private fun DotMatrixBadgeGrid(isPlaying: Boolean) {
+    val transition = if (isPlaying) rememberInfiniteTransition(label = "DotMatrixLed") else null
+    val p0 = transition?.animateFloat(0.2f, 1f, infiniteRepeatable(tween(420), RepeatMode.Reverse), label = "d0")
+    val p1 = transition?.animateFloat(1f, 0.3f, infiniteRepeatable(tween(340), RepeatMode.Reverse), label = "d1")
+    val p2 = transition?.animateFloat(0.4f, 1f, infiniteRepeatable(tween(480), RepeatMode.Reverse), label = "d2")
+    Canvas(modifier = Modifier.size(width = 13.dp, height = 12.dp)) {
+        val levels = listOf(p0?.value ?: 0.65f, p1?.value ?: 1f, p2?.value ?: 0.5f)
+        val dotRadius = 1.4.dp.toPx()
+        val colStep = (size.width - dotRadius * 2f) / 2f
+        val rowStep = (size.height - dotRadius * 2f) / 2f
+        for (c in 0..2) {
+            val activeRows = (levels[c] * 3f).toInt().coerceIn(1, 3)
+            for (r in 0..2) {
+                val fromBottom = 2 - r
+                val lit = fromBottom < activeRows
+                val isPeak = fromBottom == 2 && lit
+                drawCircle(
+                    color = when {
+                        isPeak -> Color(0xFFD71921)
+                        lit -> Color.White
+                        else -> Color(0xFF2B2B33)
+                    },
+                    radius = dotRadius,
+                    center = Offset(dotRadius + c * colStep, dotRadius + r * rowStep),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OrviTuneVuBadgeMeter(isPlaying: Boolean) {
+    val transition = if (isPlaying) rememberInfiniteTransition(label = "OrviTuneVu") else null
+    val b0 = transition?.animateFloat(0.35f, 1f, infiniteRepeatable(tween(390), RepeatMode.Reverse), label = "v0")
+    val b1 = transition?.animateFloat(0.95f, 0.35f, infiniteRepeatable(tween(310), RepeatMode.Reverse), label = "v1")
+    val b2 = transition?.animateFloat(0.45f, 1f, infiniteRepeatable(tween(440), RepeatMode.Reverse), label = "v2")
+    val b3 = transition?.animateFloat(0.85f, 0.3f, infiniteRepeatable(tween(360), RepeatMode.Reverse), label = "v3")
+    val colors = remember { listOf(Color(0xFFF59E0B), Color(0xFFFB923C), Color(0xFFFBBF24), Color(0xFF10B981)) }
+    Canvas(modifier = Modifier.size(width = 14.dp, height = 13.dp)) {
+        val bw = 2.1.dp.toPx()
+        val gap = (size.width - bw * 4f) / 3f
+        val fracs = listOf(b0?.value ?: 0.5f, b1?.value ?: 0.9f, b2?.value ?: 0.65f, b3?.value ?: 0.45f)
+        fracs.forEachIndexed { i, f ->
+            val bh = (size.height * f).coerceAtLeast(bw)
+            drawRoundRect(
+                color = colors[i],
+                topLeft = Offset(i * (bw + gap), size.height - bh),
+                size = Size(bw, bh),
+                cornerRadius = CornerRadius(bw / 2f),
+            )
+        }
+    }
+}
 
 @Composable
 private fun OrviBadgeEqualizer(isPlaying: Boolean, dotMatrix: Boolean = false) {

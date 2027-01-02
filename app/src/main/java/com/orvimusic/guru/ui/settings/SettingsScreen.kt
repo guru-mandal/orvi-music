@@ -1997,7 +1997,7 @@ fun SettingsScreen(
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.settings_section_appearance))
-                    SettingsGroup(rowCount = 14) { index, position ->
+                    SettingsGroup(rowCount = 15) { index, position ->
                         when (index) {
                             0 -> SkinLocked("themeMode", card = false) { ThemeModeSelectorCard(
                                 currentThemeMode = theme?.themeMode ?: ThemeMode.SYSTEM,
@@ -2044,7 +2044,18 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.dot_matrix_theme"),
                             ) }
-                            5 -> SkinLocked("pureBlack") { SettingsToggleCard(
+                            5 -> SkinLocked("orviTuneTheme") { SettingsToggleCard(
+                                icon = Icons.Rounded.Tune,
+                                iconContainer = Color(0xFF3E2808),
+                                iconTint = Color(0xFFF59E0B),
+                                title = "OrviTune Studio (Pro)",
+                                subtitle = "Warm carbon, Studio Gold (#F59E0B) & Hi-Res Emerald (#10B981)",
+                                checked = theme?.isOrviTuneTheme ?: false,
+                                onCheckedChange = viewModel::setOrviTuneTheme,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "appearance.orvitune_theme"),
+                            ) }
+                            6 -> SkinLocked("pureBlack") { SettingsToggleCard(
                                 icon = Icons.Rounded.Contrast,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -2056,26 +2067,23 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.amoled"),
                             ) }
-                            6 -> SkinLocked("colorMode") { SettingsToggleCard(
+                            7 -> SkinLocked("colorMode") { SettingsToggleCard(
                                 icon = Icons.Rounded.Wallpaper,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_dynamic_color),
                                 subtitle = stringResource(R.string.settings_dynamic_color_sub),
-                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isOrviMusicTheme ?: false) && !(theme?.isDotMatrixTheme ?: false),
+                                checked = theme?.mode == AccentMode.DYNAMIC && !(theme?.isOrviMusicTheme ?: false) && !(theme?.isDotMatrixTheme ?: false) && !(theme?.isOrviTuneTheme ?: false),
                                 onCheckedChange = { enabled ->
-                                    if (enabled && (theme?.isOrviMusicTheme == true)) {
-                                        viewModel.setOrviMusicTheme(false)
-                                    }
-                                    if (enabled && (theme?.isDotMatrixTheme == true)) {
-                                        viewModel.setDotMatrixTheme(false)
-                                    }
+                                    if (enabled && (theme?.isOrviMusicTheme == true)) viewModel.setOrviMusicTheme(false)
+                                    if (enabled && (theme?.isDotMatrixTheme == true)) viewModel.setDotMatrixTheme(false)
+                                    if (enabled && (theme?.isOrviTuneTheme == true)) viewModel.setOrviTuneTheme(false)
                                     viewModel.setAccentMode(if (enabled) AccentMode.DYNAMIC else AccentMode.MANUAL)
                                 },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.dynamic_color"),
                             ) }
-                            7 -> SkinLocked("glass") { SettingsToggleCard(
+                            8 -> SkinLocked("glass") { SettingsToggleCard(
                                 icon = Icons.Rounded.BubbleChart,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2086,7 +2094,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.liquid_glass"),
                             ) }
-                            8 -> SettingsToggleCard(
+                            9 -> SettingsToggleCard(
                                 icon = Icons.Rounded.Bolt,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -2097,7 +2105,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = highlightedSettingId == "appearance.performance_mode",
                             )
-                            9 -> SkinLocked("floatingNavBar") { SettingsToggleCard(
+                            10 -> SkinLocked("floatingNavBar") { SettingsToggleCard(
                                 icon = Icons.Rounded.Apps,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -2108,7 +2116,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.md3_nav_bar"),
                             ) }
-                            10 -> SkinLocked("liquidTabs") { SettingsToggleCard(
+                            11 -> SkinLocked("liquidTabs") { SettingsToggleCard(
                                 icon = Icons.Rounded.ViewCarousel,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2119,7 +2127,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.liquid_tabs_nav_bar"),
                             ) }
-                            11 -> SkinLocked("hideNavTabs") { SettingsToggleCard(
+                            12 -> SkinLocked("hideNavTabs") { SettingsToggleCard(
                                 icon = Icons.Rounded.VisibilityOff,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -2130,13 +2138,13 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.hide_nav_tabs"),
                             ) }
-                            12 -> SkinLocked("appFont", card = false) { AppFontSelectorCard(
+                            13 -> SkinLocked("appFont", card = false) { AppFontSelectorCard(
                                 currentFont = misc.appFont,
                                 onSelectFont = viewModel::setAppFont,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.app_font"),
                             ) }
-                            13 -> HapticFeedbackSetting(
+                            14 -> HapticFeedbackSetting(
                                 theme?.uiHaptics ?: true, viewModel::setUiHaptics, position,
                                 highlightedSettingId == "appearance.ui_haptics",
                             )

@@ -41,6 +41,7 @@ import com.orvimusic.guru.ui.theme.LiquidGlassPreset
 import com.orvimusic.guru.ui.theme.LocalDotMatrixTheme
 import com.orvimusic.guru.ui.theme.LocalLiquidGlass
 import com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme
+import com.orvimusic.guru.ui.theme.LocalOrviTuneTheme
 import com.orvimusic.guru.ui.theme.liquidGlassChrome
 import com.orvimusic.guru.ui.theme.liquidGlassContainerColor
 import kotlinx.coroutines.flow.StateFlow
@@ -101,6 +102,7 @@ internal fun BestPartButton(
         val foreground = LocalPlayerForeground.current
         val isSignature = LocalOrviSignatureTheme.current && !com.orvimusic.guru.ui.theme.LocalIosTheme.current
         val isDotMatrix = LocalDotMatrixTheme.current && !com.orvimusic.guru.ui.theme.LocalIosTheme.current
+        val isOrviTune = LocalOrviTuneTheme.current && !com.orvimusic.guru.ui.theme.LocalIosTheme.current
         Row(
             modifier = Modifier
                 .heightIn(min = if (compact) 44.dp else 48.dp)
@@ -110,6 +112,13 @@ internal fun BestPartButton(
                 .clip(CircleShape)
                 .then(
                     when {
+                        isOrviTune -> Modifier
+                            .background(Color(0xFF1A1410).copy(alpha = 0.94f))
+                            .border(
+                                width = 1.2.dp,
+                                brush = Brush.horizontalGradient(listOf(Color(0xFFF59E0B), Color(0xFF10B981))),
+                                shape = CircleShape,
+                            )
                         isDotMatrix -> Modifier
                             .background(Color(0xFF0D0D10).copy(alpha = 0.92f))
                             .border(1.2.dp, Color(0xFF2B2B33), CircleShape)
@@ -133,6 +142,7 @@ internal fun BestPartButton(
                 Icons.Rounded.MusicNote,
                 contentDescription = null,
                 tint = when {
+                    isOrviTune -> Color(0xFFF59E0B)
                     isDotMatrix -> Color(0xFFD71921)
                     isSignature -> Color(0xFFFF2E5B)
                     else -> foreground
@@ -142,7 +152,7 @@ internal fun BestPartButton(
             Text(
                 stringResource(R.string.player_best_part),
                 style = MaterialTheme.typography.labelLarge,
-                color = if (isSignature || isDotMatrix) Color.White else foreground,
+                color = if (isSignature || isDotMatrix || isOrviTune) Color.White else foreground,
                 maxLines = 1,
             )
         }

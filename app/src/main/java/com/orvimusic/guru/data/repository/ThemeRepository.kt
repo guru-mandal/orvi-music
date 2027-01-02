@@ -75,6 +75,8 @@ data class ThemeUiState(
     val isOrviMusicTheme: Boolean = false,
     /** Classic Orvi Music Dot-Matrix theme (#000000 & #D71921). */
     val isDotMatrixTheme: Boolean = false,
+    /** OrviTune Studio theme (#0C0A09 carbon, #F59E0B gold & #10B981 emerald). */
+    val isOrviTuneTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
     val iosTheme: Boolean = false,
@@ -254,6 +256,7 @@ class ThemeRepository @Inject constructor(
     private data class PaletteKey(
         val mode: AccentMode, val accent: String, val wallpaper: String?, val cover: String?,
         val amoled: Boolean, val glass: Boolean, val signature: Boolean, val dotMatrix: Boolean,
+        val orviTune: Boolean,
     )
     private var lastPalette: Pair<PaletteKey, Pair<ColorScheme, ColorScheme>>? = null
 
@@ -267,19 +270,23 @@ class ThemeRepository @Inject constructor(
             listOf(it.dynamicNowPlayingEnabled, it.useCustomFont, it.appFont, it.useBoldFont)
         },
     ) { prefs: ThemePrefs, dynamic: String?, nowPlaying: ArtworkAccent?, misc: MiscSettings ->
-        val isDotMatrix = prefs.dotMatrixTheme
-        val isOrviMusic = prefs.orviMusicTheme && !isDotMatrix
-        val isGlass = prefs.liquidGlass && !isDotMatrix && !isOrviMusic
+        val isOrviTune = prefs.orviTuneTheme
+        val isDotMatrix = prefs.dotMatrixTheme && !isOrviTune
+        val isOrviMusic = prefs.orviMusicTheme && !isDotMatrix && !isOrviTune
+        val isGlass = prefs.liquidGlass && !isDotMatrix && !isOrviMusic && !isOrviTune
         val isAmoled = prefs.amoled || isDotMatrix
         val useLegacy = true
-        val nowPlayingActive = misc.dynamicNowPlayingEnabled && nowPlaying != null && !isOrviMusic && !isDotMatrix
+        val nowPlayingActive = misc.dynamicNowPlayingEnabled && nowPlaying != null && !isOrviMusic && !isDotMatrix && !isOrviTune
         val key = PaletteKey(prefs.accentMode, prefs.accentColor, dynamic,
-            nowPlaying?.seed.takeIf { nowPlayingActive }, isAmoled, isGlass, isOrviMusic, isDotMatrix)
+            nowPlaying?.seed.takeIf { nowPlayingActive }, isAmoled, isGlass, isOrviMusic, isDotMatrix, isOrviTune)
         val (darkScheme, lightScheme) = lastPalette?.takeIf { it.first == key }?.second ?: run {
             // Real wallpaper Monet on S+. Built here (not only in OrviMusicTheme)
             // so widgets and the media notification use the same colors as the UI.
-            val systemDynamic = if (prefs.accentMode == AccentMode.DYNAMIC && !isOrviMusic && !isDotMatrix) systemDynamicSchemes(isAmoled, useLegacy) else null
+            val systemDynamic = if (prefs.accentMode == AccentMode.DYNAMIC && !isOrviMusic && !isDotMatrix && !isOrviTune) systemDynamicSchemes(isAmoled, useLegacy) else null
             val (baseDark, baseLight) = when {
+                isOrviTune -> {
+                    Md3SchemeBuilder.buildOrviTuneDarkScheme() to Md3SchemeBuilder.buildOrviTuneLightScheme()
+                }
                 isDotMatrix -> {
                     Md3SchemeBuilder.buildDotMatrixDarkScheme() to Md3SchemeBuilder.buildDotMatrixLightScheme()
                 }
@@ -327,6 +334,7 @@ class ThemeRepository @Inject constructor(
             amoled = isAmoled,
             mode = prefs.accentMode,
             accentColorHex = when {
+                isOrviTune -> "#F59E0B"
                 isDotMatrix -> "#D71921"
                 isOrviMusic -> "#A855F7"
                 else -> prefs.accentColor
@@ -346,6 +354,7 @@ class ThemeRepository @Inject constructor(
             isNowPlayingThemed = nowPlayingActive,
             isOrviMusicTheme = isOrviMusic,
             isDotMatrixTheme = isDotMatrix,
+            isOrviTuneTheme = isOrviTune,
             useLegacyColors = useLegacy,
             appIcon = prefs.appIcon,
         )
@@ -383,6 +392,8 @@ class ThemeRepository @Inject constructor(
     suspend fun setOrviMusicTheme(enabled: Boolean) = themePreferences.setOrviMusicTheme(enabled)
 
     suspend fun setDotMatrixTheme(enabled: Boolean) = themePreferences.setDotMatrixTheme(enabled)
+
+    suspend fun setOrviTuneTheme(enabled: Boolean) = themePreferences.setOrviTuneTheme(enabled)
 
     suspend fun setLegacyColors(enabled: Boolean) = themePreferences.setLegacyColors(enabled)
 

@@ -2362,7 +2362,9 @@ internal fun FullPlayer(
                                                 val lyricsContent = LocalPlayerButtonContent.current
                                                 val lyricsSig = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
                                                 val lyricsDot = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
+                                                val lyricsTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
                                                 val lyricsFg = when {
+                                                    lyricsTune -> Color(0xFFF59E0B)
                                                     lyricsDot -> Color.White
                                                     lyricsSig -> Color(0xFF22D3EE)
                                                     else -> (lyricsContent ?: playerForeground).copy(alpha = 0.90f)
@@ -2370,7 +2372,7 @@ internal fun FullPlayer(
                                                 LiquidGlassSurface(
                                                     glassModifier = Modifier.liquidGlassChrome(
                                                         CircleShape,
-                                                        if (lyricsSig || lyricsDot) false else LocalLiquidGlass.current,
+                                                        if (lyricsSig || lyricsDot || lyricsTune) false else LocalLiquidGlass.current,
                                                         LiquidGlassPreset.PlayerControls,
                                                         interactionSource = lyricsInteraction,
                                                     ),
@@ -2378,6 +2380,7 @@ internal fun FullPlayer(
                                                     interactionSource = lyricsInteraction,
                                                     shape = CircleShape,
                                                     color = when {
+                                                        lyricsTune -> Color(0xFF1A1410).copy(alpha = 0.94f)
                                                         lyricsDot -> Color(0xFF0D0D10).copy(alpha = 0.92f)
                                                         lyricsSig -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
                                                         else -> liquidGlassContainerColor(lyricsContainer ?: playerForeground.copy(alpha = 0.14f))
@@ -2389,6 +2392,7 @@ internal fun FullPlayer(
                                                         .size(46.dp)
                                                         .then(
                                                             when {
+                                                                lyricsTune -> Modifier.border(1.4.dp, Color(0xFFF59E0B).copy(alpha = 0.72f), CircleShape)
                                                                 lyricsDot -> Modifier.border(1.2.dp, Color(0xFF2B2B33), CircleShape)
                                                                 lyricsSig -> Modifier.border(1.5.dp, Color(0xFF22D3EE), CircleShape)
                                                                 else -> Modifier

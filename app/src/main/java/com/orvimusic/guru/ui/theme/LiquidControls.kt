@@ -248,6 +248,14 @@ internal fun ThemedSwitch(
     thumbContent: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
     colors: SwitchColors = when {
+        LocalOrviTuneTheme.current -> SwitchDefaults.colors(
+            checkedThumbColor = Color(0xFF1C1102),
+            checkedTrackColor = Color(0xFFF59E0B),
+            checkedBorderColor = Color(0xFF10B981).copy(alpha = 0.78f),
+            uncheckedThumbColor = if (LocalIsDarkTheme.current) Color(0xFFCDBFA8) else Color(0xFF574A3A),
+            uncheckedTrackColor = if (LocalIsDarkTheme.current) Color(0xFF1B1612) else Color(0xFFECE4D8),
+            uncheckedBorderColor = if (LocalIsDarkTheme.current) Color(0xFF66533D) else Color(0xFF8C7A62),
+        )
         LocalDotMatrixTheme.current -> SwitchDefaults.colors(
             checkedThumbColor = Color.White,
             checkedTrackColor = Color(0xFFD71921),

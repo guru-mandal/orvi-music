@@ -67,6 +67,8 @@ val LocalIsDarkTheme = staticCompositionLocalOf { true }
 val LocalOrviSignatureTheme = staticCompositionLocalOf { false }
 /** True exclusively when classic Orvi Dot-Matrix Theme is active (never mixed with Signature/Glass). */
 val LocalDotMatrixTheme = staticCompositionLocalOf { false }
+/** True exclusively when OrviTune Studio Theme is active (warm carbon, gold & emerald). */
+val LocalOrviTuneTheme = staticCompositionLocalOf { false }
 /** Shared composition local indicating whether bottom navigation tabs are hidden. */
 val LocalHideNavTabs = staticCompositionLocalOf { false }
 /** Selected custom app typeface (Settings > Appearance > App Font). */
@@ -138,9 +140,10 @@ private fun SkinnedTheme(themeState: ThemeUiState, skin: Skin?, scheme: SkinnedS
         } else {
             LocalIndication.current
         }
-        val isDotMatrixActive = themeState.isDotMatrixTheme && skin == null
-        val isSignatureActive = themeState.isOrviMusicTheme && !isDotMatrixActive && skin == null
-        val isGlassActive = policy.liveGlass && themeState.liquidGlass && !isDotMatrixActive && !isSignatureActive && skin?.theme?.glass != false
+        val isOrviTuneActive = themeState.isOrviTuneTheme && skin == null
+        val isDotMatrixActive = themeState.isDotMatrixTheme && !isOrviTuneActive && skin == null
+        val isSignatureActive = themeState.isOrviMusicTheme && !isDotMatrixActive && !isOrviTuneActive && skin == null
+        val isGlassActive = policy.liveGlass && themeState.liquidGlass && !isDotMatrixActive && !isSignatureActive && !isOrviTuneActive && skin?.theme?.glass != false
         CompositionLocalProvider(
             LocalIndication provides indication,
             LocalIosTheme provides themeState.iosTheme,
@@ -148,6 +151,7 @@ private fun SkinnedTheme(themeState: ThemeUiState, skin: Skin?, scheme: SkinnedS
             LocalRadioSurfaces provides scheme.tones,
             LocalOrviSignatureTheme provides isSignatureActive,
             LocalDotMatrixTheme provides isDotMatrixActive,
+            LocalOrviTuneTheme provides isOrviTuneActive,
             LocalLiquidGlass provides isGlassActive,
             LocalIsDarkTheme provides scheme.isDark,
             LocalSkin provides skin,

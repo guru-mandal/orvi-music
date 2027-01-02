@@ -433,7 +433,16 @@ internal fun orviMusicSwitchColors(): SwitchColors {
     val isDark = com.orvimusic.guru.ui.theme.LocalIsDarkTheme.current
     val isSignature = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
     val isDotMatrix = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
+    val isOrviTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
     return when {
+        isOrviTune -> SwitchDefaults.colors(
+            checkedThumbColor = Color(0xFF1C1102),
+            checkedTrackColor = Color(0xFFF59E0B),
+            checkedBorderColor = Color(0xFF10B981).copy(alpha = 0.78f),
+            uncheckedThumbColor = if (isDark) Color(0xFFCDBFA8) else Color(0xFF574A3A),
+            uncheckedTrackColor = if (isDark) Color(0xFF1B1612) else Color(0xFFECE4D8),
+            uncheckedBorderColor = if (isDark) Color(0xFF66533D) else Color(0xFF8C7A62),
+        )
         isDotMatrix -> SwitchDefaults.colors(
             checkedThumbColor = Color.White,
             checkedTrackColor = Color(0xFFD71921),
@@ -466,7 +475,15 @@ internal fun orviMusicSliderColors(): SliderColors {
     val isDark = com.orvimusic.guru.ui.theme.LocalIsDarkTheme.current
     val isSignature = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
     val isDotMatrix = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
+    val isOrviTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
     return when {
+        isOrviTune -> SliderDefaults.colors(
+            thumbColor = Color(0xFF10B981),
+            activeTrackColor = Color(0xFFF59E0B),
+            inactiveTrackColor = if (isDark) Color(0xFF2F251E) else Color(0xFFE3D9CA),
+            activeTickColor = Color(0xFF1C1102).copy(alpha = 0.65f),
+            inactiveTickColor = Color(0xFF66533D).copy(alpha = 0.5f),
+        )
         isDotMatrix -> SliderDefaults.colors(
             thumbColor = Color(0xFFD71921),
             activeTrackColor = Color(0xFFD71921),

@@ -62,6 +62,8 @@ data class ThemePrefs(
     val orviMusicTheme: Boolean = false,
     /** Classic Orvi Music Dot-Matrix (Nothing-OS inspired #000000 & #D71921) theme. */
     val dotMatrixTheme: Boolean = false,
+    /** OrviTune Studio Theme (#0C0A09 carbon, #F59E0B studio gold & #10B981 emerald). */
+    val orviTuneTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
     val iosTheme: Boolean = false,
@@ -90,6 +92,7 @@ class ThemePreferences @Inject constructor(
         val PREDICTIVE_BACK_BLUR = booleanPreferencesKey("lw_predictiveBackBlur")
         val ORVIMUSIC_THEME = booleanPreferencesKey("lw_orvimusic_theme")
         val DOT_MATRIX_THEME = booleanPreferencesKey("lw_dot_matrix_theme")
+        val ORVITUNE_THEME = booleanPreferencesKey("lw_orvitune_theme")
         val USE_LEGACY_COLORS = booleanPreferencesKey("lw_useLegacyColors")
         val APP_ICON = stringPreferencesKey("lw_app_icon")
         val SAVED_ACCENT_PRESETS = stringPreferencesKey("lw_saved_accent_presets")
@@ -115,6 +118,7 @@ class ThemePreferences @Inject constructor(
                 predictiveBackBlur = p.readSafely(Keys.PREDICTIVE_BACK_BLUR) ?: false,
                 orviMusicTheme = p.readSafely(Keys.ORVIMUSIC_THEME) ?: false,
                 dotMatrixTheme = p.readSafely(Keys.DOT_MATRIX_THEME) ?: false,
+                orviTuneTheme = p.readSafely(Keys.ORVITUNE_THEME) ?: false,
                 useLegacyColors = true,
                 appIcon = AppIcon.fromId(p.readSafely(Keys.APP_ICON)),
                 savedAccentPresets = runCatching {
@@ -136,6 +140,7 @@ class ThemePreferences @Inject constructor(
             it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
             it[Keys.ORVIMUSIC_THEME] = false
             it[Keys.DOT_MATRIX_THEME] = false
+            it[Keys.ORVITUNE_THEME] = false
         }
     }
 
@@ -171,6 +176,7 @@ class ThemePreferences @Inject constructor(
             if (mode == AccentMode.DYNAMIC || mode == AccentMode.MONOCHROME) {
                 it[Keys.ORVIMUSIC_THEME] = false
                 it[Keys.DOT_MATRIX_THEME] = false
+                it[Keys.ORVITUNE_THEME] = false
             }
         }
     }
@@ -189,6 +195,7 @@ class ThemePreferences @Inject constructor(
             if (enabled) {
                 it[Keys.ORVIMUSIC_THEME] = false
                 it[Keys.DOT_MATRIX_THEME] = false
+                it[Keys.ORVITUNE_THEME] = false
             }
         }
     }
@@ -197,9 +204,10 @@ class ThemePreferences @Inject constructor(
         dataStore.edit {
             it[Keys.LIQUID_GLASS] = enabled
             if (enabled) {
-                // Keep themes strictly separate: Liquid Glass turns off Signature & Dot Matrix.
+                // Keep themes strictly separate: Liquid Glass turns off all other themes.
                 it[Keys.ORVIMUSIC_THEME] = false
                 it[Keys.DOT_MATRIX_THEME] = false
+                it[Keys.ORVITUNE_THEME] = false
             }
         }
     }
@@ -237,6 +245,7 @@ class ThemePreferences @Inject constructor(
             if (enabled) {
                 it[Keys.LIQUID_GLASS] = false
                 it[Keys.DOT_MATRIX_THEME] = false
+                it[Keys.ORVITUNE_THEME] = false
                 it[Keys.IOS_THEME] = false
                 it[Keys.ACCENT_COLOR] = "#A855F7"
                 it[Keys.ACCENT_LIGHT] = "#A855F7"
@@ -251,9 +260,25 @@ class ThemePreferences @Inject constructor(
             if (enabled) {
                 it[Keys.ORVIMUSIC_THEME] = false
                 it[Keys.LIQUID_GLASS] = false
+                it[Keys.ORVITUNE_THEME] = false
                 it[Keys.IOS_THEME] = false
                 it[Keys.ACCENT_COLOR] = "#D71921"
                 it[Keys.ACCENT_LIGHT] = "#D71921"
+                it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
+            }
+        }
+    }
+
+    suspend fun setOrviTuneTheme(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.ORVITUNE_THEME] = enabled
+            if (enabled) {
+                it[Keys.ORVIMUSIC_THEME] = false
+                it[Keys.LIQUID_GLASS] = false
+                it[Keys.DOT_MATRIX_THEME] = false
+                it[Keys.IOS_THEME] = false
+                it[Keys.ACCENT_COLOR] = "#F59E0B"
+                it[Keys.ACCENT_LIGHT] = "#F59E0B"
                 it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
             }
         }
