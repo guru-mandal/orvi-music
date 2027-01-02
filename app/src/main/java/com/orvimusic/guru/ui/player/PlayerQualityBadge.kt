@@ -784,6 +784,7 @@ internal fun AppleMusicQualityBadge(
                     color = when {
                         orviTuneBadge && !lightCapsule -> Color(0xFFFEF3C7)
                         dotMatrixBadge && !lightCapsule -> Color.White
+                        orviCyberBadge && !lightCapsule -> if (signalPath.bitPerfect) Color(0xFFE6C15A) else Color(0xFFF5F3FF)
                         else -> tintColor
                     },
                     maxLines = 1,
@@ -796,7 +797,7 @@ internal fun AppleMusicQualityBadge(
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowForwardIos,
                     contentDescription = null,
-                    tint = tintColor.copy(alpha = 0.6f),
+                    tint = if (orviCyberBadge && !lightCapsule) Color(0xFF22D3EE).copy(alpha = 0.85f) else tintColor.copy(alpha = 0.6f),
                     modifier = Modifier.size(9.dp),
                 )
             }

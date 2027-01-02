@@ -481,6 +481,36 @@ private fun customTypography(font: AppFont, bold: Boolean): Typography {
     )
 }
 
+/**
+ * Orvi Signature paired typography: bold futuristic Syne for display/headlines/large titles,
+ * paired with crisp Plus Jakarta Sans for body, controls, badges, and small UI labels.
+ */
+fun orviSignatureTypography(bold: Boolean): Typography {
+    val boost = if (bold) BOLD_FONT_BOOST else 0f
+    val displayFamily = customFontFamily(AppFont.SYNE, boost)
+    val bodyFamily = customFontFamily(AppFont.PLUS_JAKARTA_SANS, boost)
+    val hw = if (bold) FontWeight.ExtraBold else FontWeight.Bold
+    val bw = if (bold) FontWeight.Medium else FontWeight.Normal
+    val lw = if (bold) FontWeight.Bold else FontWeight.SemiBold
+    return Typography(
+        displayLarge = BaseM3Typography.displayLarge.copy(fontFamily = displayFamily, fontWeight = hw, letterSpacing = (-0.5).sp),
+        displayMedium = BaseM3Typography.displayMedium.copy(fontFamily = displayFamily, fontWeight = hw, letterSpacing = (-0.3).sp),
+        displaySmall = BaseM3Typography.displaySmall.copy(fontFamily = displayFamily, fontWeight = hw, letterSpacing = (-0.2).sp),
+        headlineLarge = BaseM3Typography.headlineLarge.copy(fontFamily = displayFamily, fontWeight = hw, lineHeight = 38.sp),
+        headlineMedium = BaseM3Typography.headlineMedium.copy(fontFamily = displayFamily, fontWeight = hw),
+        headlineSmall = BaseM3Typography.headlineSmall.copy(fontFamily = displayFamily, fontWeight = hw),
+        titleLarge = BaseM3Typography.titleLarge.copy(fontFamily = displayFamily, fontWeight = hw, letterSpacing = (-0.15).sp),
+        titleMedium = BaseM3Typography.titleMedium.copy(fontFamily = bodyFamily, fontWeight = lw),
+        titleSmall = BaseM3Typography.titleSmall.copy(fontFamily = bodyFamily, fontWeight = lw),
+        bodyLarge = BaseM3Typography.bodyLarge.copy(fontFamily = bodyFamily, fontWeight = bw),
+        bodyMedium = BaseM3Typography.bodyMedium.copy(fontFamily = bodyFamily, fontWeight = bw),
+        bodySmall = BaseM3Typography.bodySmall.copy(fontFamily = bodyFamily, fontWeight = bw),
+        labelLarge = BaseM3Typography.labelLarge.copy(fontFamily = bodyFamily, fontWeight = lw),
+        labelMedium = BaseM3Typography.labelMedium.copy(fontFamily = bodyFamily, fontWeight = lw),
+        labelSmall = BaseM3Typography.labelSmall.copy(fontFamily = bodyFamily, fontWeight = lw),
+    )
+}
+
 /** Cached Material 3 [Typography] for the selected [AppFont] and bold-font toggle. */
 fun appTypography(font: AppFont, bold: Boolean): Typography = when (font) {
     AppFont.GOOGLE_SANS_FLEX -> if (bold) OrviMusicBoldTypography else OrviMusicTypography

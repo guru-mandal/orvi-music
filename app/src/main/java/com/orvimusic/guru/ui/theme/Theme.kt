@@ -102,7 +102,7 @@ private fun rememberSkinnedScheme(themeState: ThemeUiState, skin: Skin?): Skinne
     val base = if (isDark) themeState.darkColorScheme else themeState.lightColorScheme
     val outline = (skin?.theme?.outline ?: 0f) > 0f
     val useIosSurfaces = themeState.iosTheme && !(isDark && themeState.amoled) && skin == null && !themeState.isNowPlayingThemed &&
-        !themeState.isOrviMusicTheme && !themeState.liquidGlass
+        !themeState.isOrviMusicTheme && !themeState.isDotMatrixTheme && !themeState.isOrviTuneTheme && !themeState.liquidGlass
     return remember(base, skinColors, outline, isDark, useIosSurfaces, themeState.amoled) {
         val colors = when {
             skinColors != null -> base.withSkin(skinColors, outline)
@@ -124,13 +124,12 @@ private fun SkinnedTheme(themeState: ThemeUiState, skin: Skin?, scheme: SkinnedS
     val isDotMatrixActive = themeState.isDotMatrixTheme && !isOrviTuneActive && skin == null
     val isSignatureActive = themeState.isOrviMusicTheme && !isDotMatrixActive && !isOrviTuneActive && skin == null
     val isGlassActive = policy.liveGlass && themeState.liquidGlass && !isDotMatrixActive && !isSignatureActive && !isOrviTuneActive && skin?.theme?.glass != false
-    // Auto-pair each theme with its signature new font when using the default font.
-    // Any explicit font chosen in Settings -> Appearance -> App Font overrides this.
-    val effectiveFont = if (themeState.appFont == AppFont.GOOGLE_SANS_FLEX && skin == null) {
+    val isDefaultFont = themeState.appFont == AppFont.GOOGLE_SANS_FLEX && skin == null
+    val effectiveFont = if (isDefaultFont) {
         when {
             isOrviTuneActive -> AppFont.CHAKRA_PETCH
             isDotMatrixActive -> AppFont.DOT_GOTHIC_16
-            isSignatureActive -> AppFont.SYNE
+            isSignatureActive -> AppFont.PLUS_JAKARTA_SANS
             isGlassActive -> AppFont.SORA
             else -> themeState.appFont
         }
@@ -139,8 +138,12 @@ private fun SkinnedTheme(themeState: ThemeUiState, skin: Skin?, scheme: SkinnedS
     }
     val skinFont = rememberSkinFont(skin, skin?.theme?.font)
     val family = skinFont ?: if (effectiveFont == AppFont.LOCAL) LocalFontFile.family() else null
-    val type = remember(effectiveFont, themeState.useBoldFont, family) {
-        val base = appTypography(effectiveFont, themeState.useBoldFont)
+    val type = remember(isSignatureActive, isDefaultFont, effectiveFont, themeState.useBoldFont, family) {
+        val base = if (isSignatureActive && isDefaultFont) {
+            orviSignatureTypography(themeState.useBoldFont)
+        } else {
+            appTypography(effectiveFont, themeState.useBoldFont)
+        }
         family?.let(base::withFontFamily) ?: base
     }
     val cornerFactor = skin?.theme?.cornerFactor() ?: 1f

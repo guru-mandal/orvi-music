@@ -938,7 +938,11 @@ internal fun FullPlayer(
     // Unconditional remember keeps composition stable; usage gated by glass flag.
     // Single backdrop, sibling source below — never nest glass or live TextureView inside its capture.
     val playerBackdrop = rememberLayerBackdrop()
-    val fullGlass = (LocalLiquidGlass.current || (nowPlayingMediaGlassEnabled && mediaBackgroundVisible)) &&
+    val isCustomThemeActive = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current ||
+        com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current ||
+        com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
+    val fullGlass = !isCustomThemeActive &&
+        (LocalLiquidGlass.current || (nowPlayingMediaGlassEnabled && mediaBackgroundVisible)) &&
         isDeviceGlassCapable()
 
     if (videoFullscreenActive) {
@@ -1544,9 +1548,10 @@ internal fun FullPlayer(
                             // FullPlayer sits on a dark blurred-artwork scrim in both light and
                             // dark mode, so foreground must use the white overlay palette â€”
                             // never MaterialTheme onSurface (near-black in light mode).
-                            val headerSig = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
-                            val headerDot = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
-                            val headerTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
+                            val headerIos = LocalIosTheme.current
+                            val headerSig = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current && !headerIos
+                            val headerDot = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current && !headerIos
+                            val headerTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current && !headerIos
                             val headerCustom = headerSig || headerDot || headerTune
                             val headerShape = when {
                                 headerDot -> RoundedCornerShape(8.dp)
@@ -2384,9 +2389,10 @@ internal fun FullPlayer(
                                                 )
                                                 val lyricsContainer = LocalPlayerButtonContainer.current
                                                 val lyricsContent = LocalPlayerButtonContent.current
-                                                val lyricsSig = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
-                                                val lyricsDot = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
-                                                val lyricsTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
+                                                val lyricsIos = LocalIosTheme.current
+                                                val lyricsSig = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current && !lyricsIos
+                                                val lyricsDot = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current && !lyricsIos
+                                                val lyricsTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current && !lyricsIos
                                                 val lyricsFg = when {
                                                     lyricsTune -> Color(0xFFF59E0B)
                                                     lyricsDot -> Color.White

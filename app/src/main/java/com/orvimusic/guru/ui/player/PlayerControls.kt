@@ -549,14 +549,14 @@ internal fun TransportRow(
                 ios -> Color.Transparent
                 useOrviTunePlay -> Color(0xFFF59E0B)
                 useDotMatrixPlay -> Color(0xFFD71921)
-                useOrviCyberPlay -> Color(0xFF0B0816).copy(alpha = 0.92f)
+                useOrviCyberPlay -> Color(0xFF110B22).copy(alpha = 0.94f)
                 else -> liquidGlassContainerColor(if (isTranslucent) playerForeground.copy(alpha = 0.14f) else MaterialTheme.colorScheme.primary)
             },
             contentColor = when {
                 ios -> playerForeground
                 useOrviTunePlay -> Color(0xFF1C1102)
                 useDotMatrixPlay -> Color.White
-                useOrviCyberPlay -> Color(0xFFE9D5FF)
+                useOrviCyberPlay -> Color.White
                 isPillGlassActive -> if (isTranslucent) playerForeground else MaterialTheme.colorScheme.primary
                 isTranslucent -> playerForeground.copy(alpha = 0.94f)
                 else -> MaterialTheme.colorScheme.onPrimary
@@ -570,7 +570,7 @@ internal fun TransportRow(
                     when {
                         useOrviTunePlay -> Modifier.border(1.6.dp, orviTuneRing, pillShape)
                         useDotMatrixPlay -> Modifier.border(1.4.dp, Color(0xFFFF2E37), pillShape)
-                        useOrviCyberPlay -> Modifier.border(1.9.dp, orviCyberRing, pillShape)
+                        useOrviCyberPlay -> Modifier.border(2.0.dp, orviCyberRing, pillShape)
                         else -> Modifier
                     },
                 )
@@ -684,6 +684,7 @@ internal fun PlayerModeButton(
     iconSize: androidx.compose.ui.unit.Dp,
     shape: Shape = CircleShape,
     modifier: Modifier = Modifier,
+    activeBackground: Color? = null,
     useGlass: Boolean = true,
     isTranslucent: Boolean = false,
     haptic: HapticFeedbackType = if (active) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
@@ -698,7 +699,8 @@ internal fun PlayerModeButton(
     val tonalSurface = LocalMonetUtilitySurface.current
     val selectedTone = if (active) LocalSelectedUtility.current else null
     val container by animateColorAsState(
-        selectedTone?.fill ?: if (active && !useGlass) foreground.copy(alpha = 0.20f)
+        if (active && activeBackground != null) activeBackground
+        else selectedTone?.fill ?: if (active && !useGlass) foreground.copy(alpha = 0.20f)
         else if (active && translucent) foreground.copy(alpha = 0.22f)
         else if (active && tonalSurface != null) androidx.compose.ui.graphics.lerp(
             tonalSurface, foreground, 0.28f,
@@ -846,9 +848,10 @@ internal fun PlayerUtilityControls(
                 background = when {
                     isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)
                     isDotMatrixUtil -> Color(0xFF0D0D10).copy(alpha = 0.94f)
-                    isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
+                    isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.92f)
                     else -> segmentColor
                 },
+                activeBackground = if (isSignatureUtil) Color(0xFF0E2C3A) else null,
                 foreground = when {
                     isOrviTuneUtil -> Color(0xFFF59E0B)
                     isDotMatrixUtil -> if (state.shuffleEnabled) Color(0xFFD71921) else Color.White
@@ -878,8 +881,8 @@ internal fun PlayerUtilityControls(
                                 tileShape,
                             )
                             isSignatureUtil -> Modifier.border(
-                                if (state.shuffleEnabled) 1.5.dp else 1.2.dp,
-                                Color(0xFF22D3EE).copy(alpha = if (state.shuffleEnabled) 1f else 0.62f),
+                                if (state.shuffleEnabled) 1.8.dp else 1.25.dp,
+                                Color(0xFF22D3EE).copy(alpha = if (state.shuffleEnabled) 1f else 0.78f),
                                 tileShape,
                             )
                             else -> Modifier
@@ -911,9 +914,10 @@ internal fun PlayerUtilityControls(
                 background = when {
                     isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)
                     isDotMatrixUtil -> Color(0xFF0D0D10).copy(alpha = 0.94f)
-                    isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
+                    isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.92f)
                     else -> segmentColor
                 },
+                activeBackground = if (isSignatureUtil) Color(0xFF261445) else null,
                 foreground = when {
                     isOrviTuneUtil -> Color(0xFF10B981)
                     isDotMatrixUtil -> if (isCustomAudio) Color(0xFFD71921) else Color.White
@@ -940,8 +944,8 @@ internal fun PlayerUtilityControls(
                                 tileShape,
                             )
                             isSignatureUtil -> Modifier.border(
-                                if (isCustomAudio) 1.5.dp else 1.2.dp,
-                                Color(0xFFA855F7).copy(alpha = if (isCustomAudio) 1f else 0.62f),
+                                if (isCustomAudio) 1.8.dp else 1.25.dp,
+                                Color(0xFFA855F7).copy(alpha = if (isCustomAudio) 1f else 0.78f),
                                 tileShape,
                             )
                             else -> Modifier
@@ -965,9 +969,10 @@ internal fun PlayerUtilityControls(
                 background = when {
                     isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)
                     isDotMatrixUtil -> Color(0xFF0D0D10).copy(alpha = 0.94f)
-                    isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
+                    isSignatureUtil -> Color(0xFF0F0B1E).copy(alpha = 0.92f)
                     else -> segmentColor
                 },
+                activeBackground = if (isSignatureUtil) Color(0xFF3A1123) else null,
                 foreground = when {
                     isOrviTuneUtil -> Color(0xFFFB923C)
                     isDotMatrixUtil -> if (state.repeatMode != Player.REPEAT_MODE_OFF) Color(0xFFD71921) else Color.White
@@ -997,8 +1002,8 @@ internal fun PlayerUtilityControls(
                                 tileShape,
                             )
                             isSignatureUtil -> Modifier.border(
-                                if (state.repeatMode != Player.REPEAT_MODE_OFF) 1.5.dp else 1.2.dp,
-                                Color(0xFFFF2E5B).copy(alpha = if (state.repeatMode != Player.REPEAT_MODE_OFF) 1f else 0.62f),
+                                if (state.repeatMode != Player.REPEAT_MODE_OFF) 1.8.dp else 1.25.dp,
+                                Color(0xFFFF2E5B).copy(alpha = if (state.repeatMode != Player.REPEAT_MODE_OFF) 1f else 0.78f),
                                 tileShape,
                             )
                             else -> Modifier

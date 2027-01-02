@@ -2024,8 +2024,8 @@ fun SettingsScreen(
                             )
                             3 -> SkinLocked("orviMusicTheme") { SettingsToggleCard(
                                 painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_logo),
-                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
-                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                iconContainer = Color(0xFF090A12),
+                                iconTint = Color.Unspecified,
                                 title = stringResource(R.string.settings_orvimusic_theme),
                                 subtitle = stringResource(R.string.settings_orvimusic_theme_sub),
                                 checked = theme?.isOrviMusicTheme ?: false,
