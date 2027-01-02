@@ -13,8 +13,13 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.drawable.BitmapDrawable
+import android.media.AudioDeviceCallback
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.DisposableEffect
@@ -143,8 +148,12 @@ import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.BluetoothAudio
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.Speaker
+import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.LockOpen
@@ -375,6 +384,130 @@ internal fun qualityGlyph(state: MusicPlayerState): ImageVector {
     }
 }
 
+private data class BadgeOutputDevice(
+    val key: String,
+    val label: String,
+    val kind: OutputKind,
+) {
+    enum class OutputKind { BLUETOOTH, USB, WIRED, SPEAKER, OTHER }
+}
+
+private fun formatPhoneDisplayName(): String {
+    val model = Build.MODEL.orEmpty().trim()
+    val manufacturer = Build.MANUFACTURER.orEmpty().trim()
+    if (model.isBlank()) return "Phone Speaker"
+    if (manufacturer.isBlank()) return model
+    return if (model.startsWith(manufacturer, ignoreCase = true)) {
+        model
+    } else {
+        val cleanMfg = manufacturer.replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+        "$cleanMfg $model"
+    }
+}
+
+private fun resolveConnectedOutputDevice(audioManager: AudioManager?): BadgeOutputDevice {
+    val phoneName = formatPhoneDisplayName()
+    val devices = runCatching { audioManager?.getDevices(AudioManager.GET_DEVICES_OUTPUTS) }.getOrNull()
+        ?: return BadgeOutputDevice("speaker", phoneName, BadgeOutputDevice.OutputKind.SPEAKER)
+
+    fun rank(type: Int): Int = when (type) {
+        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+        AudioDeviceInfo.TYPE_BLE_HEADSET,
+        AudioDeviceInfo.TYPE_BLE_SPEAKER,
+        AudioDeviceInfo.TYPE_BLE_BROADCAST,
+        AudioDeviceInfo.TYPE_HEARING_AID,
+        -> 0
+        AudioDeviceInfo.TYPE_USB_HEADSET,
+        AudioDeviceInfo.TYPE_USB_DEVICE,
+        AudioDeviceInfo.TYPE_USB_ACCESSORY,
+        -> 1
+        AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+        AudioDeviceInfo.TYPE_WIRED_HEADSET,
+        AudioDeviceInfo.TYPE_LINE_ANALOG,
+        AudioDeviceInfo.TYPE_LINE_DIGITAL,
+        -> 2
+        AudioDeviceInfo.TYPE_HDMI,
+        AudioDeviceInfo.TYPE_HDMI_ARC,
+        AudioDeviceInfo.TYPE_HDMI_EARC,
+        AudioDeviceInfo.TYPE_DOCK,
+        -> 3
+        AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> 4
+        else -> 9
+    }
+
+    val best = devices.filter { rank(it.type) < 9 }.minByOrNull { rank(it.type) }
+        ?: return BadgeOutputDevice("speaker", phoneName, BadgeOutputDevice.OutputKind.SPEAKER)
+    val rawName = best.productName?.toString()?.trim().orEmpty()
+    val matchesPhone = rawName.isBlank() ||
+        rawName.equals(Build.MODEL, ignoreCase = true) ||
+        rawName.equals(phoneName, ignoreCase = true)
+
+    return when (rank(best.type)) {
+        0 -> BadgeOutputDevice(
+            key = "bt:${rawName.lowercase()}",
+            label = if (matchesPhone) "Bluetooth Audio" else rawName,
+            kind = BadgeOutputDevice.OutputKind.BLUETOOTH,
+        )
+        1 -> BadgeOutputDevice(
+            key = "usb:${rawName.lowercase()}",
+            label = if (matchesPhone) "USB Audio" else rawName,
+            kind = BadgeOutputDevice.OutputKind.USB,
+        )
+        2 -> BadgeOutputDevice(
+            key = "wired",
+            label = if (matchesPhone) "Wired Headphones" else rawName,
+            kind = BadgeOutputDevice.OutputKind.WIRED,
+        )
+        3 -> BadgeOutputDevice(
+            key = "other:${rawName.lowercase()}",
+            label = if (matchesPhone) "External Audio" else rawName,
+            kind = BadgeOutputDevice.OutputKind.OTHER,
+        )
+        else -> BadgeOutputDevice(
+            key = "speaker",
+            label = phoneName,
+            kind = BadgeOutputDevice.OutputKind.SPEAKER,
+        )
+    }
+}
+
+@Composable
+private fun rememberConnectedOutputDevice(): BadgeOutputDevice {
+    val context = LocalContext.current
+    val audioManager = remember(context) {
+        context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+    }
+    var device by remember(audioManager) { mutableStateOf(resolveConnectedOutputDevice(audioManager)) }
+    DisposableEffect(audioManager) {
+        if (audioManager == null) return@DisposableEffect onDispose {}
+        val callback = object : AudioDeviceCallback() {
+            override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>?) {
+                device = resolveConnectedOutputDevice(audioManager)
+            }
+
+            override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
+                device = resolveConnectedOutputDevice(audioManager)
+            }
+        }
+        runCatching {
+            audioManager.registerAudioDeviceCallback(callback, Handler(Looper.getMainLooper()))
+        }
+        device = resolveConnectedOutputDevice(audioManager)
+        onDispose {
+            runCatching { audioManager.unregisterAudioDeviceCallback(callback) }
+        }
+    }
+    return device
+}
+
+private fun outputDeviceIcon(kind: BadgeOutputDevice.OutputKind): ImageVector = when (kind) {
+    BadgeOutputDevice.OutputKind.BLUETOOTH -> Icons.Rounded.BluetoothAudio
+    BadgeOutputDevice.OutputKind.USB -> Icons.Rounded.Usb
+    BadgeOutputDevice.OutputKind.WIRED -> Icons.Rounded.Headphones
+    BadgeOutputDevice.OutputKind.SPEAKER -> Icons.Rounded.Smartphone
+    BadgeOutputDevice.OutputKind.OTHER -> Icons.Rounded.Speaker
+}
+
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 internal fun AppleMusicQualityBadge(
@@ -420,6 +553,32 @@ internal fun AppleMusicQualityBadge(
     }
     val isMixActive = mixAvailable
     val isFadeActive = !mixAvailable && shownTransition == BadgeTransition.FADE
+
+    // Live connected output device (Bluetooth earphones, USB DAC, wired headset, or phone model).
+    val outputDevice = rememberConnectedOutputDevice()
+    val canAlternateDevice = !isMixActive && !isFadeActive && switch == null
+    var showDeviceMode by remember { mutableStateOf(false) }
+    var lastDeviceKey by remember { mutableStateOf(outputDevice.key) }
+
+    // Immediately show the newly connected/disconnected device for 3.2s, then auto-alternate
+    // between audio quality (4.0s) and output device (3.0s).
+    LaunchedEffect(outputDevice.key, canAlternateDevice) {
+        if (!canAlternateDevice) {
+            showDeviceMode = false
+            return@LaunchedEffect
+        }
+        if (outputDevice.key != lastDeviceKey) {
+            lastDeviceKey = outputDevice.key
+            showDeviceMode = true
+            delay(3200L)
+            showDeviceMode = false
+        }
+        while (true) {
+            delay(if (showDeviceMode) 3000L else 4000L)
+            showDeviceMode = !showDeviceMode
+        }
+    }
+    val showingDevice = canAlternateDevice && showDeviceMode
 
     val displayTitle = when {
         isMixActive -> "AutoMix"
@@ -563,7 +722,27 @@ internal fun AppleMusicQualityBadge(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
+            val fullText = when {
+                isMixActive || isFadeActive || switch != null -> displayTitle
+                showingDevice -> outputDevice.label
+                else -> qualityBadgeText(displayTitle, baseLabel)
+            }
+            val deviceAccentTint = when {
+                orviTuneBadge && !lightCapsule -> Color(0xFF10B981)
+                dotMatrixBadge && !lightCapsule -> Color(0xFFD71921)
+                orviCyberBadge && !lightCapsule -> Color(0xFF22D3EE)
+                else -> tintColor
+            }
             when {
+                showingDevice -> {
+                    Icon(
+                        imageVector = outputDeviceIcon(outputDevice.kind),
+                        contentDescription = null,
+                        tint = deviceAccentTint,
+                        modifier = Modifier.size(if (ios) 12.dp else 13.dp),
+                    )
+                    Spacer(Modifier.width(5.dp))
+                }
                 orviTuneBadge -> {
                     OrviTuneVuBadgeMeter(isPlaying = state.isPlaying)
                     Spacer(Modifier.width(6.dp))
@@ -586,13 +765,12 @@ internal fun AppleMusicQualityBadge(
                     Spacer(Modifier.width(androidx.compose.ui.unit.lerp(4.dp, 5.dp, mix)))
                 }
             }
-            val fullText = when {
-                isMixActive || isFadeActive || switch != null -> displayTitle
-                else -> qualityBadgeText(displayTitle, baseLabel)
-            }
             AnimatedContent(
                 targetState = fullText,
-                transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) },
+                transitionSpec = {
+                    (slideInVertically(tween(260)) { it / 2 } + fadeIn(tween(220))) togetherWith
+                        (slideOutVertically(tween(220)) { -it / 2 } + fadeOut(tween(180)))
+                },
                 label = "QualityBadgeText",
             ) { label ->
                 Text(
@@ -610,6 +788,7 @@ internal fun AppleMusicQualityBadge(
                     },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = 220.dp),
                 )
             }
             if (!ios || isMixActive) {
