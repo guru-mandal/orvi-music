@@ -322,6 +322,11 @@ private val VariableSpecs: Map<AppFont, VariableFontSpec> = mapOf(
     AppFont.QUICKSAND to VariableFontSpec(R.font.quicksand, 300, 700),
     AppFont.BRICOLAGE_GROTESQUE to VariableFontSpec(R.font.bricolage_grotesque, 200, 800, 12f, 96f),
     AppFont.FRAUNCES to VariableFontSpec(R.font.fraunces_soft, 100, 900, 9f, 144f),
+    AppFont.SYNE to VariableFontSpec(R.font.syne, 400, 800),
+    AppFont.UNBOUNDED to VariableFontSpec(R.font.unbounded, 200, 900),
+    AppFont.JETBRAINS_MONO to VariableFontSpec(R.font.jetbrains_mono, 100, 800),
+    AppFont.ORBITRON to VariableFontSpec(R.font.orbitron, 400, 900),
+    AppFont.SORA to VariableFontSpec(R.font.sora, 100, 800),
 )
 
 private val RalewayAppFamily: FontFamily by lazy {
@@ -348,6 +353,26 @@ private val SpaceMonoAppFamily: FontFamily by lazy {
     FontFamily(
         Font(R.font.space_mono_400_normal, FontWeight.Normal),
         Font(R.font.space_mono_700_normal, FontWeight.Bold),
+    )
+}
+
+private val DotGothic16AppFamily: FontFamily by lazy {
+    FontFamily(
+        Font(R.font.dotgothic16, FontWeight.Normal),
+    )
+}
+
+private val ChakraPetchAppFamily: FontFamily by lazy {
+    FontFamily(
+        Font(R.font.chakra_petch_regular, FontWeight.Normal),
+        Font(R.font.chakra_petch_bold, FontWeight.Bold),
+    )
+}
+
+private val InstrumentSerifAppFamily: FontFamily by lazy {
+    FontFamily(
+        Font(R.font.instrument_serif_regular, FontWeight.Normal, FontStyle.Normal),
+        Font(R.font.instrument_serif_italic, FontWeight.Normal, FontStyle.Italic),
     )
 }
 
@@ -389,6 +414,9 @@ private fun customFontFamily(font: AppFont, boost: Float): FontFamily {
                 AppFont.RALEWAY -> RalewayAppFamily
                 AppFont.PLAYFAIR_DISPLAY -> PlayfairDisplayAppFamily
                 AppFont.SPACE_MONO -> SpaceMonoAppFamily
+                AppFont.DOT_GOTHIC_16 -> DotGothic16AppFamily
+                AppFont.CHAKRA_PETCH -> ChakraPetchAppFamily
+                AppFont.INSTRUMENT_SERIF -> InstrumentSerifAppFamily
                 AppFont.SYSTEM -> FontFamily.Default
                 AppFont.GOOGLE_SANS_FLEX -> gsFlex(
                     weight = (450f + boost).coerceAtMost(1000f),
@@ -410,6 +438,9 @@ fun appFontPreviewFamily(font: AppFont): FontFamily = synchronized(previewFamily
             AppFont.RALEWAY -> RalewayAppFamily
             AppFont.PLAYFAIR_DISPLAY -> PlayfairDisplayAppFamily
             AppFont.SPACE_MONO -> SpaceMonoAppFamily
+            AppFont.DOT_GOTHIC_16 -> DotGothic16AppFamily
+            AppFont.CHAKRA_PETCH -> ChakraPetchAppFamily
+            AppFont.INSTRUMENT_SERIF -> InstrumentSerifAppFamily
             else -> VariableSpecs[font]?.let { buildVariableFamily(it, 0f, opticalSize = 16f) } ?: FontFamily.Default
         }
     }

@@ -120,10 +120,27 @@ private fun SkinnedTheme(themeState: ThemeUiState, skin: Skin?, scheme: SkinnedS
     val policy = RenderingPolicy.forMode(themeState.performanceMode)
     val outline = skin?.theme?.outline ?: 0f
     val cardOutline = remember(outline, scheme) { if (outline > 0f) BorderStroke(outline.dp, scheme.colors.outline) else null }
+    val isOrviTuneActive = themeState.isOrviTuneTheme && skin == null
+    val isDotMatrixActive = themeState.isDotMatrixTheme && !isOrviTuneActive && skin == null
+    val isSignatureActive = themeState.isOrviMusicTheme && !isDotMatrixActive && !isOrviTuneActive && skin == null
+    val isGlassActive = policy.liveGlass && themeState.liquidGlass && !isDotMatrixActive && !isSignatureActive && !isOrviTuneActive && skin?.theme?.glass != false
+    // Auto-pair each theme with its signature new font when using the default font.
+    // Any explicit font chosen in Settings -> Appearance -> App Font overrides this.
+    val effectiveFont = if (themeState.appFont == AppFont.GOOGLE_SANS_FLEX && skin == null) {
+        when {
+            isOrviTuneActive -> AppFont.CHAKRA_PETCH
+            isDotMatrixActive -> AppFont.DOT_GOTHIC_16
+            isSignatureActive -> AppFont.SYNE
+            isGlassActive -> AppFont.SORA
+            else -> themeState.appFont
+        }
+    } else {
+        themeState.appFont
+    }
     val skinFont = rememberSkinFont(skin, skin?.theme?.font)
-    val family = skinFont ?: if (themeState.appFont == AppFont.LOCAL) LocalFontFile.family() else null
-    val type = remember(themeState.appFont, themeState.useBoldFont, family) {
-        val base = appTypography(themeState.appFont, themeState.useBoldFont)
+    val family = skinFont ?: if (effectiveFont == AppFont.LOCAL) LocalFontFile.family() else null
+    val type = remember(effectiveFont, themeState.useBoldFont, family) {
+        val base = appTypography(effectiveFont, themeState.useBoldFont)
         family?.let(base::withFontFamily) ?: base
     }
     val cornerFactor = skin?.theme?.cornerFactor() ?: 1f
@@ -140,15 +157,12 @@ private fun SkinnedTheme(themeState: ThemeUiState, skin: Skin?, scheme: SkinnedS
         } else {
             LocalIndication.current
         }
-        val isOrviTuneActive = themeState.isOrviTuneTheme && skin == null
-        val isDotMatrixActive = themeState.isDotMatrixTheme && !isOrviTuneActive && skin == null
-        val isSignatureActive = themeState.isOrviMusicTheme && !isDotMatrixActive && !isOrviTuneActive && skin == null
-        val isGlassActive = policy.liveGlass && themeState.liquidGlass && !isDotMatrixActive && !isSignatureActive && !isOrviTuneActive && skin?.theme?.glass != false
         CompositionLocalProvider(
             LocalIndication provides indication,
             LocalIosTheme provides themeState.iosTheme,
             LocalRenderingPolicy provides policy,
             LocalRadioSurfaces provides scheme.tones,
+            LocalAppFont provides effectiveFont,
             LocalOrviSignatureTheme provides isSignatureActive,
             LocalDotMatrixTheme provides isDotMatrixActive,
             LocalOrviTuneTheme provides isOrviTuneActive,

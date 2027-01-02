@@ -35,7 +35,15 @@ enum class AppFont(
     BRICOLAGE_GROTESQUE("bricolage_grotesque", "Bricolage Grotesque"),
     FRAUNCES("fraunces", "Fraunces"),
     PLAYFAIR_DISPLAY("playfair_display", "Playfair Display"),
-    SPACE_MONO("space_mono", "Space Mono");
+    SPACE_MONO("space_mono", "Space Mono"),
+    SYNE("syne", "Syne"),
+    UNBOUNDED("unbounded", "Unbounded"),
+    DOT_GOTHIC_16("dot_gothic_16", "DotGothic16"),
+    JETBRAINS_MONO("jetbrains_mono", "JetBrains Mono"),
+    CHAKRA_PETCH("chakra_petch", "Chakra Petch"),
+    ORBITRON("orbitron", "Orbitron"),
+    SORA("sora", "Sora"),
+    INSTRUMENT_SERIF("instrument_serif", "Instrument Serif");
 
     companion object {
         fun fromId(raw: String?, legacyUseCustomFont: Boolean = true): AppFont {
