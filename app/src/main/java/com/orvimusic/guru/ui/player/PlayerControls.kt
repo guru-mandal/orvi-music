@@ -157,6 +157,18 @@ import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Equalizer
+import androidx.compose.material.icons.outlined.Shuffle as OutlinedShuffle
+import androidx.compose.material.icons.outlined.Repeat as OutlinedRepeat
+import androidx.compose.material.icons.outlined.RepeatOne as OutlinedRepeatOne
+import androidx.compose.material.icons.sharp.SkipNext as SharpSkipNext
+import androidx.compose.material.icons.sharp.SkipPrevious as SharpSkipPrevious
+import androidx.compose.material.icons.sharp.Shuffle as SharpShuffle
+import androidx.compose.material.icons.sharp.Repeat as SharpRepeat
+import androidx.compose.material.icons.sharp.RepeatOne as SharpRepeatOne
+import androidx.compose.material.icons.sharp.Equalizer as SharpEqualizer
+import androidx.compose.material.icons.sharp.GraphicEq as SharpGraphicEq
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.RestartAlt
@@ -417,6 +429,19 @@ internal fun TransportRow(
     // screen size or Android version.
     val sideSize = if (isTranslucent) 54.dp else 58.dp
     val gapSize = if (isTranslucent) 18.dp else 16.dp
+    val sideShape = when {
+        isDotMatrix -> RoundedCornerShape(8.dp)
+        isOrviTune -> RoundedCornerShape(14.dp)
+        else -> CircleShape
+    }
+    val prevIcon = when {
+        isDotMatrix -> SharpSkipPrevious
+        else -> Icons.Rounded.SkipPrevious
+    }
+    val nextIcon = when {
+        isDotMatrix -> SharpSkipNext
+        else -> Icons.Rounded.SkipNext
+    }
     androidx.compose.foundation.layout.BoxWithConstraints(
         modifier = Modifier.fillMaxWidth(),
         contentAlignment = Alignment.Center,
@@ -428,7 +453,7 @@ internal fun TransportRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
         LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(CircleShape, if (isSignature || isDotMatrix || isOrviTune) false else LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = prevInteraction),
+            glassModifier = Modifier.liquidGlassChrome(sideShape, if (isSignature || isDotMatrix || isOrviTune) false else LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = prevInteraction),
             onClick = hapticClick {
                 scope.launch {
                     prevNudge.snapTo(-10f)
@@ -437,7 +462,7 @@ internal fun TransportRow(
                 onPrevious()
             },
             interactionSource = prevInteraction,
-            shape = CircleShape,
+            shape = sideShape,
             color = sideContainer,
             contentColor = when {
                 isOrviTune -> Color(0xFFF59E0B)
@@ -451,9 +476,9 @@ internal fun TransportRow(
                 .size(sideSize)
                 .then(
                     when {
-                        isOrviTune -> Modifier.border(1.4.dp, Color(0xFFF59E0B).copy(alpha = 0.72f), CircleShape)
-                        isDotMatrix -> Modifier.border(1.2.dp, Color(0xFF2B2B33), CircleShape)
-                        isSignature -> Modifier.border(1.6.dp, Color(0xFFFF2E5B), CircleShape)
+                        isOrviTune -> Modifier.border(1.4.dp, Color(0xFFF59E0B).copy(alpha = 0.72f), sideShape)
+                        isDotMatrix -> Modifier.border(1.2.dp, Color(0xFF2B2B33), sideShape)
+                        isSignature -> Modifier.border(1.6.dp, Color(0xFFFF2E5B), sideShape)
                         else -> Modifier
                     },
                 )
@@ -465,7 +490,7 @@ internal fun TransportRow(
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Icon(
-                    Icons.Rounded.SkipPrevious,
+                    prevIcon,
                     textContext.getString(R.string.desc_previous),
                     Modifier.size(if (ios) 44.dp else if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = prevNudge.value },
                     tint = when {
@@ -478,7 +503,11 @@ internal fun TransportRow(
             }
         }
         val pillCorner by animateDpAsState(
-            targetValue = if (state.isPlaying) 18.dp else 30.dp,
+            targetValue = when {
+                isDotMatrix -> if (state.isPlaying) 8.dp else 12.dp
+                isOrviTune -> if (state.isPlaying) 10.dp else 16.dp
+                else -> if (state.isPlaying) 18.dp else 30.dp
+            },
             animationSpec = ExpressiveMotion.spatialSpring(),
             label = "classicPlayCorner",
         )
@@ -575,7 +604,14 @@ internal fun TransportRow(
                     ) { isPlaying ->
                         Text(
                             text = if (isPlaying) textContext.getString(R.string.wave_widget_pause) else textContext.getString(R.string.wave_widget_play),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = when {
+                                useDotMatrixPlay -> MaterialTheme.typography.titleMedium.copy(
+                                    fontFamily = FontFamily.Monospace,
+                                    letterSpacing = 0.8.sp,
+                                )
+                                useOrviTunePlay -> MaterialTheme.typography.titleMedium.copy(letterSpacing = 0.4.sp)
+                                else -> MaterialTheme.typography.titleMedium
+                            },
                             fontWeight = FontWeight.Bold,
                             color = androidx.compose.material3.LocalContentColor.current,
                         )
@@ -584,7 +620,7 @@ internal fun TransportRow(
             }
         }
         LiquidGlassSurface(
-            glassModifier = Modifier.liquidGlassChrome(CircleShape, if (isSignature || isDotMatrix || isOrviTune) false else LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = nextInteraction),
+            glassModifier = Modifier.liquidGlassChrome(sideShape, if (isSignature || isDotMatrix || isOrviTune) false else LocalLiquidGlass.current, LiquidGlassPreset.PlayerControls, interactionSource = nextInteraction),
             onClick = hapticClick {
                 scope.launch {
                     nextNudge.snapTo(10f)
@@ -593,7 +629,7 @@ internal fun TransportRow(
                 onNext()
             },
             interactionSource = nextInteraction,
-            shape = CircleShape,
+            shape = sideShape,
             color = sideContainer,
             contentColor = when {
                 isOrviTune -> Color(0xFF10B981)
@@ -607,9 +643,9 @@ internal fun TransportRow(
                 .size(sideSize)
                 .then(
                     when {
-                        isOrviTune -> Modifier.border(1.4.dp, Color(0xFF10B981).copy(alpha = 0.72f), CircleShape)
-                        isDotMatrix -> Modifier.border(1.2.dp, Color(0xFF2B2B33), CircleShape)
-                        isSignature -> Modifier.border(1.6.dp, Color(0xFF22D3EE), CircleShape)
+                        isOrviTune -> Modifier.border(1.4.dp, Color(0xFF10B981).copy(alpha = 0.72f), sideShape)
+                        isDotMatrix -> Modifier.border(1.2.dp, Color(0xFF2B2B33), sideShape)
+                        isSignature -> Modifier.border(1.6.dp, Color(0xFF22D3EE), sideShape)
                         else -> Modifier
                     },
                 )
@@ -621,7 +657,7 @@ internal fun TransportRow(
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Icon(
-                    Icons.Rounded.SkipNext,
+                    nextIcon,
                     textContext.getString(R.string.desc_next),
                     Modifier.size(if (ios) 44.dp else if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = nextNudge.value },
                     tint = when {
@@ -716,10 +752,25 @@ internal fun PlayerModeButton(
                     .graphicsLayer { scaleX = optical; scaleY = optical })
             } else Icon(icon, description, Modifier.size(iconSize))
             if (active) {
-                Box(
-                    Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp)
-                        .size(4.dp).background(selectedTone?.ink ?: content, CircleShape),
-                )
+                val isDotMatrixInd = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current &&
+                    !com.orvimusic.guru.ui.theme.LocalIosTheme.current
+                val isOrviTuneInd = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current &&
+                    !com.orvimusic.guru.ui.theme.LocalIosTheme.current
+                val indColor = selectedTone?.ink ?: content
+                when {
+                    isDotMatrixInd -> Box(
+                        Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp)
+                            .size(4.dp).background(Color(0xFFD71921), RoundedCornerShape(1.dp)),
+                    )
+                    isOrviTuneInd -> Box(
+                        Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp)
+                            .width(14.dp).height(2.5.dp).background(Color(0xFF10B981), CircleShape),
+                    )
+                    else -> Box(
+                        Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp)
+                            .size(4.dp).background(indColor, CircleShape),
+                    )
+                }
             }
         }
     }
@@ -778,11 +829,19 @@ internal fun PlayerUtilityControls(
             val isDotMatrixUtil = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current && !ios
             val isOrviTuneUtil = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current && !ios
             val customTile = isSignatureUtil || isDotMatrixUtil || isOrviTuneUtil
-            val tileShape = SkinCornerShape(14.dp)
+            val tileShape = when {
+                isDotMatrixUtil -> SkinCornerShape(6.dp)
+                isOrviTuneUtil -> SkinCornerShape(10.dp)
+                else -> SkinCornerShape(14.dp)
+            }
             PlayerModeButton(
                 active = state.shuffleEnabled,
                 description = if (state.shuffleEnabled) textContext.getString(R.string.player_shuffle_on) else textContext.getString(R.string.player_shuffle_off),
-                icon = Icons.Rounded.Shuffle,
+                icon = when {
+                    isDotMatrixUtil -> SharpShuffle
+                    isOrviTuneUtil -> OutlinedShuffle
+                    else -> Icons.Rounded.Shuffle
+                },
                 onClick = player::toggleShuffle,
                 background = when {
                     isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)
@@ -843,7 +902,11 @@ internal fun PlayerUtilityControls(
             PlayerModeButton(
                 active = isCustomAudio,
                 description = audioDescription,
-                icon = if (isCustomAudio) Icons.Rounded.Tune else Icons.Rounded.VolumeUp,
+                icon = when {
+                    isDotMatrixUtil -> if (isCustomAudio) SharpEqualizer else SharpGraphicEq
+                    isOrviTuneUtil -> if (isCustomAudio) Icons.Rounded.Equalizer else Icons.Rounded.GraphicEq
+                    else -> if (isCustomAudio) Icons.Rounded.Tune else Icons.Rounded.VolumeUp
+                },
                 onClick = onOpenAudioControls,
                 background = when {
                     isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)
@@ -893,7 +956,11 @@ internal fun PlayerUtilityControls(
                     Player.REPEAT_MODE_ALL -> textContext.getString(R.string.player_repeat_all)
                     else -> textContext.getString(R.string.player_repeat_off)
                 },
-                icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                icon = when {
+                    isDotMatrixUtil -> if (state.repeatMode == Player.REPEAT_MODE_ONE) SharpRepeatOne else SharpRepeat
+                    isOrviTuneUtil -> if (state.repeatMode == Player.REPEAT_MODE_ONE) OutlinedRepeatOne else OutlinedRepeat
+                    else -> if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat
+                },
                 onClick = player::cycleRepeatMode,
                 background = when {
                     isOrviTuneUtil -> Color(0xFF1A1410).copy(alpha = 0.94f)

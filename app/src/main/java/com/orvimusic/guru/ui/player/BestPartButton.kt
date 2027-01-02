@@ -16,8 +16,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.sharp.MusicNote as SharpMusicNote
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import com.orvimusic.guru.ui.theme.ThemedIcon as Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -103,13 +108,23 @@ internal fun BestPartButton(
         val isSignature = LocalOrviSignatureTheme.current && !com.orvimusic.guru.ui.theme.LocalIosTheme.current
         val isDotMatrix = LocalDotMatrixTheme.current && !com.orvimusic.guru.ui.theme.LocalIosTheme.current
         val isOrviTune = LocalOrviTuneTheme.current && !com.orvimusic.guru.ui.theme.LocalIosTheme.current
+        val chipShape = when {
+            isDotMatrix -> RoundedCornerShape(8.dp)
+            isOrviTune -> RoundedCornerShape(10.dp)
+            else -> CircleShape
+        }
+        val bestIcon = when {
+            isOrviTune -> Icons.Rounded.AutoAwesome
+            isDotMatrix -> SharpMusicNote
+            else -> Icons.Rounded.MusicNote
+        }
         Row(
             modifier = Modifier
                 .heightIn(min = if (compact) 44.dp else 48.dp)
-                .clip(CircleShape)
+                .clip(chipShape)
                 .clickable(role = Role.Button) { bestPart?.let(onSeek) }
                 .padding(vertical = if (compact) 4.dp else 6.dp)
-                .clip(CircleShape)
+                .clip(chipShape)
                 .then(
                     when {
                         isOrviTune -> Modifier
@@ -117,20 +132,20 @@ internal fun BestPartButton(
                             .border(
                                 width = 1.2.dp,
                                 brush = Brush.horizontalGradient(listOf(Color(0xFFF59E0B), Color(0xFF10B981))),
-                                shape = CircleShape,
+                                shape = chipShape,
                             )
                         isDotMatrix -> Modifier
-                            .background(Color(0xFF0D0D10).copy(alpha = 0.92f))
-                            .border(1.2.dp, Color(0xFF2B2B33), CircleShape)
+                            .background(Color(0xFF0D0D10).copy(alpha = 0.94f))
+                            .border(1.2.dp, Color(0xFF2B2B33), chipShape)
                         isSignature -> Modifier
                             .background(Color(0xFF0F0B1E).copy(alpha = 0.88f))
                             .border(
                                 width = 1.2.dp,
                                 brush = Brush.horizontalGradient(listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE))),
-                                shape = CircleShape,
+                                shape = chipShape,
                             )
                         else -> Modifier
-                            .liquidGlassChrome(CircleShape, LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls)
+                            .liquidGlassChrome(chipShape, LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls)
                             .background(liquidGlassContainerColor(foreground.copy(alpha = 0.14f)))
                     },
                 )
@@ -139,7 +154,7 @@ internal fun BestPartButton(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(
-                Icons.Rounded.MusicNote,
+                bestIcon,
                 contentDescription = null,
                 tint = when {
                     isOrviTune -> Color(0xFFF59E0B)
@@ -151,8 +166,19 @@ internal fun BestPartButton(
             )
             Text(
                 stringResource(R.string.player_best_part),
-                style = MaterialTheme.typography.labelLarge,
-                color = if (isSignature || isDotMatrix || isOrviTune) Color.White else foreground,
+                style = when {
+                    isDotMatrix -> MaterialTheme.typography.labelMedium.copy(
+                        fontFamily = FontFamily.Monospace,
+                        letterSpacing = 0.5.sp,
+                    )
+                    isOrviTune -> MaterialTheme.typography.labelLarge.copy(letterSpacing = 0.3.sp)
+                    else -> MaterialTheme.typography.labelLarge
+                },
+                color = when {
+                    isOrviTune -> Color(0xFFFEF3C7)
+                    isDotMatrix || isSignature -> Color.White
+                    else -> foreground
+                },
                 maxLines = 1,
             )
         }

@@ -277,17 +277,7 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                         }
                     }
 
-                    if (isSong && canWatchVideo) {
-                        add {
-                            MenuActionRow(
-                                icon = Icons.Rounded.SmartDisplay,
-                                label = stringResource(R.string.menu_watch_video),
-                                enabled = !dismissing,
-                            ) {
-                                openSyncedVideo()
-                            }
-                        }
-                    }
+                    // Video stream option removed per user request.
                     add {
                         MenuActionRow(
                             icon = Icons.Rounded.Share,

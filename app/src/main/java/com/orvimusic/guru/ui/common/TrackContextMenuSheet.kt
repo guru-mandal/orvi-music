@@ -293,12 +293,8 @@ fun TrackContextMenuSheet(
     var showJamSheet by remember { mutableStateOf(false) }
     var showSyncedVideoDialog by remember { mutableStateOf(false) }
     val openSyncedVideo = {
-        if (onWatchVideo != null) {
-            onWatchVideo()
-            dismissMenu()
-        } else {
-            showSyncedVideoDialog = true
-        }
+        // Video stream feature removed per user request.
+        dismissMenu()
     }
     var showTimerDialog by remember { mutableStateOf(false) }
     var resolvedGenre by remember(target) { mutableStateOf<String?>(null) }

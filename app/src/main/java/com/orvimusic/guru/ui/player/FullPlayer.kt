@@ -181,7 +181,12 @@ import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.sharp.ArrowBack as SharpArrowBack
+import androidx.compose.material.icons.sharp.ExpandMore as SharpExpandMore
+import androidx.compose.material.icons.sharp.MoreVert as SharpMoreVert
+import androidx.compose.material.icons.sharp.Subtitles as SharpSubtitles
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -499,37 +504,27 @@ internal fun FullPlayer(
     // Rotating into that layout leaves the mode, so the host's back press and
     // its 60 ms playhead never serve an invisible Player Lyrics.
     LaunchedEffect(isTabletLandscape) { if (isTabletLandscape) onPlayerLyricsChange(false) }
+    // Video stream feature removed per user request — audio/artwork/canvas experience only.
     val syncedVideoVm: SyncedVideoViewModel = hiltViewModel()
-    val showSyncedVideo by syncedVideoVm.isVideoActive.collectAsStateWithLifecycle()
-    val syncedVideoState by syncedVideoVm.uiState.collectAsStateWithLifecycle()
+    val showSyncedVideo = false
     val entry = track.videoEntry()
-    val canWatchVideo = !syncedVideoVm.isVideoUnavailableFor(track, syncedVideoState)
-    val showModeSwitch = showSongVideoSwitch &&
-        track.mediaType == com.orvimusic.guru.playback.MediaType.SONG && canWatchVideo
+    val canWatchVideo = false
+    val showModeSwitch = false
     var videoFullBleedOverride by remember(entry, musicVideoFullBleed) { mutableStateOf<Boolean?>(null) }
-    val effectiveVideoFullBleed = videoFullBleedOverride ?: musicVideoFullBleed
+    val effectiveVideoFullBleed = false
     var isVideoFullscreen by remember(entry) { mutableStateOf(false) }
-    val videoFullscreenActive = isVideoFullscreen && showSyncedVideo && currentTab != FullPlayerTab.QUEUE
-    val isFullBleedVideo = showSyncedVideo && effectiveVideoFullBleed && !videoFullscreenActive
-    val isVideoActive = showSyncedVideo && !effectiveVideoFullBleed && !videoFullscreenActive
+    val videoFullscreenActive = false
+    val isFullBleedVideo = false
+    val isVideoActive = false
 
     fun changeVideoMode(active: Boolean, fullBleed: Boolean? = null) {
         isVideoFullscreen = false
-        videoFullBleedOverride = fullBleed
-        syncedVideoVm.setVideoActive(active)
+        videoFullBleedOverride = null
+        syncedVideoVm.setVideoActive(false)
     }
 
-    LaunchedEffect(entry, canWatchVideo, showSyncedVideo) {
-        if (showSyncedVideo && !canWatchVideo) {
-            changeVideoMode(false)
-            android.widget.Toast.makeText(textContext, R.string.video_stream_unavailable, android.widget.Toast.LENGTH_SHORT).show()
-        }
-    }
     LaunchedEffect(entry) {
-        if (track.startInVideoMode || track.artworkUrl?.startsWith("file://") == true) return@LaunchedEffect
-        // Waits out rapid skips, so only a song the user stays on spends the lookup.
-        delay(VIDEO_PRELOAD_DELAY_MS)
-        if (!syncedVideoVm.isVideoActive.value) syncedVideoVm.preloadVideo(track)
+        syncedVideoVm.setVideoActive(false)
     }
     // This full bleed is the single-column (portrait) hero. The two-column
     // landscape layout draws its own full-bleed art pane on the left
@@ -1549,12 +1544,37 @@ internal fun FullPlayer(
                             // FullPlayer sits on a dark blurred-artwork scrim in both light and
                             // dark mode, so foreground must use the white overlay palette â€”
                             // never MaterialTheme onSurface (near-black in light mode).
+                            val headerSig = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
+                            val headerDot = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
+                            val headerTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current
+                            val headerCustom = headerSig || headerDot || headerTune
+                            val headerShape = when {
+                                headerDot -> RoundedCornerShape(8.dp)
+                                headerTune -> RoundedCornerShape(12.dp)
+                                else -> CircleShape
+                            }
                             val headerBtnContainer = LocalPlayerButtonContainer.current
                             val headerBtnContent = LocalPlayerButtonContent.current
-                            val headerBtnColor = headerBtnContainer
-                                ?: if (isThemeLight) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.14f)
-                            val headerBtnFg = headerBtnContent
-                                ?: if (isThemeLight) Color(0xFF222226) else Color.White.copy(alpha = 0.94f)
+                            val headerBtnColor = when {
+                                headerTune -> Color(0xFF1A1410).copy(alpha = 0.92f)
+                                headerDot -> Color(0xFF0D0D10).copy(alpha = 0.92f)
+                                headerSig -> Color(0xFF0F0B1E).copy(alpha = 0.86f)
+                                else -> headerBtnContainer
+                                    ?: if (isThemeLight) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.14f)
+                            }
+                            val headerBtnFg = when {
+                                headerTune -> Color(0xFFF59E0B)
+                                headerDot -> Color.White
+                                headerSig -> Color(0xFFE9D5FF)
+                                else -> headerBtnContent
+                                    ?: if (isThemeLight) Color(0xFF222226) else Color.White.copy(alpha = 0.94f)
+                            }
+                            val headerBorderMod = when {
+                                headerTune -> Modifier.border(1.2.dp, Color(0xFFF59E0B).copy(alpha = 0.60f), headerShape)
+                                headerDot -> Modifier.border(1.1.dp, Color(0xFF2B2B33), headerShape)
+                                headerSig -> Modifier.border(1.2.dp, Color(0xFFA855F7).copy(alpha = 0.72f), headerShape)
+                                else -> Modifier
+                            }
                             LiquidGlassSurface(
                                 onClick = hapticClick {
                                     if (tab != FullPlayerTab.NOW_PLAYING) {
@@ -1563,20 +1583,24 @@ internal fun FullPlayer(
                                         onCollapse()
                                     }
                                 },
-                                shape = CircleShape,
-                                color = liquidGlassContainerColor(headerBtnColor),
+                                shape = headerShape,
+                                color = if (headerCustom) headerBtnColor else liquidGlassContainerColor(headerBtnColor),
                                 contentColor = headerBtnFg,
                                 glassModifier = Modifier.liquidGlassChrome(
-                                    CircleShape,
-                                    LocalLiquidGlass.current,
+                                    headerShape,
+                                    if (headerCustom) false else LocalLiquidGlass.current,
                                     LiquidGlassPreset.FloatingControls,
                                 ),
                                 modifier = Modifier
                                     .align(Alignment.CenterStart)
-                                    .size(44.dp),
+                                    .size(44.dp)
+                                    .then(headerBorderMod),
                             ) {
                                 Icon(
-                                    if (tab != FullPlayerTab.NOW_PLAYING) Icons.Rounded.ArrowBack else Icons.Rounded.ExpandMore,
+                                    when {
+                                        headerDot -> if (tab != FullPlayerTab.NOW_PLAYING) SharpArrowBack else SharpExpandMore
+                                        else -> if (tab != FullPlayerTab.NOW_PLAYING) Icons.Rounded.ArrowBack else Icons.Rounded.ExpandMore
+                                    },
                                     if (tab != FullPlayerTab.NOW_PLAYING) textContext.getString(R.string.player_back_to_player) else textContext.getString(R.string.player_minimize_player),
                                     modifier = Modifier.size(26.dp),
                                 )
@@ -1672,18 +1696,18 @@ internal fun FullPlayer(
                                 }
                                 LiquidGlassSurface(
                                     onClick = hapticClick { showTrackMenu = true },
-                                    shape = CircleShape,
-                                    color = liquidGlassContainerColor(headerBtnColor),
+                                    shape = headerShape,
+                                    color = if (headerCustom) headerBtnColor else liquidGlassContainerColor(headerBtnColor),
                                     contentColor = headerBtnFg,
                                     glassModifier = Modifier.liquidGlassChrome(
-                                        CircleShape,
-                                        LocalLiquidGlass.current,
+                                        headerShape,
+                                        if (headerCustom) false else LocalLiquidGlass.current,
                                         LiquidGlassPreset.FloatingControls,
                                     ),
-                                    modifier = Modifier.size(44.dp),
+                                    modifier = Modifier.size(44.dp).then(headerBorderMod),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.MoreVert,
+                                        if (headerDot) SharpMoreVert else Icons.Rounded.MoreVert,
                                         textContext.getString(R.string.pd_song_options_cd),
                                         modifier = Modifier.size(22.dp),
                                     )
@@ -2369,16 +2393,26 @@ internal fun FullPlayer(
                                                     lyricsSig -> Color(0xFF22D3EE)
                                                     else -> (lyricsContent ?: playerForeground).copy(alpha = 0.90f)
                                                 }
+                                                val lyricsShape = when {
+                                                    lyricsDot -> RoundedCornerShape(8.dp)
+                                                    lyricsTune -> RoundedCornerShape(14.dp)
+                                                    else -> CircleShape
+                                                }
+                                                val lyricsIcon = when {
+                                                    lyricsDot -> SharpSubtitles
+                                                    lyricsTune -> Icons.Rounded.Lyrics
+                                                    else -> Icons.Rounded.FormatQuote
+                                                }
                                                 LiquidGlassSurface(
                                                     glassModifier = Modifier.liquidGlassChrome(
-                                                        CircleShape,
+                                                        lyricsShape,
                                                         if (lyricsSig || lyricsDot || lyricsTune) false else LocalLiquidGlass.current,
                                                         LiquidGlassPreset.PlayerControls,
                                                         interactionSource = lyricsInteraction,
                                                     ),
                                                     onClick = hapticClick { onPlayerLyricsChange(true) },
                                                     interactionSource = lyricsInteraction,
-                                                    shape = CircleShape,
+                                                    shape = lyricsShape,
                                                     color = when {
                                                         lyricsTune -> Color(0xFF1A1410).copy(alpha = 0.94f)
                                                         lyricsDot -> Color(0xFF0D0D10).copy(alpha = 0.92f)
@@ -2392,9 +2426,9 @@ internal fun FullPlayer(
                                                         .size(46.dp)
                                                         .then(
                                                             when {
-                                                                lyricsTune -> Modifier.border(1.4.dp, Color(0xFFF59E0B).copy(alpha = 0.72f), CircleShape)
-                                                                lyricsDot -> Modifier.border(1.2.dp, Color(0xFF2B2B33), CircleShape)
-                                                                lyricsSig -> Modifier.border(1.5.dp, Color(0xFF22D3EE), CircleShape)
+                                                                lyricsTune -> Modifier.border(1.4.dp, Color(0xFFF59E0B).copy(alpha = 0.72f), lyricsShape)
+                                                                lyricsDot -> Modifier.border(1.2.dp, Color(0xFF2B2B33), lyricsShape)
+                                                                lyricsSig -> Modifier.border(1.5.dp, Color(0xFF22D3EE), lyricsShape)
                                                                 else -> Modifier
                                                             },
                                                         )
@@ -2405,10 +2439,10 @@ internal fun FullPlayer(
                                                 ) {
                                                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                                         Icon(
-                                                            Icons.Rounded.FormatQuote,
+                                                            lyricsIcon,
                                                             contentDescription = stringResource(R.string.player_show_lyrics_cd),
                                                             tint = lyricsFg,
-                                                            modifier = Modifier.size(24.dp),
+                                                            modifier = Modifier.size(23.dp),
                                                         )
                                                     }
                                                 }
@@ -2897,11 +2931,8 @@ internal fun FullPlayer(
             playableTrack = track,
             onDismiss = { showTrackMenu = false },
             onPlayInOrviMusic = { player.play(track, sourceLabel = state.sourceLabel) },
-            canWatchVideo = canWatchVideo,
-            onWatchVideo = {
-                onTabChange(FullPlayerTab.NOW_PLAYING)
-                changeVideoMode(true, fullBleed = false)
-            },
+            canWatchVideo = false,
+            onWatchVideo = null,
         )
     }
 

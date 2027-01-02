@@ -8,6 +8,8 @@ import com.orvimusic.guru.ui.theme.LocalRenderingPolicy
 import com.orvimusic.guru.ui.theme.LiquidSlider
 import com.orvimusic.guru.ui.theme.LocalIosTheme
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontFamily
 import com.orvimusic.guru.data.local.SeekbarStyle
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -335,6 +337,205 @@ import kotlin.math.abs
 
 internal enum class SeekDirection { REWIND, FORWARD }
 
+/** Distinct seekbar track for Orvi Signature, Dot Matrix (Retro), and OrviTune Studio themes. */
+@Composable
+internal fun ThemedSeekTrack(
+    isSignature: Boolean,
+    isDotMatrix: Boolean,
+    isOrviTune: Boolean,
+    progress: () -> Float,
+    dragging: Boolean,
+    enabled: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val motion = LocalRenderingPolicy.current.decorativeMotion && !rememberPlayerReduceMotion()
+    val dragScale by animateFloatAsState(
+        targetValue = if (dragging && enabled) 1f else 0f,
+        animationSpec = if (motion) spring(0.80f, 520f) else snap(),
+        label = "themedSeekDrag",
+    )
+    Canvas(modifier) {
+        val fraction = progress().coerceIn(0f, 1f)
+        val w = size.width
+        val h = size.height
+        val cy = h / 2f
+        val alphaScale = if (enabled) 1f else 0.4f
+
+        when {
+            isDotMatrix -> {
+                // Authentic Nothing OS LED dot-strip track + sharp vertical red pill thumb.
+                val dotRadius = 2.6.dp.toPx()
+                val step = 10.dp.toPx()
+                val thumbW = (4.dp + 1.5.dp * dragScale).toPx()
+                val thumbH = (18.dp + 6.dp * dragScale).toPx()
+                val thumbX = (fraction * w).coerceIn(thumbW / 2f, w - thumbW / 2f)
+                val count = ((w - dotRadius * 2f) / step).toInt().coerceAtLeast(2)
+                val actualStep = (w - dotRadius * 2f) / count.toFloat()
+                for (i in 0..count) {
+                    val cx = dotRadius + i * actualStep
+                    if (abs(cx - thumbX) < thumbW * 0.9f) continue
+                    val played = cx < thumbX
+                    val nearLead = played && (thumbX - cx) <= actualStep * 1.4f
+                    val color = when {
+                        nearLead -> Color(0xFFD71921)
+                        played -> Color.White
+                        else -> Color(0xFF2B2B33)
+                    }
+                    val r = if (nearLead) dotRadius * 1.18f else dotRadius
+                    drawCircle(
+                        color = color.copy(alpha = alphaScale),
+                        radius = r,
+                        center = Offset(cx, cy),
+                    )
+                }
+                // Soft glow behind the Nothing Red LED bar.
+                drawRoundRect(
+                    color = Color(0xFFFF2E37).copy(alpha = (0.30f + 0.25f * dragScale) * alphaScale),
+                    topLeft = Offset(thumbX - thumbW / 2f - 2.dp.toPx(), cy - thumbH / 2f - 2.dp.toPx()),
+                    size = Size(thumbW + 4.dp.toPx(), thumbH + 4.dp.toPx()),
+                    cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx()),
+                )
+                drawRoundRect(
+                    color = Color(0xFFD71921).copy(alpha = alphaScale),
+                    topLeft = Offset(thumbX - thumbW / 2f, cy - thumbH / 2f),
+                    size = Size(thumbW, thumbH),
+                    cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx()),
+                )
+            }
+            isOrviTune -> {
+                // Analog studio console fader: recessed carbon channel, 10% tick marks, Gold->Emerald bar, brass cap.
+                val trackH = (6.dp + 1.5.dp * dragScale).toPx()
+                val thumbW = (11.dp + 2.dp * dragScale).toPx()
+                val thumbH = (20.dp + 4.dp * dragScale).toPx()
+                val activeEnd = (fraction * w).coerceIn(0f, w)
+                val tickHalf = 3.dp.toPx()
+                val tickOffset = trackH / 2f + 4.dp.toPx()
+                for (i in 0..10) {
+                    val tx = (i / 10f) * w
+                    val isMajor = i == 0 || i == 5 || i == 10
+                    val tickColor = if (tx <= activeEnd) {
+                        Color(0xFFF59E0B).copy(alpha = (if (isMajor) 0.9f else 0.55f) * alphaScale)
+                    } else {
+                        Color(0xFF4A3B31).copy(alpha = (if (isMajor) 0.85f else 0.5f) * alphaScale)
+                    }
+                    drawLine(
+                        color = tickColor,
+                        start = Offset(tx, cy - tickOffset - if (isMajor) tickHalf * 0.6f else 0f),
+                        end = Offset(tx, cy - tickOffset + tickHalf * 0.5f),
+                        strokeWidth = (if (isMajor) 1.5.dp else 1.dp).toPx(),
+                        cap = StrokeCap.Square,
+                    )
+                    drawLine(
+                        color = tickColor,
+                        start = Offset(tx, cy + tickOffset - tickHalf * 0.5f),
+                        end = Offset(tx, cy + tickOffset + if (isMajor) tickHalf * 0.6f else 0f),
+                        strokeWidth = (if (isMajor) 1.5.dp else 1.dp).toPx(),
+                        cap = StrokeCap.Square,
+                    )
+                }
+                drawRoundRect(
+                    color = Color(0xFF1A1410).copy(alpha = 0.96f * alphaScale),
+                    topLeft = Offset(0f, cy - trackH / 2f),
+                    size = Size(w, trackH),
+                    cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx()),
+                )
+                drawRoundRect(
+                    color = Color(0xFF3A2C22).copy(alpha = alphaScale),
+                    topLeft = Offset(0f, cy - trackH / 2f),
+                    size = Size(w, trackH),
+                    cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx()),
+                    style = Stroke(width = 1.dp.toPx()),
+                )
+                if (activeEnd > 0f) {
+                    drawRoundRect(
+                        brush = Brush.horizontalGradient(
+                            colors = listOf(Color(0xFFF59E0B), Color(0xFFFB923C), Color(0xFF10B981)),
+                            startX = 0f,
+                            endX = activeEnd.coerceAtLeast(1f),
+                        ),
+                        topLeft = Offset(0f, cy - trackH / 2f),
+                        size = Size(activeEnd, trackH),
+                        cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx()),
+                        alpha = alphaScale,
+                    )
+                }
+                val thumbX = (activeEnd - thumbW / 2f).coerceIn(0f, (w - thumbW).coerceAtLeast(0f))
+                val capRect = Offset(thumbX, cy - thumbH / 2f)
+                drawRoundRect(
+                    color = Color(0xFF0C0A09).copy(alpha = 0.7f * alphaScale),
+                    topLeft = Offset(capRect.x - 1.dp.toPx(), capRect.y - 1.dp.toPx()),
+                    size = Size(thumbW + 2.dp.toPx(), thumbH + 2.dp.toPx()),
+                    cornerRadius = CornerRadius(3.5.dp.toPx(), 3.5.dp.toPx()),
+                )
+                drawRoundRect(
+                    color = Color(0xFFF59E0B).copy(alpha = alphaScale),
+                    topLeft = capRect,
+                    size = Size(thumbW, thumbH),
+                    cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx()),
+                )
+                val gripX = capRect.x + thumbW / 2f
+                drawLine(
+                    color = Color(0xFFFEF3C7).copy(alpha = alphaScale),
+                    start = Offset(gripX, cy - thumbH * 0.28f),
+                    end = Offset(gripX, cy + thumbH * 0.28f),
+                    strokeWidth = 1.6.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+            }
+            isSignature -> {
+                // Orvi Signature Neon Pulse Rail: Coral -> Violet -> Cyan gradient + glowing cyan orb.
+                val trackH = (6.dp + 2.dp * dragScale).toPx()
+                val radius = CornerRadius(trackH / 2f, trackH / 2f)
+                val activeEnd = (fraction * w).coerceIn(0f, w)
+                drawRoundRect(
+                    color = Color(0xFF1A1432).copy(alpha = 0.88f * alphaScale),
+                    topLeft = Offset(0f, cy - trackH / 2f),
+                    size = Size(w, trackH),
+                    cornerRadius = radius,
+                )
+                drawRoundRect(
+                    color = Color(0xFF22D3EE).copy(alpha = 0.20f * alphaScale),
+                    topLeft = Offset(0f, cy - trackH / 2f),
+                    size = Size(w, trackH),
+                    cornerRadius = radius,
+                    style = Stroke(width = 0.9.dp.toPx()),
+                )
+                if (activeEnd > 0f) {
+                    drawRoundRect(
+                        brush = Brush.horizontalGradient(
+                            colors = listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE)),
+                            startX = 0f,
+                            endX = activeEnd.coerceAtLeast(1f),
+                        ),
+                        topLeft = Offset(0f, cy - trackH / 2f),
+                        size = Size(activeEnd, trackH),
+                        cornerRadius = radius,
+                        alpha = alphaScale,
+                    )
+                }
+                val outerR = (8.dp + 3.dp * dragScale).toPx()
+                val innerR = (4.5.dp + 1.5.dp * dragScale).toPx()
+                val orbX = activeEnd.coerceIn(outerR * 0.6f, (w - outerR * 0.6f).coerceAtLeast(outerR * 0.6f))
+                drawCircle(
+                    color = Color(0xFF22D3EE).copy(alpha = (0.30f + 0.25f * dragScale) * alphaScale),
+                    radius = outerR + 3.dp.toPx(),
+                    center = Offset(orbX, cy),
+                )
+                drawCircle(
+                    color = Color(0xFF22D3EE).copy(alpha = alphaScale),
+                    radius = outerR,
+                    center = Offset(orbX, cy),
+                )
+                drawCircle(
+                    color = Color.White.copy(alpha = alphaScale),
+                    radius = innerR,
+                    center = Offset(orbX, cy),
+                )
+            }
+        }
+    }
+}
+
 /** Shared by the live style picker, portrait, landscape and lyrics. The existing
  * slider still owns input. Read the playback clock only in the draw phase.
  */
@@ -518,6 +719,16 @@ internal fun PlayerProgressSlider(
                         active = primary, inactive = inactive, enabled = enabled,
                         modifier = Modifier.fillMaxSize(),
                     )
+                } else if (isSignature || isDotMatrix || isOrviTune) {
+                    ThemedSeekTrack(
+                        isSignature = isSignature,
+                        isDotMatrix = isDotMatrix,
+                        isOrviTune = isOrviTune,
+                        progress = { fraction },
+                        dragging = dragged,
+                        enabled = enabled,
+                        modifier = Modifier.fillMaxSize(),
+                    )
                 } else if (com.orvimusic.guru.ui.skin.LocalSkin.current != null) Canvas(modifier = Modifier.fillMaxSize()) {
                 val width = size.width
                 val centerY = size.height / 2f
@@ -636,7 +847,7 @@ internal fun PlayerProgressSlider(
                 enabled = enabled,
                 interactionSource = interactionSource,
                 modifier = Modifier.fillMaxSize(),
-                externalTrack = effectiveStyle != SeekbarStyle.DEFAULT || com.orvimusic.guru.ui.skin.LocalSkin.current != null,
+                externalTrack = effectiveStyle != SeekbarStyle.DEFAULT || isSignature || isDotMatrix || isOrviTune || com.orvimusic.guru.ui.skin.LocalSkin.current != null,
                 progress = { fraction },
                 colors = SliderDefaults.colors(activeTrackColor = primary, inactiveTrackColor = inactive),
             )
@@ -835,10 +1046,20 @@ internal fun SeekBar(
     // (or while dragging), so SeekBar composition stays off the 60 ms ticker.
     val sliderValue = (dragFraction ?: sliderFraction.floatValue).coerceIn(0f, 1f)
 
+    val isSignature = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current && !iosStyle
+    val isDotMatrix = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current && !iosStyle
+    val isOrviTune = com.orvimusic.guru.ui.theme.LocalOrviTuneTheme.current && !iosStyle
+    val hasThemedTrack = effectiveStyle == SeekbarStyle.DEFAULT &&
+        com.orvimusic.guru.ui.skin.LocalSkin.current == null &&
+        (isSignature || isDotMatrix || isOrviTune)
     val isGlassActive = LocalLiquidGlass.current &&
+        !isSignature && !isDotMatrix && !isOrviTune &&
         isLiquidGlassBackdropSupported() &&
         LocalLiquidGlassBackdrop.current != null
     val effectivePrimary = when {
+        isOrviTune -> Color(0xFFF59E0B)
+        isDotMatrix -> Color(0xFFD71921)
+        isSignature -> Color(0xFFA855F7)
         isGlassActive -> playerForeground.copy(alpha = 0.95f)
         isTranslucent -> playerForeground
         playerForeground.luminance() < 0.5f -> MaterialTheme.colorScheme.primary
@@ -911,7 +1132,17 @@ internal fun SeekBar(
                     secondaryColor = secondaryColor,
                     tertiaryColor = tertiaryColor,
                     modifier = Modifier.fillMaxWidth().height(44.dp),
-                ) else if (effectiveStyle != SeekbarStyle.DEFAULT || com.orvimusic.guru.ui.skin.LocalSkin.current != null) {
+                ) else if (hasThemedTrack) {
+                    ThemedSeekTrack(
+                        isSignature = isSignature,
+                        isDotMatrix = isDotMatrix,
+                        isOrviTune = isOrviTune,
+                        progress = { dragFraction ?: progressFraction.floatValue },
+                        dragging = isInteracting || dragFraction != null,
+                        enabled = boundedDurationMs > 0L,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else if (effectiveStyle != SeekbarStyle.DEFAULT || com.orvimusic.guru.ui.skin.LocalSkin.current != null) {
                     PlainSeekTrack(
                         style = effectiveStyle,
                         progress = { dragFraction ?: progressFraction.floatValue },
@@ -945,7 +1176,7 @@ internal fun SeekBar(
                 enabled = boundedDurationMs > 0L,
                 interactionSource = seekInteraction,
                 modifier = Modifier.fillMaxSize(),
-                externalTrack = effectiveStyle != SeekbarStyle.DEFAULT || com.orvimusic.guru.ui.skin.LocalSkin.current != null,
+                externalTrack = effectiveStyle != SeekbarStyle.DEFAULT || hasThemedTrack || com.orvimusic.guru.ui.skin.LocalSkin.current != null,
                 progress = { dragFraction ?: progressFraction.floatValue },
                 colors = SliderDefaults.colors(activeTrackColor = effectivePrimary, inactiveTrackColor = inactiveColor),
             )
@@ -970,19 +1201,46 @@ internal fun SeekBar(
             animationSpec = tween(160),
             label = "iosTimeAlpha",
         )
-        val timeStyle = if (iosStyle) {
-            MaterialTheme.typography.labelSmall.copy(
+        val timeStyle = when {
+            iosStyle -> MaterialTheme.typography.labelSmall.copy(
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
                 letterSpacing = 0.sp,
                 fontFeatureSettings = "tnum",
             )
-        } else if (isTranslucent) {
-            MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium)
-        } else {
-            MaterialTheme.typography.labelMedium
+            isDotMatrix -> MaterialTheme.typography.labelSmall.copy(
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.6.sp,
+                fontFeatureSettings = "tnum",
+            )
+            isOrviTune -> MaterialTheme.typography.labelSmall.copy(
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.4.sp,
+                fontFeatureSettings = "tnum",
+            )
+            isSignature -> MaterialTheme.typography.labelSmall.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontFeatureSettings = "tnum",
+            )
+            isTranslucent -> MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium)
+            else -> MaterialTheme.typography.labelMedium
         }
-        val timeColor = if (iosStyle) playerForeground.copy(alpha = iosTimeAlpha) else textColor
+        val elapsedTimeColor = when {
+            iosStyle -> playerForeground.copy(alpha = iosTimeAlpha)
+            isOrviTune -> Color(0xFFF59E0B)
+            isDotMatrix -> if (activeScrub) Color(0xFFD71921) else Color.White
+            isSignature -> Color(0xFF22D3EE)
+            else -> textColor
+        }
+        val remainingTimeColor = when {
+            iosStyle -> playerForeground.copy(alpha = iosTimeAlpha)
+            isOrviTune -> Color(0xFFFEF3C7).copy(alpha = 0.68f)
+            isDotMatrix -> Color(0xFF8E8E98)
+            isSignature -> Color(0xFFC4B5FD).copy(alpha = 0.80f)
+            else -> textColor
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -993,7 +1251,7 @@ internal fun SeekBar(
             Text(
                 text = formattedElapsed,
                 style = timeStyle,
-                color = timeColor,
+                color = elapsedTimeColor,
                 maxLines = 1,
             )
             if ((iosStyle || compactSleeve) && centerBadge != null) {
@@ -1008,7 +1266,7 @@ internal fun SeekBar(
             Text(
                 text = formattedRemaining,
                 style = timeStyle,
-                color = timeColor,
+                color = remainingTimeColor,
                 maxLines = 1,
             )
         }

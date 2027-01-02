@@ -723,9 +723,8 @@ fun SearchScreen(
             playableTrack = menuPlayableTrack,
             capabilities = TrackMenuCapabilities(showDeleteScrobble = state.tab != SearchTab.PODCASTS),
             playbackSourceLabel = "Search",
-            onWatchVideo = menuPlayableTrack?.takeIf { it.startInVideoMode }?.let { video ->
-                { musicPlayer.play(video, sourceLabel = "Search") }
-            },
+            canWatchVideo = false,
+            onWatchVideo = null,
             onRefreshArtwork = (target as? TrackMenuTarget.Track)?.let { trackTarget ->
                 { artworkViewModel.refresh(trackTarget.name, trackTarget.artist) }
             },

@@ -2555,7 +2555,7 @@ fun SettingsScreen(
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(textContext.getString(R.string.set_controls_and_layout))
-                    SettingsGroup(rowCount = 6) { index, position ->
+                    SettingsGroup(rowCount = 4) { index, position ->
                         when (index) {
                             0 -> SkinLocked("playerStyle") { SettingsActionCard(
                                 icon = Icons.Rounded.ViewQuilt,
@@ -2591,28 +2591,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.button_now_playing"),
                             ) }
-                            3 -> SettingsToggleCard(
-                                icon = Icons.Rounded.SwapHoriz,
-                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
-                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                title = stringResource(R.string.settings_song_video_switch),
-                                subtitle = stringResource(R.string.settings_song_video_switch_sub),
-                                checked = misc.showSongVideoSwitch,
-                                onCheckedChange = viewModel::setShowSongVideoSwitch,
-                                position = position,
-                                isHighlighted = (highlightedSettingId == "now_playing.song_video_switch"),
-                            )
-                            4 -> SkinLocked("videoFullBleed") { SettingsToggleCard(
-                                icon = Icons.Rounded.AspectRatio,
-                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
-                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                title = textContext.getString(R.string.set_music_video_full_bleed),
-                                subtitle = textContext.getString(R.string.set_video_crop_sub),
-                                checked = misc.musicVideoFullBleed,
-                                onCheckedChange = viewModel::setMusicVideoFullBleed,
-                                position = position,
-                            ) }
-                            5 -> SkinLocked("miniTimeline") { SettingsToggleCard(
+                            3 -> SkinLocked("miniTimeline") { SettingsToggleCard(
                                 icon = Icons.Rounded.LinearScale,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
