@@ -247,14 +247,25 @@ internal fun ThemedSwitch(
     modifier: Modifier = Modifier,
     thumbContent: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
-    colors: SwitchColors = SwitchDefaults.colors(
-        checkedThumbColor = Color.White,
-        checkedTrackColor = if (LocalIsDarkTheme.current) Color(0xFFA855F7) else Color(0xFF7C3AED),
-        checkedBorderColor = if (LocalIsDarkTheme.current) Color(0xFF22D3EE).copy(alpha = 0.72f) else Color(0xFF7C3AED),
-        uncheckedThumbColor = if (LocalIsDarkTheme.current) Color(0xFFB4A9CF) else MaterialTheme.colorScheme.outline,
-        uncheckedTrackColor = if (LocalIsDarkTheme.current) Color(0xFF1A1430) else MaterialTheme.colorScheme.surfaceContainerHighest,
-        uncheckedBorderColor = if (LocalIsDarkTheme.current) Color(0xFF4B3E70) else MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
-    ),
+    colors: SwitchColors = when {
+        LocalDotMatrixTheme.current -> SwitchDefaults.colors(
+            checkedThumbColor = Color.White,
+            checkedTrackColor = Color(0xFFD71921),
+            checkedBorderColor = Color(0xFFD71921),
+            uncheckedThumbColor = if (LocalIsDarkTheme.current) Color(0xFF8E8E98) else Color(0xFF5A5A64),
+            uncheckedTrackColor = if (LocalIsDarkTheme.current) Color(0xFF0E0E11) else Color(0xFFEAEAF0),
+            uncheckedBorderColor = if (LocalIsDarkTheme.current) Color(0xFF27272E) else Color(0xFFD4D4DE),
+        )
+        LocalOrviSignatureTheme.current -> SwitchDefaults.colors(
+            checkedThumbColor = Color.White,
+            checkedTrackColor = if (LocalIsDarkTheme.current) Color(0xFFA855F7) else Color(0xFF7C3AED),
+            checkedBorderColor = if (LocalIsDarkTheme.current) Color(0xFF22D3EE).copy(alpha = 0.72f) else Color(0xFF7C3AED),
+            uncheckedThumbColor = if (LocalIsDarkTheme.current) Color(0xFFB4A9CF) else MaterialTheme.colorScheme.outline,
+            uncheckedTrackColor = if (LocalIsDarkTheme.current) Color(0xFF1A1430) else MaterialTheme.colorScheme.surfaceContainerHighest,
+            uncheckedBorderColor = if (LocalIsDarkTheme.current) Color(0xFF4B3E70) else MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
+        )
+        else -> SwitchDefaults.colors()
+    },
     interactionSource: MutableInteractionSource? = null,
     // Rows with their own toggle semantics own taps. Their thumb still accepts drags.
     onDragCommit: ((Boolean) -> Unit)? = onCheckedChange,

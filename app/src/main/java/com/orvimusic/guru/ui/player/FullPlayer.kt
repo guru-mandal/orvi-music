@@ -2360,18 +2360,40 @@ internal fun FullPlayer(
                                                 )
                                                 val lyricsContainer = LocalPlayerButtonContainer.current
                                                 val lyricsContent = LocalPlayerButtonContent.current
+                                                val lyricsSig = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
+                                                val lyricsDot = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
+                                                val lyricsFg = when {
+                                                    lyricsDot -> Color.White
+                                                    lyricsSig -> Color(0xFF22D3EE)
+                                                    else -> (lyricsContent ?: playerForeground).copy(alpha = 0.90f)
+                                                }
                                                 LiquidGlassSurface(
-                                                    glassModifier = Modifier.liquidGlassChrome(CircleShape, false, LiquidGlassPreset.PlayerControls, interactionSource = lyricsInteraction),
+                                                    glassModifier = Modifier.liquidGlassChrome(
+                                                        CircleShape,
+                                                        if (lyricsSig || lyricsDot) false else LocalLiquidGlass.current,
+                                                        LiquidGlassPreset.PlayerControls,
+                                                        interactionSource = lyricsInteraction,
+                                                    ),
                                                     onClick = hapticClick { onPlayerLyricsChange(true) },
                                                     interactionSource = lyricsInteraction,
                                                     shape = CircleShape,
-                                                    color = Color(0xFF0F0B1E).copy(alpha = 0.88f),
-                                                    contentColor = Color(0xFF22D3EE),
+                                                    color = when {
+                                                        lyricsDot -> Color(0xFF0D0D10).copy(alpha = 0.92f)
+                                                        lyricsSig -> Color(0xFF0F0B1E).copy(alpha = 0.88f)
+                                                        else -> liquidGlassContainerColor(lyricsContainer ?: playerForeground.copy(alpha = 0.14f))
+                                                    },
+                                                    contentColor = lyricsFg,
                                                     tonalElevation = 0.dp,
                                                     shadowElevation = 0.dp,
                                                     modifier = Modifier
                                                         .size(46.dp)
-                                                        .border(1.5.dp, Color(0xFF22D3EE), CircleShape)
+                                                        .then(
+                                                            when {
+                                                                lyricsDot -> Modifier.border(1.2.dp, Color(0xFF2B2B33), CircleShape)
+                                                                lyricsSig -> Modifier.border(1.5.dp, Color(0xFF22D3EE), CircleShape)
+                                                                else -> Modifier
+                                                            },
+                                                        )
                                                         .graphicsLayer {
                                                             scaleX = lyricsScale
                                                             scaleY = lyricsScale
@@ -2381,7 +2403,7 @@ internal fun FullPlayer(
                                                         Icon(
                                                             Icons.Rounded.FormatQuote,
                                                             contentDescription = stringResource(R.string.player_show_lyrics_cd),
-                                                            tint = Color(0xFF22D3EE),
+                                                            tint = lyricsFg,
                                                             modifier = Modifier.size(24.dp),
                                                         )
                                                     }

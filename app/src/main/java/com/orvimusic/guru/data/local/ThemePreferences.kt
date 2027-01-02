@@ -60,6 +60,8 @@ data class ThemePrefs(
     val predictiveBackBlur: Boolean = false,
     /** Dedicated OrviMusic Signature Theme inspired by the app icon (#A855F7, #FF2E5B, #22D3EE & #090A12). */
     val orviMusicTheme: Boolean = false,
+    /** Classic Orvi Music Dot-Matrix (Nothing-OS inspired #000000 & #D71921) theme. */
+    val dotMatrixTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
     val iosTheme: Boolean = false,
@@ -87,6 +89,7 @@ class ThemePreferences @Inject constructor(
         val PREDICTIVE_BACK_GESTURES = booleanPreferencesKey("lw_predictiveBackGestures")
         val PREDICTIVE_BACK_BLUR = booleanPreferencesKey("lw_predictiveBackBlur")
         val ORVIMUSIC_THEME = booleanPreferencesKey("lw_orvimusic_theme")
+        val DOT_MATRIX_THEME = booleanPreferencesKey("lw_dot_matrix_theme")
         val USE_LEGACY_COLORS = booleanPreferencesKey("lw_useLegacyColors")
         val APP_ICON = stringPreferencesKey("lw_app_icon")
         val SAVED_ACCENT_PRESETS = stringPreferencesKey("lw_saved_accent_presets")
@@ -111,6 +114,7 @@ class ThemePreferences @Inject constructor(
                 predictiveBackGestures = p.readSafely(Keys.PREDICTIVE_BACK_GESTURES) ?: true,
                 predictiveBackBlur = p.readSafely(Keys.PREDICTIVE_BACK_BLUR) ?: false,
                 orviMusicTheme = p.readSafely(Keys.ORVIMUSIC_THEME) ?: false,
+                dotMatrixTheme = p.readSafely(Keys.DOT_MATRIX_THEME) ?: false,
                 useLegacyColors = true,
                 appIcon = AppIcon.fromId(p.readSafely(Keys.APP_ICON)),
                 savedAccentPresets = runCatching {
@@ -131,6 +135,7 @@ class ThemePreferences @Inject constructor(
             it[Keys.ACCENT_LIGHT] = light
             it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
             it[Keys.ORVIMUSIC_THEME] = false
+            it[Keys.DOT_MATRIX_THEME] = false
         }
     }
 
@@ -165,6 +170,7 @@ class ThemePreferences @Inject constructor(
             it[Keys.ACCENT_MODE] = mode.storageValue
             if (mode == AccentMode.DYNAMIC || mode == AccentMode.MONOCHROME) {
                 it[Keys.ORVIMUSIC_THEME] = false
+                it[Keys.DOT_MATRIX_THEME] = false
             }
         }
     }
@@ -178,11 +184,24 @@ class ThemePreferences @Inject constructor(
     }
 
     suspend fun setIosTheme(enabled: Boolean) {
-        dataStore.edit { it[Keys.IOS_THEME] = enabled }
+        dataStore.edit {
+            it[Keys.IOS_THEME] = enabled
+            if (enabled) {
+                it[Keys.ORVIMUSIC_THEME] = false
+                it[Keys.DOT_MATRIX_THEME] = false
+            }
+        }
     }
 
     suspend fun setLiquidGlass(enabled: Boolean) {
-        dataStore.edit { it[Keys.LIQUID_GLASS] = enabled }
+        dataStore.edit {
+            it[Keys.LIQUID_GLASS] = enabled
+            if (enabled) {
+                // Keep themes strictly separate: Liquid Glass turns off Signature & Dot Matrix.
+                it[Keys.ORVIMUSIC_THEME] = false
+                it[Keys.DOT_MATRIX_THEME] = false
+            }
+        }
     }
 
     suspend fun setMd3NavBar(enabled: Boolean) {
@@ -216,8 +235,25 @@ class ThemePreferences @Inject constructor(
         dataStore.edit {
             it[Keys.ORVIMUSIC_THEME] = enabled
             if (enabled) {
+                it[Keys.LIQUID_GLASS] = false
+                it[Keys.DOT_MATRIX_THEME] = false
+                it[Keys.IOS_THEME] = false
                 it[Keys.ACCENT_COLOR] = "#A855F7"
                 it[Keys.ACCENT_LIGHT] = "#A855F7"
+                it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
+            }
+        }
+    }
+
+    suspend fun setDotMatrixTheme(enabled: Boolean) {
+        dataStore.edit {
+            it[Keys.DOT_MATRIX_THEME] = enabled
+            if (enabled) {
+                it[Keys.ORVIMUSIC_THEME] = false
+                it[Keys.LIQUID_GLASS] = false
+                it[Keys.IOS_THEME] = false
+                it[Keys.ACCENT_COLOR] = "#D71921"
+                it[Keys.ACCENT_LIGHT] = "#D71921"
                 it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
             }
         }

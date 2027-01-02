@@ -400,6 +400,110 @@ object Md3SchemeBuilder {
         )
     }
 
+    /**
+     * Classic Orvi Music Dot-Matrix Dark Scheme (inspired by the original orvi-music-v2):
+     * Pure Black (#000000), matte charcoal surfaces (#0E0E11 / #18181D), crisp borders (#27272E),
+     * and Nothing Red (#D71921).
+     */
+    fun buildDotMatrixDarkScheme(): ColorScheme {
+        val nothingRed = Color(0xFFD71921)
+        val dotSurface = Color(0xFF0E0E11)
+        val dotElevated = Color(0xFF18181D)
+        val dotBorder = Color(0xFF27272E)
+
+        return darkColorScheme(
+            primary = nothingRed,
+            onPrimary = Color.White,
+            primaryContainer = Color(0xFF3A0A0D),
+            onPrimaryContainer = Color(0xFFFFDADE),
+
+            secondary = Color.White,
+            onSecondary = Color.Black,
+            secondaryContainer = Color(0xFF1F1F26),
+            onSecondaryContainer = Color.White,
+
+            tertiary = Color(0xFFFF2E37),
+            onTertiary = Color.White,
+            tertiaryContainer = Color(0xFF2C0D10),
+            onTertiaryContainer = Color(0xFFFFDADE),
+
+            error = Color(0xFFFF5252),
+            errorContainer = Color(0xFF4A0D10),
+            onErrorContainer = Color(0xFFFFDADE),
+            onError = Color.White,
+
+            background = Color.Black,
+            onBackground = Color.White,
+            surface = dotSurface,
+            onSurface = Color.White,
+            surfaceContainer = dotSurface,
+            surfaceContainerHigh = dotElevated,
+            surfaceContainerHighest = Color(0xFF222229),
+            surfaceContainerLow = Color(0xFF08080A),
+            surfaceContainerLowest = Color.Black,
+            surfaceVariant = dotElevated,
+            onSurfaceVariant = Color(0xFF8E8E98),
+
+            outline = dotBorder,
+            outlineVariant = Color(0xFF1F1F26),
+
+            inverseSurface = Color.White,
+            inverseOnSurface = Color.Black,
+            inversePrimary = nothingRed,
+            scrim = Color.Black,
+        )
+    }
+
+    /**
+     * Classic Orvi Music Dot-Matrix Light Scheme (#FFFFFF, #D4D4DE & #D71921).
+     */
+    fun buildDotMatrixLightScheme(): ColorScheme {
+        val nothingRed = Color(0xFFD71921)
+        val dotBlack = Color(0xFF0A0A0C)
+
+        return lightColorScheme(
+            primary = nothingRed,
+            onPrimary = Color.White,
+            primaryContainer = Color(0xFFFFE5E7),
+            onPrimaryContainer = Color(0xFF4A0508),
+
+            secondary = dotBlack,
+            onSecondary = Color.White,
+            secondaryContainer = Color(0xFFEAEAF0),
+            onSecondaryContainer = dotBlack,
+
+            tertiary = nothingRed,
+            onTertiary = Color.White,
+            tertiaryContainer = Color(0xFFFFE5E7),
+            onTertiaryContainer = Color(0xFF4A0508),
+
+            error = Color(0xFFBA1A1A),
+            errorContainer = Color(0xFFFFDAD6),
+            onErrorContainer = Color(0xFF410002),
+            onError = Color.White,
+
+            background = Color.White,
+            onBackground = dotBlack,
+            surface = Color(0xFFF7F7FA),
+            onSurface = dotBlack,
+            surfaceContainer = Color(0xFFF0F0F5),
+            surfaceContainerHigh = Color(0xFFE8E8EF),
+            surfaceContainerHighest = Color(0xFFDFDFE8),
+            surfaceContainerLow = Color(0xFFFAFAFC),
+            surfaceContainerLowest = Color.White,
+            surfaceVariant = Color(0xFFEAEAF0),
+            onSurfaceVariant = Color(0xFF5A5A64),
+
+            outline = Color(0xFFD4D4DE),
+            outlineVariant = Color(0xFFE3E3EC),
+
+            inverseSurface = dotBlack,
+            inverseOnSurface = Color.White,
+            inversePrimary = nothingRed,
+            scrim = Color.Black,
+        )
+    }
+
     internal fun contrast(a: Color, b: Color): Double {
         val la = a.luminance() + 0.05
         val lb = b.luminance() + 0.05

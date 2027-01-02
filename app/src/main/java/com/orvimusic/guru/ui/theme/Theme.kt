@@ -63,6 +63,10 @@ import com.orvimusic.guru.data.local.ThemeMode
 internal val LocalIosTheme = staticCompositionLocalOf { false }
 
 val LocalIsDarkTheme = staticCompositionLocalOf { true }
+/** True exclusively when Orvi Music Signature Theme is active (never mixed with Glass/Dot Matrix). */
+val LocalOrviSignatureTheme = staticCompositionLocalOf { false }
+/** True exclusively when classic Orvi Dot-Matrix Theme is active (never mixed with Signature/Glass). */
+val LocalDotMatrixTheme = staticCompositionLocalOf { false }
 /** Shared composition local indicating whether bottom navigation tabs are hidden. */
 val LocalHideNavTabs = staticCompositionLocalOf { false }
 /** Selected custom app typeface (Settings > Appearance > App Font). */
@@ -134,12 +138,17 @@ private fun SkinnedTheme(themeState: ThemeUiState, skin: Skin?, scheme: SkinnedS
         } else {
             LocalIndication.current
         }
+        val isDotMatrixActive = themeState.isDotMatrixTheme && skin == null
+        val isSignatureActive = themeState.isOrviMusicTheme && !isDotMatrixActive && skin == null
+        val isGlassActive = policy.liveGlass && themeState.liquidGlass && !isDotMatrixActive && !isSignatureActive && skin?.theme?.glass != false
         CompositionLocalProvider(
             LocalIndication provides indication,
             LocalIosTheme provides themeState.iosTheme,
             LocalRenderingPolicy provides policy,
             LocalRadioSurfaces provides scheme.tones,
-            LocalLiquidGlass provides (policy.liveGlass && themeState.liquidGlass && skin?.theme?.glass != false),
+            LocalOrviSignatureTheme provides isSignatureActive,
+            LocalDotMatrixTheme provides isDotMatrixActive,
+            LocalLiquidGlass provides isGlassActive,
             LocalIsDarkTheme provides scheme.isDark,
             LocalSkin provides skin,
             LocalSkinOutline provides cardOutline,

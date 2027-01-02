@@ -38,7 +38,9 @@ import com.orvimusic.guru.playback.PlayableTrack
 import com.orvimusic.guru.playback.PlaybackProgressState
 import com.orvimusic.guru.ui.common.ExpressiveMotion
 import com.orvimusic.guru.ui.theme.LiquidGlassPreset
+import com.orvimusic.guru.ui.theme.LocalDotMatrixTheme
 import com.orvimusic.guru.ui.theme.LocalLiquidGlass
+import com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme
 import com.orvimusic.guru.ui.theme.liquidGlassChrome
 import com.orvimusic.guru.ui.theme.liquidGlassContainerColor
 import kotlinx.coroutines.flow.StateFlow
@@ -97,6 +99,8 @@ internal fun BestPartButton(
             else fadeOut(tween(if (animate) 90 else 0)),
     ) {
         val foreground = LocalPlayerForeground.current
+        val isSignature = LocalOrviSignatureTheme.current && !com.orvimusic.guru.ui.theme.LocalIosTheme.current
+        val isDotMatrix = LocalDotMatrixTheme.current && !com.orvimusic.guru.ui.theme.LocalIosTheme.current
         Row(
             modifier = Modifier
                 .heightIn(min = if (compact) 44.dp else 48.dp)
@@ -104,21 +108,41 @@ internal fun BestPartButton(
                 .clickable(role = Role.Button) { bestPart?.let(onSeek) }
                 .padding(vertical = if (compact) 4.dp else 6.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF0F0B1E).copy(alpha = 0.88f))
-                .border(
-                    width = 1.2.dp,
-                    brush = Brush.horizontalGradient(listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE))),
-                    shape = CircleShape,
+                .then(
+                    when {
+                        isDotMatrix -> Modifier
+                            .background(Color(0xFF0D0D10).copy(alpha = 0.92f))
+                            .border(1.2.dp, Color(0xFF2B2B33), CircleShape)
+                        isSignature -> Modifier
+                            .background(Color(0xFF0F0B1E).copy(alpha = 0.88f))
+                            .border(
+                                width = 1.2.dp,
+                                brush = Brush.horizontalGradient(listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE))),
+                                shape = CircleShape,
+                            )
+                        else -> Modifier
+                            .liquidGlassChrome(CircleShape, LocalLiquidGlass.current, LiquidGlassPreset.FloatingControls)
+                            .background(liquidGlassContainerColor(foreground.copy(alpha = 0.14f)))
+                    },
                 )
                 .padding(horizontal = 16.dp, vertical = if (compact) 4.dp else 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Color(0xFFFF2E5B), modifier = Modifier.size(16.dp))
+            Icon(
+                Icons.Rounded.MusicNote,
+                contentDescription = null,
+                tint = when {
+                    isDotMatrix -> Color(0xFFD71921)
+                    isSignature -> Color(0xFFFF2E5B)
+                    else -> foreground
+                },
+                modifier = Modifier.size(16.dp),
+            )
             Text(
                 stringResource(R.string.player_best_part),
                 style = MaterialTheme.typography.labelLarge,
-                color = Color.White,
+                color = if (isSignature || isDotMatrix) Color.White else foreground,
                 maxLines = 1,
             )
         }

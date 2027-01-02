@@ -457,14 +457,21 @@ internal fun AppleMusicQualityBadge(
         label = "AutoMixMorph",
     )
     val mix = mixState.value
-    val orviCyberBadge = !ios && !isMixActive && !isFadeActive && mix < 0.05f
+    val isSignature = com.orvimusic.guru.ui.theme.LocalOrviSignatureTheme.current
+    val isDotMatrix = com.orvimusic.guru.ui.theme.LocalDotMatrixTheme.current
+    val orviCyberBadge = isSignature && !ios && !isMixActive && !isFadeActive && mix < 0.05f
+    val dotMatrixBadge = isDotMatrix && !ios && !isMixActive && !isFadeActive && mix < 0.05f
     val orviGradientBrush = remember {
         Brush.horizontalGradient(
             listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE)),
         )
     }
     val capsuleColor = lerp(
-        if (orviCyberBadge && !lightCapsule) Color(0xFF0F0B1E).copy(alpha = 0.90f) else baseCapsuleColor,
+        when {
+            dotMatrixBadge && !lightCapsule -> Color(0xFF0D0D10).copy(alpha = 0.94f)
+            orviCyberBadge && !lightCapsule -> Color(0xFF0F0B1E).copy(alpha = 0.90f)
+            else -> baseCapsuleColor
+        },
         Color.Black.copy(alpha = 0.55f),
         mix,
     )
@@ -519,6 +526,7 @@ internal fun AppleMusicQualityBadge(
                 .then(
                     when {
                         neonPhase != null -> Modifier.autoMixNeonBorder(neonPhase) { mixState.value }
+                        dotMatrixBadge -> Modifier.border(width = 1.2.dp, color = Color(0xFF2B2B33), shape = badgeShape)
                         orviCyberBadge -> Modifier.border(width = 1.4.dp, brush = orviGradientBrush, shape = badgeShape)
                         else -> Modifier
                     },
@@ -542,8 +550,11 @@ internal fun AppleMusicQualityBadge(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
-            if (orviCyberBadge) {
-                OrviBadgeEqualizer(isPlaying = state.isPlaying)
+            if (dotMatrixBadge) {
+                OrviBadgeEqualizer(isPlaying = state.isPlaying, dotMatrix = true)
+                Spacer(Modifier.width(6.dp))
+            } else if (orviCyberBadge) {
+                OrviBadgeEqualizer(isPlaying = state.isPlaying, dotMatrix = false)
                 Spacer(Modifier.width(6.dp))
             } else {
                 Icon(
@@ -618,9 +629,10 @@ private fun Modifier.autoMixNeonBorder(
     }
 
 @Composable
-private fun OrviBadgeEqualizer(isPlaying: Boolean) {
-    val barColors = remember {
-        listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE))
+private fun OrviBadgeEqualizer(isPlaying: Boolean, dotMatrix: Boolean = false) {
+    val barColors = remember(dotMatrix) {
+        if (dotMatrix) listOf(Color.White, Color(0xFFD71921), Color.White)
+        else listOf(Color(0xFFFF2E5B), Color(0xFFA855F7), Color(0xFF22D3EE))
     }
     val transition = if (isPlaying) rememberInfiniteTransition(label = "OrviBadgeEq") else null
     val h0 = transition?.animateFloat(
