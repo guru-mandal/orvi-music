@@ -158,16 +158,16 @@ import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.Equalizer
-import androidx.compose.material.icons.outlined.Shuffle as OutlinedShuffle
-import androidx.compose.material.icons.outlined.Repeat as OutlinedRepeat
-import androidx.compose.material.icons.outlined.RepeatOne as OutlinedRepeatOne
-import androidx.compose.material.icons.sharp.SkipNext as SharpSkipNext
-import androidx.compose.material.icons.sharp.SkipPrevious as SharpSkipPrevious
-import androidx.compose.material.icons.sharp.Shuffle as SharpShuffle
-import androidx.compose.material.icons.sharp.Repeat as SharpRepeat
-import androidx.compose.material.icons.sharp.RepeatOne as SharpRepeatOne
-import androidx.compose.material.icons.sharp.Equalizer as SharpEqualizer
-import androidx.compose.material.icons.sharp.GraphicEq as SharpGraphicEq
+import androidx.compose.material.icons.outlined.Shuffle
+import androidx.compose.material.icons.outlined.Repeat
+import androidx.compose.material.icons.outlined.RepeatOne
+import androidx.compose.material.icons.sharp.SkipNext
+import androidx.compose.material.icons.sharp.SkipPrevious
+import androidx.compose.material.icons.sharp.Shuffle
+import androidx.compose.material.icons.sharp.Repeat
+import androidx.compose.material.icons.sharp.RepeatOne
+import androidx.compose.material.icons.sharp.Equalizer
+import androidx.compose.material.icons.sharp.GraphicEq
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Visibility
@@ -435,11 +435,11 @@ internal fun TransportRow(
         else -> CircleShape
     }
     val prevIcon = when {
-        isDotMatrix -> SharpSkipPrevious
+        isDotMatrix -> Icons.Sharp.SkipPrevious
         else -> Icons.Rounded.SkipPrevious
     }
     val nextIcon = when {
-        isDotMatrix -> SharpSkipNext
+        isDotMatrix -> Icons.Sharp.SkipNext
         else -> Icons.Rounded.SkipNext
     }
     androidx.compose.foundation.layout.BoxWithConstraints(
@@ -838,8 +838,8 @@ internal fun PlayerUtilityControls(
                 active = state.shuffleEnabled,
                 description = if (state.shuffleEnabled) textContext.getString(R.string.player_shuffle_on) else textContext.getString(R.string.player_shuffle_off),
                 icon = when {
-                    isDotMatrixUtil -> SharpShuffle
-                    isOrviTuneUtil -> OutlinedShuffle
+                    isDotMatrixUtil -> Icons.Sharp.Shuffle
+                    isOrviTuneUtil -> Icons.Outlined.Shuffle
                     else -> Icons.Rounded.Shuffle
                 },
                 onClick = player::toggleShuffle,
@@ -903,7 +903,7 @@ internal fun PlayerUtilityControls(
                 active = isCustomAudio,
                 description = audioDescription,
                 icon = when {
-                    isDotMatrixUtil -> if (isCustomAudio) SharpEqualizer else SharpGraphicEq
+                    isDotMatrixUtil -> if (isCustomAudio) Icons.Sharp.Equalizer else Icons.Sharp.GraphicEq
                     isOrviTuneUtil -> if (isCustomAudio) Icons.Rounded.Equalizer else Icons.Rounded.GraphicEq
                     else -> if (isCustomAudio) Icons.Rounded.Tune else Icons.Rounded.VolumeUp
                 },
@@ -957,8 +957,8 @@ internal fun PlayerUtilityControls(
                     else -> textContext.getString(R.string.player_repeat_off)
                 },
                 icon = when {
-                    isDotMatrixUtil -> if (state.repeatMode == Player.REPEAT_MODE_ONE) SharpRepeatOne else SharpRepeat
-                    isOrviTuneUtil -> if (state.repeatMode == Player.REPEAT_MODE_ONE) OutlinedRepeatOne else OutlinedRepeat
+                    isDotMatrixUtil -> if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Sharp.RepeatOne else Icons.Sharp.Repeat
+                    isOrviTuneUtil -> if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Outlined.RepeatOne else Icons.Outlined.Repeat
                     else -> if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat
                 },
                 onClick = player::cycleRepeatMode,

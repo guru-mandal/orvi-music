@@ -20,7 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.sharp.MusicNote as SharpMusicNote
+import androidx.compose.material.icons.sharp.MusicNote
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import com.orvimusic.guru.ui.theme.ThemedIcon as Icon
@@ -115,7 +115,7 @@ internal fun BestPartButton(
         }
         val bestIcon = when {
             isOrviTune -> Icons.Rounded.AutoAwesome
-            isDotMatrix -> SharpMusicNote
+            isDotMatrix -> Icons.Sharp.MusicNote
             else -> Icons.Rounded.MusicNote
         }
         Row(

@@ -183,10 +183,10 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.sharp.ArrowBack as SharpArrowBack
-import androidx.compose.material.icons.sharp.ExpandMore as SharpExpandMore
-import androidx.compose.material.icons.sharp.MoreVert as SharpMoreVert
-import androidx.compose.material.icons.sharp.Subtitles as SharpSubtitles
+import androidx.compose.material.icons.sharp.ArrowBack
+import androidx.compose.material.icons.sharp.ExpandMore
+import androidx.compose.material.icons.sharp.MoreVert
+import androidx.compose.material.icons.sharp.Subtitles
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -1598,7 +1598,7 @@ internal fun FullPlayer(
                             ) {
                                 Icon(
                                     when {
-                                        headerDot -> if (tab != FullPlayerTab.NOW_PLAYING) SharpArrowBack else SharpExpandMore
+                                        headerDot -> if (tab != FullPlayerTab.NOW_PLAYING) Icons.Sharp.ArrowBack else Icons.Sharp.ExpandMore
                                         else -> if (tab != FullPlayerTab.NOW_PLAYING) Icons.Rounded.ArrowBack else Icons.Rounded.ExpandMore
                                     },
                                     if (tab != FullPlayerTab.NOW_PLAYING) textContext.getString(R.string.player_back_to_player) else textContext.getString(R.string.player_minimize_player),
@@ -1707,7 +1707,7 @@ internal fun FullPlayer(
                                     modifier = Modifier.size(44.dp).then(headerBorderMod),
                                 ) {
                                     Icon(
-                                        if (headerDot) SharpMoreVert else Icons.Rounded.MoreVert,
+                                        if (headerDot) Icons.Sharp.MoreVert else Icons.Rounded.MoreVert,
                                         textContext.getString(R.string.pd_song_options_cd),
                                         modifier = Modifier.size(22.dp),
                                     )
@@ -2399,7 +2399,7 @@ internal fun FullPlayer(
                                                     else -> CircleShape
                                                 }
                                                 val lyricsIcon = when {
-                                                    lyricsDot -> SharpSubtitles
+                                                    lyricsDot -> Icons.Sharp.Subtitles
                                                     lyricsTune -> Icons.Rounded.Lyrics
                                                     else -> Icons.Rounded.FormatQuote
                                                 }
