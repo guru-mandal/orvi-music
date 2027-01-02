@@ -2096,7 +2096,7 @@ fun SettingsScreen(
                                 onCheckedChange = viewModel::setPerformanceMode,
                                 position = position,
                                 isHighlighted = highlightedSettingId == "appearance.performance_mode",
-                            ) }
+                            )
                             9 -> SkinLocked("floatingNavBar") { SettingsToggleCard(
                                 icon = Icons.Rounded.Apps,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
